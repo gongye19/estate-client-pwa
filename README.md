@@ -2,10 +2,13 @@
 
 已实现消息看板、客户看板、监控账号三个页面。Demo 只监听本机回环地址，不需要 API 密钥；Supabase／Stripe 测试接入准备见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)。
 
+GitHub 私有仓库：[gongye19/estate-client](https://github.com/gongye19/estate-client)，默认分支 `main`。
+
 ## 启动
 
 ```bash
-cd /Users/han/Desktop/code/estate-client
+git clone https://github.com/gongye19/estate-client.git
+cd estate-client
 bun install --frozen-lockfile
 bun run dev
 ```
@@ -28,7 +31,7 @@ bun run dev
 
 账号保存在本机，前端已移除间隔和暂停；后台 SQL 视图按有效订阅决定检查节奏，尚未执行远端迁移；真实采集、实时推送、登录、多工作区、订阅计费未接入。收藏和配置保存在当前浏览器的 `estate-client-demo-v1`，不会同步到其他设备；换浏览器或清空站点存储会失去这些配置。回放跨看板导航保持，刷新页面重置；第三条演示帖子同时产生未监控的账号发现。账号搜索只查2026-10-02已核验的22个身份，真实平台搜索和每日发现任务未接入。CSV 共 21 列，包含两种分数、评分依据及身份归组范围；筛选不会改变客户的已取得证据范围。
 
-CSV 生成与安全检查已通过；内置浏览器的下载落盘事件尚未确认。已核验的真实样本导出备份在 [.ui-quality-gate/real-snapshot.csv](.ui-quality-gate/real-snapshot.csv)。
+CSV 生成与安全检查已通过；内置浏览器的下载落盘事件尚未确认。已核验的真实样本导出备份保存在本机 `.ui-quality-gate/real-snapshot.csv`，生成的截图及检查报告不上传 GitHub。
 
 ## 检查与项目记录
 

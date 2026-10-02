@@ -193,3 +193,11 @@ CSV 内容生成与安全检查通过；另以真实映射函数生成 .ui-quali
 TASK15 交付证据：[首次完整复核](../.impeccable/review/task15/finish-review.md)、[持久化修复评分](../.impeccable/review/task15/verdict.md)、[最终确认](../.ui-quality-gate/task15/confirmation.json)、[模型原始证据](../evidence/2026-10-02-jev-confidence.json)。保留首次失败gate11错误／4警告，不宣称gate通过。更正后1440／1280／390无横向溢出，最终11张截图有效（含交付视口），浏览器无console error；视口override已重置、回放初始状态、交付页保留。本机生产服务仅127.0.0.1:3000。
 
 本轮只增加虚构抖音买房、两条犹豫演示与实际Jev结果缓存，没有把模型confidence冒充意向强度或成交概率；分类初筛和规则分仍独立，自动新增内容模型调用、实时采集、Supabase与Stripe远端接通未完成。原37条快照SHA及未知身份边界不变，首次潜在消息9条、客户候选10个、回放完成后数据51条；不认定真实全网或全部评论验收通过。
+
+## TASK16 创建 GitHub 仓库并首次推送
+
+类型：Delivery。日期：2026-10-02（Asia/Hong_Kong）。用户明确授权创建 GitHub 仓库并推送本项目代码。已创建私有仓库 [gongye19/estate-client](https://github.com/gongye19/estate-client)，初始化本地 `main` 并设置 `origin`／上游分支；仓库默认分支为 `main`。
+
+首次代码提交 `3c6cbb5f16ddb2df08c8bb3d5189e2b6c814880b` 已推送，远端 `refs/heads/main` 与本地 HEAD 一致，核查时工作区干净。提交80个文件，包括应用、锁文件、文档、不可变原始证据、模型缓存与SQL迁移；密钥扫描未发现真实凭证。依赖、构建产物、环境私密文件及本机检查／截图依照 `.gitignore` 排除，`.env.example` 保留空值模板。Git 作者使用本仓库的 GitHub noreply 邮箱，没有改写全局身份或保存新凭证。
+
+README 已改为从仓库克隆的启动步骤；本记录和README作为第二次文档提交同步，不改应用行为，不重复TASK15已通过的构建／测试。没有部署网站、激活云服务、收费或修改仓库可见性为公开。
