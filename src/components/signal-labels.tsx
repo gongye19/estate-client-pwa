@@ -5,6 +5,10 @@ import { CONFIDENCE_BANDS, jevAssessment, confidenceBand, confidenceLabel } from
 
 export const SHORT_PLATFORMS: Record<Platform,string> = { wechat:"公众号",channels:"视频号",xhs:"小红书",douyin:"抖音" };
 
+export function SignalAvatar({ name }: { name: string }) {
+  return <span className="signal-avatar" aria-hidden="true">{Array.from(name.replace("演示用户 · ","").trim())[0]?.toUpperCase() ?? "?"}</span>;
+}
+
 export function PlatformMark({ platform }: { platform: Platform }) {
   const Icon = { wechat:MessageCircle,channels:Video,xhs:BookOpen,douyin:Music2 }[platform];
   return <span className="platform-mark" data-platform={platform} title={PLATFORMS[platform]}><Icon aria-hidden="true" />{SHORT_PLATFORMS[platform]}</span>;

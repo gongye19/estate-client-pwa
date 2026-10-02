@@ -12,7 +12,7 @@ import { REPLAY_RECORDS } from "@/lib/demo-fixtures";
 import { useDemoStore } from "@/lib/store";
 import { useRecords } from "./records-provider";
 import { RecordDetail, formatTime } from "./record-detail";
-import { PlatformMark, PlatformFilter, ConfidenceLegend, DatasetMark, IntentMark } from "./signal-labels";
+import { SignalAvatar, PlatformMark, PlatformFilter, ConfidenceLegend, DatasetMark, IntentMark } from "./signal-labels";
 
 export function LeadsView() {
   const { store, save } = useDemoStore();
@@ -55,7 +55,7 @@ export function LeadsView() {
     <ConfidenceLegend />
     {(playing || cursor>0) && <div className="replay-status" role="status" aria-live="polite">{playing ? "回放中" : "回放结束"} {cursor}/{REPLAY_RECORDS.length}</div>}
     {notice && <Alert variant={notice.error ? "destructive" : "default"} className="action-notice">{notice.error ? <AlertCircle /> : <Check />}<AlertDescription role="status">{notice.text}</AlertDescription></Alert>}
-    {!filtered.length ? <Empty><EmptyHeader><EmptyMedia variant="icon"><SearchX /></EmptyMedia><EmptyTitle>没有符合条件的消息</EmptyTitle><EmptyDescription>试试其他筛选条件。</EmptyDescription></EmptyHeader><Button variant="outline" onClick={resetFilters}>清除筛选</Button></Empty> : <ItemGroup className="signal-list" aria-label="潜在客户消息">{filtered.map(r=><Item role="listitem" key={r.id} className="signal-item" data-replay={r.nativeId.startsWith("demo-replay-")}><ItemContent className="signal-content"><div className="signal-heading"><div className="signal-person"><strong title={r.authorName}>{r.authorName || "昵称未提供"}</strong><PlatformMark platform={r.platform} /><DatasetMark dataset={r.dataset} /></div><div className="signal-aside"><IntentMark records={[r]} /><span className="signal-time">{formatTime(r.publishedAt)}</span></div></div><button className="record-excerpt" onClick={()=>setSelected(r.id)} aria-label={`查看 ${r.authorName} 的原文`}><span className="excerpt-text">{r.text}</span></button></ItemContent><ItemActions className="signal-actions">{star(r)}</ItemActions></Item>)}</ItemGroup>}
+    {!filtered.length ? <Empty><EmptyHeader><EmptyMedia variant="icon"><SearchX /></EmptyMedia><EmptyTitle>没有符合条件的消息</EmptyTitle><EmptyDescription>试试其他筛选条件。</EmptyDescription></EmptyHeader><Button variant="outline" onClick={resetFilters}>清除筛选</Button></Empty> : <ItemGroup className="signal-list" aria-label="潜在客户消息">{filtered.map(r=><Item role="listitem" key={r.id} className="signal-item" data-replay={r.nativeId.startsWith("demo-replay-")}><SignalAvatar name={r.authorName} /><ItemContent className="signal-content"><div className="signal-heading"><div className="signal-person"><strong title={r.authorName}>{r.authorName || "昵称未提供"}</strong><PlatformMark platform={r.platform} /><DatasetMark dataset={r.dataset} /></div><div className="signal-aside"><IntentMark records={[r]} /><span className="signal-time">{formatTime(r.publishedAt)}</span></div></div><button className="record-excerpt" onClick={()=>setSelected(r.id)} aria-label={`查看 ${r.authorName} 的原文`}><span className="excerpt-text">{r.text}</span></button></ItemContent><ItemActions className="signal-actions">{star(r)}</ItemActions></Item>)}</ItemGroup>}
     <RecordDetail record={selectedRecord} customer={selectedRecord ? customers.get(customerKey(selectedRecord)) ?? null : null} records={records} store={store} onClose={()=>setSelected(null)} onTag={updateTag} onFavorite={favorite} />
   </div>;
 }

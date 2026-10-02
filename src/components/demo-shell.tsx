@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, Users, Radio, Info, AlertCircle } from "lucide-react";
+import { Building2, Inbox, Users, Radio, Info, AlertCircle } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useDemoStore } from "@/lib/store";
 
 export function DemoShell({ children }: { children: React.ReactNode }) {
-  return <TooltipProvider><SidebarProvider><WorkspaceShell>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
+  return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "14rem" } as React.CSSProperties}><WorkspaceShell>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
 }
 
 function WorkspaceShell({ children }: { children: React.ReactNode }) {
@@ -24,6 +24,7 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
       <a href="#main-content" className="skip-link">跳到主内容</a>
         <Sidebar collapsible="icon">
           <SidebarHeader className="workspace-header">
+            <span className="workspace-mark" aria-hidden="true"><Building2 /></span>
             <span className="workspace-name group-data-[collapsible=icon]:hidden">港房线索</span>
             <Badge variant="outline" className="group-data-[collapsible=icon]:hidden">本机</Badge>
           </SidebarHeader>
@@ -34,7 +35,7 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
                   {[{ href: "/leads", title: "消息看板", icon: Inbox }, { href: "/customers", title: "客户看板", icon: Users }, { href: "/sources", title: "监控账号", icon: Radio }].map(item => (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.title}>
-                        <Link href={item.href} onClick={() => setOpenMobile(false)}><item.icon /><span>{item.title}</span></Link>
+                        <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpenMobile(false)}><item.icon /><span>{item.title}</span></Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
