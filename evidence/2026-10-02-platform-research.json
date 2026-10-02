@@ -1,0 +1,1870 @@
+{
+  "recorded_at": "2026-10-02 Asia/Hong_Kong",
+  "kind": "catalogue-and-live-result-audit; not full provider raw responses",
+  "limits": "Sample scope only. No platform-wide completeness proven. Prices are request/page/record specific. API end flags are not independent completeness proof.",
+  "calls": [
+    {
+      "name": "ig_search",
+      "status": 200,
+      "endpoint_id": "tikhub.x.instagram-v2-general-search",
+      "call_id": "56d962a665044433a3aeb7e6787131f3",
+      "cost_usd": 0.002,
+      "upstream_code": 200
+    },
+    {
+      "name": "threads_search",
+      "status": 200,
+      "endpoint_id": "tikhub.x.threads-web-search-recent",
+      "call_id": "f80a12adce5c44b9aeff1d8f9530d8b7",
+      "cost_usd": 0.002,
+      "upstream_code": 200
+    },
+    {
+      "name": "fb_profile",
+      "status": 200,
+      "endpoint_id": "scrapecreators.x.v1-facebook-profile-posts",
+      "call_id": "73b1a0cb60224143a8d331767d8714d6",
+      "cost_usd": 0.00188
+    },
+    {
+      "name": "youtube_comments",
+      "status": 200,
+      "endpoint_id": "tikhub.youtube.video.comments",
+      "call_id": "09c37fac440a4f51aac1a7afb3ef5e57",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "ig_comments",
+      "status": 200,
+      "endpoint_id": "tikhub.x.instagram-v2-fetch-post-comments",
+      "call_id": "9350743ffbfd4bf7b975f535a0c53545",
+      "cost_usd": 0.002,
+      "upstream_code": 200
+    },
+    {
+      "name": "threads_comments",
+      "status": 200,
+      "endpoint_id": "tikhub.x.threads-web-fetch-post-comments",
+      "call_id": "3304856c11ec4658a38601646fdf9b26",
+      "cost_usd": 0.002,
+      "upstream_code": 200
+    },
+    {
+      "name": "fb_comments",
+      "status": 200,
+      "endpoint_id": "scrapecreators.x.v1-facebook-post-comments",
+      "call_id": "b02000811ae74279a594f9511d6887cf",
+      "cost_usd": 0.00188
+    },
+    {
+      "name": "yt_reply_0",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "f5ca818db3d446d684f11eb8b2d5e920",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_1",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "2ab55a931c474355834af615b3ac1e13",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_2",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "d1641dfc7fbb4dceb3302fa501ced4a2",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_3",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "b9ac09a9116d4006b1ffe89d4a096990",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_4",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "9db3062f2c5544d9b3b20301032913c6",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_5",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "3662b7a867d2477ca8ea02be9ddfc889",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_6",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "92206c0a9e474856a2d4eca44d19aa57",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "yt_reply_7",
+      "status": 200,
+      "endpoint_id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "call_id": "0469c5d6c3d249998a5690559f8d9220",
+      "cost_usd": 0.001,
+      "upstream_code": 200
+    },
+    {
+      "name": "ig_replies",
+      "status": 200,
+      "endpoint_id": "tikhub.x.instagram-v2-fetch-comment-replies",
+      "call_id": "8b60541ea25547fd93990d848dd27ee9",
+      "cost_usd": 0.002,
+      "upstream_code": 200
+    },
+    {
+      "name": "forum_diffbot",
+      "status": 503,
+      "endpoint_id": "diffbot.x.extract-discussion",
+      "call_id": "2ec4d049f2f44abab8881c1f4cb7cb2f",
+      "cost_usd": 0
+    },
+    {
+      "name": "forum_tinyfish",
+      "status": 200,
+      "endpoint_id": "tinyfish.web.fetch",
+      "call_id": "b8da79afa89a4be9bf9dc9044548f25d",
+      "cost_usd": 0
+    }
+  ],
+  "total_actual_cost_usd": 0.02276,
+  "catalogue": [
+    {
+      "id": "tikhub.x.xiaohongshu-app-v2-get-note-sub-comments",
+      "name": "Xiaohongshu comment replies by note and comment id",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "queryParams": {
+          "note_id": {
+            "type": "string",
+            "required": false,
+            "note": "Note ID",
+            "example": "699916e6000000001d0253da"
+          },
+          "share_text": {
+            "type": "string",
+            "required": false,
+            "note": "Share link",
+            "example": "http://xhslink.com/o/8GqargIxrko"
+          },
+          "comment_id": {
+            "type": "string",
+            "required": true,
+            "note": "Parent comment ID",
+            "example": "699fb9930000000008030db6"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor, leave empty for first request, extract cursor from $.data.cursor for next page"
+          },
+          "index": {
+            "type": "integer",
+            "required": false,
+            "note": "Pagination index, pass 1 for first request, extract index from $.data.cursor for next page",
+            "example": 1
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-mp-v2-fetch-comment-replies",
+      "name": "WeChat article comment replies",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "url": {
+              "type": "string",
+              "note": "WeChat MP article URL (https://mp.weixin.qq.com/s/…)",
+              "required": true
+            },
+            "content_id": {
+              "type": "string",
+              "note": "content_id (numeric) of the target first-level comment; defaults to the first comment that has replies"
+            },
+            "offset": {
+              "type": "integer",
+              "note": "Reply pagination offset, 0 for first page; pass next_offset from the previous response when has_more=true"
+            },
+            "all_pages": {
+              "type": "boolean",
+              "note": "When true, ignore offset and fetch all replies at once"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.xiaohongshu-app-v2-get-note-comments",
+      "name": "Xiaohongshu note comments by note id or share link",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "queryParams": {
+          "note_id": {
+            "type": "string",
+            "required": false,
+            "note": "Note ID",
+            "example": "697c0eee000000000a03c308"
+          },
+          "share_text": {
+            "type": "string",
+            "required": false,
+            "note": "Share link",
+            "example": "http://xhslink.com/o/8GqargIxrko"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor, leave empty for first request"
+          },
+          "index": {
+            "type": "integer",
+            "required": false,
+            "note": "Comment index, pass 0 for first request",
+            "example": 0
+          },
+          "pageArea": {
+            "type": "string",
+            "required": false,
+            "note": "折叠状态: UNFOLDED(默认-展开), FOLDED(折叠)",
+            "example": "UNFOLDED"
+          },
+          "sort_strategy": {
+            "type": "string",
+            "required": false,
+            "note": "Sort strategy: default, latest_v2, like_count",
+            "example": "latest_v2"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-mp-v2-fetch-article-comments",
+      "name": "WeChat article comments",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "url": {
+              "type": "string",
+              "note": "WeChat MP article URL (https://mp.weixin.qq.com/s/…)",
+              "required": true
+            },
+            "buffer": {
+              "type": "string",
+              "note": "Pagination cursor, leave empty for first page; pass buffer from the previous response"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-channels-v2-fetch-user-videos",
+      "name": "WeChat Channels user's videos",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "username": {
+              "type": "string",
+              "note": "WeChat Channels finder username (v2_…@finder format)",
+              "required": true
+            },
+            "last_buffer": {
+              "type": "string",
+              "note": "Pagination cursor (base64), leave empty for first page"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure (recommended for media download)"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-channels-v2-fetch-video-comments",
+      "name": "WeChat Channels video comments",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "object_id": {
+              "type": "string",
+              "note": "Video objectId (numeric)",
+              "required": true
+            },
+            "last_buffer": {
+              "type": "string",
+              "note": "Pagination cursor (base64), leave empty for first page"
+            },
+            "comment_id": {
+              "type": "string",
+              "note": "Pass a commentId (numeric) to expand its replies, leave empty for first-level comments"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.xiaohongshu-app-v2-get-image-note-detail",
+      "name": "Xiaohongshu image note details by note id or link",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "queryParams": {
+          "note_id": {
+            "type": "string",
+            "required": false,
+            "note": "Note ID",
+            "example": "697c0eee000000000a03c308"
+          },
+          "share_text": {
+            "type": "string",
+            "required": false,
+            "note": "Share link",
+            "example": "http://xhslink.com/o/8GqargIxrko"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.xiaohongshu-app-v2-search-notes",
+      "name": "Search Xiaohongshu notes by keyword and filters",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "queryParams": {
+          "keyword": {
+            "type": "string",
+            "required": true,
+            "note": "Search keyword",
+            "example": "美食推荐"
+          },
+          "page": {
+            "type": "integer",
+            "required": false,
+            "note": "Page number, start from 1",
+            "example": 1
+          },
+          "sort_type": {
+            "type": "string",
+            "required": false,
+            "note": "Sort type",
+            "example": "general"
+          },
+          "note_type": {
+            "type": "string",
+            "required": false,
+            "note": "笔记类型/Note type: 不限, 视频笔记, 普通笔记, 直播笔记",
+            "example": "不限"
+          },
+          "time_filter": {
+            "type": "string",
+            "required": false,
+            "note": "发布时间筛选/Time filter: 不限, 一天内, 一周内, 半年内",
+            "example": "不限"
+          },
+          "search_id": {
+            "type": "string",
+            "required": false,
+            "note": "Search ID for pagination"
+          },
+          "search_session_id": {
+            "type": "string",
+            "required": false,
+            "note": "Search session ID for pagination"
+          },
+          "source": {
+            "type": "string",
+            "required": false,
+            "note": "Source",
+            "example": "explore_feed"
+          },
+          "ai_mode": {
+            "type": "integer",
+            "required": false,
+            "note": "AI mode: 0=off, 1=on",
+            "example": 0
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-mp-v2-fetch-account-articles",
+      "name": "WeChat Official Account articles",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "username": {
+              "type": "string",
+              "note": "Official account gh_username (gh_…)",
+              "required": true
+            },
+            "page_size": {
+              "type": "integer",
+              "note": "Articles per page, range 10-20, default 20"
+            },
+            "offset": {
+              "type": "string",
+              "note": "Pagination cursor (base64), leave empty for first page; for the next page pass next_offset from the previous response"
+            },
+            "item_show_type": {
+              "type": "string",
+              "note": "Content tab: empty/0=articles (default), 5=videos, 7=audios, 8=image-text posts"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-mp-v2-fetch-article-detail",
+      "name": "WeChat article details",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "url": {
+              "type": "string",
+              "note": "WeChat MP article URL (https://mp.weixin.qq.com/s/… or long URL with __biz)",
+              "required": true
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.wechat-channels-v2-fetch-video-detail",
+      "name": "WeChat Channels video details",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "object_id": {
+              "type": "string",
+              "note": "Video objectId (numeric, highest priority)"
+            },
+            "export_id": {
+              "type": "string",
+              "note": "exportId from search results (starts with export/, expires soon)"
+            },
+            "object_nonce_id": {
+              "type": "string",
+              "note": "Optional objectNonceId (numeric, improves hit rate)"
+            },
+            "share_url": {
+              "type": "string",
+              "note": "Share URL (https://weixin.qq.com/sph/…), used only when object_id and export_id are empty"
+            },
+            "raw": {
+              "type": "boolean",
+              "note": "True=raw response; False=simplified parsed structure (recommended for media download)"
+            }
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.xiaohongshu-app-v2-get-user-posted-notes",
+      "name": "Xiaohongshu user's notes by user id or share link",
+      "usd_per_call": 0.01,
+      "cost": {
+        "type": "per_success",
+        "value": 0.01,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.01
+      },
+      "input": {
+        "queryParams": {
+          "user_id": {
+            "type": "string",
+            "required": false,
+            "note": "User ID",
+            "example": "61b46d790000000010008153"
+          },
+          "share_text": {
+            "type": "string",
+            "required": false,
+            "note": "Share link",
+            "example": "http://xhslink.com/o/8GqargIxrko"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor, leave empty for first request"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.instagram-v2-general-search",
+      "name": "Search Instagram across all content by keyword",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "keyword": {
+            "type": "string",
+            "required": true,
+            "note": "Search keyword",
+            "example": "cat"
+          },
+          "pagination_token": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination token"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.instagram-v2-fetch-user-posts",
+      "name": "Instagram user's posts by username or user id",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "username": {
+            "type": "string",
+            "required": false,
+            "note": "Username",
+            "example": "instagram"
+          },
+          "user_id": {
+            "type": "string",
+            "required": false,
+            "note": "User ID",
+            "example": "18527"
+          },
+          "pagination_token": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination token"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.instagram-v1-fetch-post-by-url",
+      "name": "Instagram post details by post URL",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "post_url": {
+            "type": "string",
+            "required": true,
+            "note": "Post URL",
+            "example": "https://www.instagram.com/p/DPwhVB-jo9k/"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.instagram-v2-fetch-post-comments",
+      "name": "Instagram post comments by shortcode or URL",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "code_or_url": {
+            "type": "string",
+            "required": true,
+            "note": "Post shortcode or URL",
+            "example": "DRhvwVLAHAG"
+          },
+          "sort_by": {
+            "type": "string",
+            "required": false,
+            "note": "Sort by: recent or popular",
+            "example": "recent"
+          },
+          "pagination_token": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination token"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.instagram-v2-fetch-comment-replies",
+      "name": "Instagram comment replies by shortcode or URL",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "code_or_url": {
+            "type": "string",
+            "required": true,
+            "note": "Post shortcode or URL",
+            "example": "DRhvwVLAHAG"
+          },
+          "comment_id": {
+            "type": "string",
+            "required": true,
+            "note": "Comment ID",
+            "example": "18067775592012345"
+          },
+          "pagination_token": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination token"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "scrapecreators.x.v1-facebook-profile-posts",
+      "name": "Facebook page posts by URL or page id",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": false,
+            "note": "Facebook profile URL",
+            "example": "https://www.facebook.com/pacemorby"
+          },
+          "pageId": {
+            "type": "string",
+            "required": false,
+            "note": "Facebook profile page id",
+            "example": "100063669491743"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "To paginate through the posts",
+            "example": "Cg8Ob3JnYW5pY19jdXJzb3IJA..."
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/facebook/profile/posts"
+    },
+    {
+      "id": "scrapecreators.x.v1-facebook-group-posts",
+      "name": "Facebook group posts by URL or group id",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": false,
+            "note": "The URL of the group",
+            "example": "https://www.facebook.com/groups/1270525996445602/"
+          },
+          "group_id": {
+            "type": "string",
+            "required": false,
+            "note": "The ID of the group",
+            "example": "742354120555345"
+          },
+          "sort_by": {
+            "type": "string",
+            "required": false,
+            "note": "How to sort the posts",
+            "example": "TOP_POSTS"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "The cursor to paginate to the next page",
+            "example": "AQHRBjJCelNvdGRjH8s2j-6..."
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/facebook/group/posts"
+    },
+    {
+      "id": "scrapecreators.x.v1-facebook-post",
+      "name": "Facebook post or reel by URL",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": true,
+            "note": "The URL of the post to get",
+            "example": "https://www.facebook.com/reel/1535656380759655"
+          },
+          "cache_max_age": {
+            "type": "string",
+            "required": false,
+            "note": "If we have a response in the cache that is this many days old or newer, return the cached response (0 credits, with \"cached\": true and a \"cached_at\" timestamp). Otherwise, scrape a live result (1 credit). [See the Cac...",
+            "example": "7d"
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/facebook/post"
+    },
+    {
+      "id": "scrapecreators.x.v1-facebook-post-comments",
+      "name": "Facebook post or reel comments by URL",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": false,
+            "note": "Facebook post URL (or reel URL)",
+            "example": "https://www.facebook.com/reel/753347914167361"
+          },
+          "feedback_id": {
+            "type": "string",
+            "required": false,
+            "note": "Using feedback_id (instead of url) will *really* speed up the request. You can get the feedback_id when you make a request to /v1/facebook/post.",
+            "example": "ZmVlZGJhY2s6MTQ0NzY1NjMyMzM4Mzg0OA=="
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Cursor to get more comments. Get 'cursor' from previous response.",
+            "example": "MToxNzU3MTA2NzYyOgF1P1VkxpkA9Ds4..."
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/facebook/post/comments"
+    },
+    {
+      "id": "scrapecreators.x.v1-facebook-post-comment-replies",
+      "name": "Facebook comment replies by feedback id",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "feedback_id": {
+            "type": "string",
+            "required": true,
+            "note": "The *feedback_id* of the comment. Be careful, this is not the comment id. You can get the feedback_id from the /v1/facebook/post/comments endpoint.",
+            "example": "ZmVlZGJhY2s6MzM3MzYxMzI5OTQ4Nzc1NV8xOTI5NTk0OTE3Njg3MTcz"
+          },
+          "expansion_token": {
+            "type": "string",
+            "required": true,
+            "note": "The expansion_token of the comment. You can get the expansion_token from the /v1/facebook/post/comments endpoint.",
+            "example": "MjoxNzc4NjM1MDM3OgF_JaMa3kMP9RIWC...."
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "The cursor to paginate to the next page",
+            "example": "MToxNzc4NjM1MTIyOgF_w6rc3oH0HrKM2dLjla6A..."
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/facebook/post/comment/replies"
+    },
+    {
+      "id": "justoneapi.x.facebook-search-post-v1",
+      "name": "Search public Facebook posts by keyword",
+      "usd_per_call": 0.02952,
+      "cost": {
+        "type": "per_success",
+        "value": 0.2,
+        "currency": "CNY",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://www.justoneapi.com/",
+        "checked": "2026-07-28",
+        "confidence": "documented",
+        "note": "billed only on success (code 0); errors free",
+        "usd": 0.02952
+      },
+      "input": {
+        "queryParams": {
+          "keyword": {
+            "type": "string",
+            "required": true,
+            "note": "Keyword to search for in public posts. Supports basic text matching."
+          },
+          "startDate": {
+            "type": "string",
+            "required": false,
+            "note": "Start date for the search range (inclusive), formatted as yyyy-MM-dd."
+          },
+          "endDate": {
+            "type": "string",
+            "required": false,
+            "note": "End date for the search range (inclusive), formatted as yyyy-MM-dd."
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor for fetching the next set of results.",
+            "example": ""
+          }
+        }
+      },
+      "docs_url": "https://docs.justoneapi.com/en/api/facebook/post-search-v1"
+    },
+    {
+      "id": "tikhub.x.threads-web-search-recent",
+      "name": "Search recent Threads posts by keyword",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "query": {
+            "type": "string",
+            "required": true,
+            "note": "Search query",
+            "example": "bitcoin"
+          },
+          "end_cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor (optional)"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.threads-web-fetch-user-posts",
+      "name": "Threads user's posts by user id",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "user_id": {
+            "type": "string",
+            "required": true,
+            "note": "User ID",
+            "example": "63625256886"
+          },
+          "end_cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor (optional)"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.threads-web-fetch-post-detail-v2",
+      "name": "Threads post details by short code or URL",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "post_id": {
+            "type": "string",
+            "required": false,
+            "note": "Post short code",
+            "example": "DPVUglOjOUu"
+          },
+          "url": {
+            "type": "string",
+            "required": false,
+            "note": "Full post URL",
+            "example": "https://www.threads.com/@taylorswift/post/DPVUglOjOUu"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.threads-web-fetch-post-comments",
+      "name": "Threads post comments by post id",
+      "usd_per_call": 0.002,
+      "cost": {
+        "type": "per_success",
+        "value": 0.002,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.002
+      },
+      "input": {
+        "queryParams": {
+          "post_id": {
+            "type": "string",
+            "required": true,
+            "note": "Post ID",
+            "example": "3390920896561588969"
+          },
+          "end_cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Pagination cursor (optional)"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.youtube.video.comments",
+      "name": "YouTube video comments by video id",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "video_id": {
+            "type": "string",
+            "required": true,
+            "example": "dQw4w9WgXcQ"
+          },
+          "language_code": {
+            "type": "string",
+            "required": false,
+            "note": "default zh-CN",
+            "example": "en-US"
+          },
+          "country_code": {
+            "type": "string",
+            "required": false,
+            "note": "default US"
+          },
+          "sort_by": {
+            "type": "string",
+            "required": false,
+            "note": "top (default) | newest"
+          },
+          "continuation_token": {
+            "type": "string",
+            "required": false,
+            "note": "pagination token from the previous response"
+          },
+          "need_format": {
+            "type": "boolean",
+            "required": false
+          }
+        }
+      },
+      "docs_url": "https://docs.tikhub.io/"
+    },
+    {
+      "id": "tikhub.x.youtube-web-v2-get-video-comment-replies",
+      "name": "YouTube video comment replies by token",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "continuation_token": {
+            "type": "string",
+            "required": true,
+            "note": "Reply continuation token from first-level comment"
+          },
+          "language_code": {
+            "type": "string",
+            "required": false,
+            "note": "Language code",
+            "example": "zh-CN"
+          },
+          "country_code": {
+            "type": "string",
+            "required": false,
+            "note": "Country code",
+            "example": "US"
+          },
+          "need_format": {
+            "type": "boolean",
+            "required": false,
+            "note": "Whether to clean and format the data",
+            "example": true
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "diffbot.x.extract-discussion",
+      "name": "Extract forum posts and comments from a thread URL",
+      "usd_per_call": 0.001196,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "page",
+        "source": "observed",
+        "source_url": "https://www.diffbot.com/pricing/",
+        "checked": "2026-07-31",
+        "confidence": "verified",
+        "note": "1 credit per page (2 with useProxy=default) OBSERVED 2026-07-31 — GET /v4/account's daily usage rows reconcile exactly to credits = 25*entities + 1*extractions + 1*nlp on two independent days — 2026-07-28 billed 136 for 5 entities + 10 extractions + 1 nlp, and 2026-07-30 billed 60 for 2 + 9 + 1, which is the whole charge with nothing left over. The 2-credit useProxy=default rate was not exercised and stays documented.",
+        "usd": 0.001196
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": true,
+            "note": "target URL to extract",
+            "example": "https://forum.gl-inet.com/t/ssh-connection-protocol-does-not-work-well-between-vpn-clients/22779"
+          },
+          "fields": {
+            "type": "string",
+            "required": false,
+            "note": "comma-delimited optional fields: links, extlinks, meta, querystring, breadcrumb, sentiment"
+          },
+          "paging": {
+            "type": "boolean",
+            "required": false,
+            "note": "pass false to disable automatic multi-page concatenation",
+            "example": true
+          },
+          "maxPages": {
+            "type": "integer",
+            "required": false,
+            "note": "max pages in a thread to automatically concatenate",
+            "example": 20
+          },
+          "renderDelay": {
+            "type": "integer",
+            "required": false,
+            "note": "extra rendering ms before DOM extraction, max 180000"
+          },
+          "scroll": {
+            "type": "string",
+            "required": false,
+            "note": "'slow' or 'fast' — triggers lazy-loaded content"
+          },
+          "timeout": {
+            "type": "integer",
+            "required": false,
+            "example": 30000
+          },
+          "proxy": {
+            "type": "string",
+            "required": false
+          },
+          "proxyAuth": {
+            "type": "string",
+            "required": false
+          },
+          "useProxy": {
+            "type": "string",
+            "required": false,
+            "note": "'default' = datacenter proxy (2 credits/page); 'none' disables"
+          },
+          "callback": {
+            "type": "string",
+            "required": false
+          }
+        },
+        "note": "different HOST than base_url — api.diffbot.com, not kg.diffbot.com"
+      },
+      "docs_url": "https://docs.diffbot.com/reference/discussion"
+    },
+    {
+      "id": "tinyfish.web.fetch",
+      "name": "Fetch clean page content",
+      "usd_per_call": 0,
+      "cost": {
+        "type": "free",
+        "value": 0,
+        "currency": "USD",
+        "unit": "call",
+        "source": "docs",
+        "source_url": "https://www.tinyfish.ai/pricing",
+        "checked": "2026-09-23",
+        "confidence": "verified",
+        "note": "TinyFish lists Fetch at $0.00 per URL; a live fetch left the wallet unchanged.",
+        "usd": 0
+      },
+      "input": {
+        "bodyType": "json",
+        "body": {
+          "urls": {
+            "type": "array[string]",
+            "required": true,
+            "minItems": 1,
+            "maxItems": 10,
+            "example": [
+              "https://example.com"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "required": false
+          },
+          "format": {
+            "type": "string",
+            "required": false,
+            "default": "markdown",
+            "enum": [
+              "html",
+              "markdown",
+              "json"
+            ]
+          },
+          "links": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "image_links": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "page_metadata": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "ttl": {
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "note": "TinyFish cache lifetime in seconds; 0 requests a fresh fetch."
+          },
+          "per_url_timeout_ms": {
+            "type": "integer",
+            "required": false,
+            "min": 1
+          },
+          "if_none_match": {
+            "type": "string",
+            "required": false
+          },
+          "if_modified_since": {
+            "type": "string",
+            "required": false
+          },
+          "include_etag_and_last_modified": {
+            "type": "boolean",
+            "required": false,
+            "default": false
+          },
+          "include_selectors": {
+            "type": "array[string]",
+            "required": false
+          },
+          "exclude_selectors": {
+            "type": "array[string]",
+            "required": false
+          }
+        }
+      },
+      "docs_url": "https://docs.tinyfish.ai/api-reference/fetch-and-extract-content-from-urls"
+    },
+    {
+      "id": "fetchinio.linkedin.post.comments",
+      "name": "LinkedIn post comments by URL or URN",
+      "usd_per_call": 0.0015,
+      "cost": {
+        "type": "per_call",
+        "value": 0.0015,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "observed",
+        "source_url": "https://fetchin.io/pricing/credits",
+        "checked": "2026-09-24",
+        "confidence": "verified",
+        "note": "One credit per successful call. Fetchin also bills one credit for a 404; without provider-reported charge evidence treg releases rejected responses and absorbs that upstream cost.",
+        "usd": 0.0015
+      },
+      "input": {
+        "queryParams": {
+          "postUrlOrUrn": {
+            "type": "string",
+            "required": true,
+            "example": "urn:li:activity:7508596155145043968",
+            "note": "Post URL, activity URN or share URN."
+          },
+          "count": {
+            "type": "integer",
+            "required": false,
+            "default": 100,
+            "min": 1,
+            "max": 100
+          },
+          "start": {
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "min": 0
+          },
+          "paginationToken": {
+            "type": "string",
+            "required": false,
+            "note": "Pass the token from the previous response unchanged when present."
+          }
+        },
+        "note": "Advance start by the number of comments returned and preserve paginationToken when the response supplies one. Keep paging while hasMore is true."
+      },
+      "docs_url": "https://docs.fetchin.io/api-reference/endpoint/get-post-comments"
+    },
+    {
+      "id": "scrapecreators.x.v1-reddit-post-comments",
+      "name": "Reddit post comments by URL",
+      "usd_per_call": 0.00188,
+      "cost": {
+        "type": "per_call",
+        "value": 1,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://docs.scrapecreators.com/openapi.json",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.00188
+      },
+      "input": {
+        "queryParams": {
+          "url": {
+            "type": "string",
+            "required": true,
+            "note": "Reddit post URL",
+            "example": "https://www.reddit.com/r/AskReddit/comments/ablzuq/people_who_havent_pooped_in_2019_yet_why_are_you/"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Cursor to get more comments, or replies.",
+            "example": "ed1lvsa,ed3fnpq,ed25l2w"
+          },
+          "trim": {
+            "type": "boolean",
+            "required": false,
+            "note": "Set to true for a trimmed down version of the response",
+            "example": "false"
+          }
+        }
+      },
+      "docs_url": "https://docs.scrapecreators.com/reddit/post/comments"
+    },
+    {
+      "id": "tikhub.x.twitter-web-fetch-latest-post-comments",
+      "name": "X (Twitter) newest post comments by tweet id",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "tweet_id": {
+            "type": "string",
+            "required": true,
+            "note": "Tweet ID",
+            "example": "1808168603721650364"
+          },
+          "cursor": {
+            "type": "string",
+            "required": false,
+            "note": "Cursor"
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.douyin-app-v3-fetch-video-comments",
+      "name": "Douyin video comments by video id",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "aweme_id": {
+            "type": "string",
+            "required": true,
+            "note": "Video id",
+            "example": "7448118827402972455"
+          },
+          "cursor": {
+            "type": "integer",
+            "required": false,
+            "note": "Cursor",
+            "example": 0
+          },
+          "count": {
+            "type": "integer",
+            "required": false,
+            "note": "Number",
+            "example": 20
+          }
+        }
+      },
+      "docs_url": ""
+    },
+    {
+      "id": "tikhub.x.douyin-app-v3-fetch-video-comment-replies",
+      "name": "Douyin comment replies by video and comment id",
+      "usd_per_call": 0.001,
+      "cost": {
+        "type": "per_success",
+        "value": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "rate_card_api",
+        "source_url": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+        "checked": "2026-07-28",
+        "confidence": "verified",
+        "usd": 0.001
+      },
+      "input": {
+        "queryParams": {
+          "item_id": {
+            "type": "string",
+            "required": true,
+            "note": "Video id",
+            "example": "7354666303006723354"
+          },
+          "comment_id": {
+            "type": "string",
+            "required": true,
+            "note": "Comment id",
+            "example": "7354669356632638218"
+          },
+          "cursor": {
+            "type": "integer",
+            "required": false,
+            "note": "Cursor",
+            "example": 0
+          },
+          "count": {
+            "type": "integer",
+            "required": false,
+            "note": "Number",
+            "example": 20
+          }
+        }
+      },
+      "docs_url": ""
+    }
+  ],
+  "cost_model": {
+    "discovery": 1000,
+    "detail": 1000,
+    "root": 5000,
+    "reply": 20000,
+    "chinese": 270,
+    "instagram": 53,
+    "threads": 54,
+    "facebook": 53.523999999999994,
+    "forumsEach": 11.96,
+    "total": 1018.364,
+    "hkdBudget": 7943.2392,
+    "sixPlatforms": 916.524,
+    "newThree": 106.524
+  },
+  "observations": {
+    "instagram": {
+      "query": "香港買樓",
+      "actual_search_items": 8,
+      "reported_search_count": 13,
+      "search_has_token": true,
+      "post_url": "https://www.instagram.com/p/DYUpiQ9y1O5/",
+      "reported_post_comment_count": 673,
+      "first_page_roots": 15,
+      "roots_have_next_token": true,
+      "independent_reply_test": {
+        "expected": 1,
+        "actual": 1,
+        "has_next_token": false
+      },
+      "all_comments_collected": false
+    },
+    "facebook": {
+      "profile_url": "https://www.facebook.com/centaline",
+      "profile_posts_in_first_page": 3,
+      "profile_has_next_cursor": true,
+      "post_url": "https://www.facebook.com/centaline/posts/pfbid02i36aFfbVUAxBUtYq7kTUNuevsZYz91gYaqLZo4KnR61VnZ5DaedTcuMneNWwAc8Gl",
+      "reported_comment_count": 1,
+      "api_root_count": 1,
+      "reported_replies": 0,
+      "api_has_next_page": false,
+      "independent_ui_check": false
+    },
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=gmQQKhSAp6M",
+      "root_count": 12,
+      "root_has_next_token": false,
+      "reply_count": 9,
+      "total_sample_records": 21,
+      "reply_checks": [
+        {
+          "id": "UgwhEC-9vf_pZ6Kp2Yx4AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "UgyRQXUjESMacE4BLaV4AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "Ugyhdl0Nt0K-8_I4Fi94AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "Ugx1gX8eZtjH44Bp4wJ4AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "UgyLz9LBm4glsEsSf9x4AaABAg",
+          "expected": 2,
+          "actual": 2,
+          "more": false
+        },
+        {
+          "id": "UgxpHoDWc40KoYnQCzp4AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "UgwDd4S8T0M3Ze3ynD94AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        },
+        {
+          "id": "UgyxDfXkoNAJReWzvdN4AaABAg",
+          "expected": 1,
+          "actual": 1,
+          "more": false
+        }
+      ],
+      "independent_ui_check": false,
+      "source": "TikHub paid fallback; official key not connected"
+    },
+    "threads": {
+      "query": "香港買樓",
+      "search_posts": 18,
+      "post_url": "https://www.threads.net/@frances_is_francie/post/Dd9BNFvGpRT",
+      "post_pk": "3998357341733557331",
+      "reported_direct_replies": 21,
+      "comment_response_edges": 16,
+      "flattened_post_nodes": 20,
+      "flattened_nodes_include_original_post": true,
+      "has_next_page": true,
+      "end_cursor": null,
+      "edge_cursors_empty": true,
+      "blocking_issue": "No usable pagination token; total replies not collected"
+    },
+    "forums": {
+      "diffbot_status": 503,
+      "diffbot_failure": "provider_capacity_unavailable; not charged",
+      "diffbot_not_before_utc": "2026-10-02 07:17",
+      "tinyfish_targets": [
+        "https://www.discuss.com.hk/viewthread.php?tid=31070437&tr_des=exm",
+        "https://lihkg.com/thread/3885858/page/1"
+      ],
+      "tinyfish_success_pages": 1,
+      "tinyfish_failed_pages": 1,
+      "discuss_error": "bot_blocked",
+      "lihkg_result": "Text available; structured author/comment identifiers and complete pagination not validated",
+      "complete_forum_collector": false
+    }
+  }
+}

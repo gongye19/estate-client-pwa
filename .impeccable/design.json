@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-02T13:34:32+00:00",
+  "title": "Design System: 港房线索",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "浅绿灰画布",
+        "tonalRamp": [
+          "oklch(15.00% 0.00249 165.08)",
+          "oklch(26.43% 0.00249 165.08)",
+          "oklch(37.86% 0.00249 165.08)",
+          "oklch(49.29% 0.00249 165.08)",
+          "oklch(60.71% 0.00249 165.08)",
+          "oklch(72.14% 0.00249 165.08)",
+          "oklch(83.57% 0.00249 165.08)",
+          "oklch(95.00% 0.00249 165.08)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "白色面板与侧栏",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "深墨正文",
+        "tonalRamp": [
+          "oklch(15.00% 0.02833 248.99)",
+          "oklch(26.43% 0.02833 248.99)",
+          "oklch(37.86% 0.02833 248.99)",
+          "oklch(49.29% 0.02833 248.99)",
+          "oklch(60.71% 0.02833 248.99)",
+          "oklch(72.14% 0.02833 248.99)",
+          "oklch(83.57% 0.02833 248.99)",
+          "oklch(95.00% 0.02833 248.99)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "强调绿",
+        "tonalRamp": [
+          "oklch(15.00% 0.08657 168.77)",
+          "oklch(26.43% 0.08657 168.77)",
+          "oklch(37.86% 0.08657 168.77)",
+          "oklch(49.29% 0.08657 168.77)",
+          "oklch(60.71% 0.08657 168.77)",
+          "oklch(72.14% 0.08657 168.77)",
+          "oklch(83.57% 0.08657 168.77)",
+          "oklch(95.00% 0.08657 168.77)"
+        ]
+      },
+      "secondary": {
+        "role": "primary",
+        "displayName": "浅绿状态底",
+        "tonalRamp": [
+          "oklch(15.00% 0.00750 164.94)",
+          "oklch(26.43% 0.00750 164.94)",
+          "oklch(37.86% 0.00750 164.94)",
+          "oklch(49.29% 0.00750 164.94)",
+          "oklch(60.71% 0.00750 164.94)",
+          "oklch(72.14% 0.00750 164.94)",
+          "oklch(83.57% 0.00750 164.94)",
+          "oklch(95.00% 0.00750 164.94)"
+        ]
+      },
+      "secondary-foreground": {
+        "role": "primary",
+        "displayName": "深绿状态文字",
+        "tonalRamp": [
+          "oklch(15.00% 0.07402 170.26)",
+          "oklch(26.43% 0.07402 170.26)",
+          "oklch(37.86% 0.07402 170.26)",
+          "oklch(49.29% 0.07402 170.26)",
+          "oklch(60.71% 0.07402 170.26)",
+          "oklch(72.14% 0.07402 170.26)",
+          "oklch(83.57% 0.07402 170.26)",
+          "oklch(95.00% 0.07402 170.26)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "浅灰分区",
+        "tonalRamp": [
+          "oklch(15.00% 0.00453 258.32)",
+          "oklch(26.43% 0.00453 258.32)",
+          "oklch(37.86% 0.00453 258.32)",
+          "oklch(49.29% 0.00453 258.32)",
+          "oklch(60.71% 0.00453 258.32)",
+          "oklch(72.14% 0.00453 258.32)",
+          "oklch(83.57% 0.00453 258.32)",
+          "oklch(95.00% 0.00453 258.32)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "次要文字",
+        "tonalRamp": [
+          "oklch(15.00% 0.02886 246.55)",
+          "oklch(26.43% 0.02886 246.55)",
+          "oklch(37.86% 0.02886 246.55)",
+          "oklch(49.29% 0.02886 246.55)",
+          "oklch(60.71% 0.02886 246.55)",
+          "oklch(72.14% 0.02886 246.55)",
+          "oklch(83.57% 0.02886 246.55)",
+          "oklch(95.00% 0.02886 246.55)"
+        ]
+      },
+      "destructive": {
+        "displayName": "错误红",
+        "tonalRamp": [
+          "oklch(15.00% 0.16794 25.25)",
+          "oklch(26.43% 0.16794 25.25)",
+          "oklch(37.86% 0.16794 25.25)",
+          "oklch(49.29% 0.16794 25.25)",
+          "oklch(60.71% 0.16794 25.25)",
+          "oklch(72.14% 0.16794 25.25)",
+          "oklch(83.57% 0.16794 25.25)",
+          "oklch(95.00% 0.16794 25.25)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "列表边界",
+        "tonalRamp": [
+          "oklch(15.00% 0.01017 238.52)",
+          "oklch(26.43% 0.01017 238.52)",
+          "oklch(37.86% 0.01017 238.52)",
+          "oklch(49.29% 0.01017 238.52)",
+          "oklch(60.71% 0.01017 238.52)",
+          "oklch(72.14% 0.01017 238.52)",
+          "oklch(83.57% 0.01017 238.52)",
+          "oklch(95.00% 0.01017 238.52)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "字段轮廓",
+        "tonalRamp": [
+          "oklch(15.00% 0.01553 241.80)",
+          "oklch(26.43% 0.01553 241.80)",
+          "oklch(37.86% 0.01553 241.80)",
+          "oklch(49.29% 0.01553 241.80)",
+          "oklch(60.71% 0.01553 241.80)",
+          "oklch(72.14% 0.01553 241.80)",
+          "oklch(83.57% 0.01553 241.80)",
+          "oklch(95.00% 0.01553 241.80)"
+        ]
+      },
+      "sidebar-accent": {
+        "role": "primary",
+        "displayName": "导航浅绿",
+        "tonalRamp": [
+          "oklch(15.00% 0.01328 159.91)",
+          "oklch(26.43% 0.01328 159.91)",
+          "oklch(37.86% 0.01328 159.91)",
+          "oklch(49.29% 0.01328 159.91)",
+          "oklch(60.71% 0.01328 159.91)",
+          "oklch(72.14% 0.01328 159.91)",
+          "oklch(83.57% 0.01328 159.91)",
+          "oklch(95.00% 0.01328 159.91)"
+        ]
+      },
+      "intent-medium": {
+        "displayName": "中意向浅橙底",
+        "tonalRamp": [
+          "oklch(15.00% 0.03520 85.41)",
+          "oklch(26.43% 0.03520 85.41)",
+          "oklch(37.86% 0.03520 85.41)",
+          "oklch(49.29% 0.03520 85.41)",
+          "oklch(60.71% 0.03520 85.41)",
+          "oklch(72.14% 0.03520 85.41)",
+          "oklch(83.57% 0.03520 85.41)",
+          "oklch(95.00% 0.03520 85.41)"
+        ]
+      },
+      "intent-medium-foreground": {
+        "displayName": "中意向深橙文字",
+        "tonalRamp": [
+          "oklch(15.00% 0.09476 67.05)",
+          "oklch(26.43% 0.09476 67.05)",
+          "oklch(37.86% 0.09476 67.05)",
+          "oklch(49.29% 0.09476 67.05)",
+          "oklch(60.71% 0.09476 67.05)",
+          "oklch(72.14% 0.09476 67.05)",
+          "oklch(83.57% 0.09476 67.05)",
+          "oklch(95.00% 0.09476 67.05)"
+        ]
+      },
+      "confidence-teal": {
+        "role": "secondary",
+        "displayName": "置信青绿",
+        "tonalRamp": [
+          "oklch(15.00% 0.08617 190.70)",
+          "oklch(26.43% 0.08617 190.70)",
+          "oklch(37.86% 0.08617 190.70)",
+          "oklch(49.29% 0.08617 190.70)",
+          "oklch(60.71% 0.08617 190.70)",
+          "oklch(72.14% 0.08617 190.70)",
+          "oklch(83.57% 0.08617 190.70)",
+          "oklch(95.00% 0.08617 190.70)"
+        ]
+      },
+      "confidence-blue": {
+        "role": "secondary",
+        "displayName": "置信蓝",
+        "tonalRamp": [
+          "oklch(15.00% 0.12773 262.40)",
+          "oklch(26.43% 0.12773 262.40)",
+          "oklch(37.86% 0.12773 262.40)",
+          "oklch(49.29% 0.12773 262.40)",
+          "oklch(60.71% 0.12773 262.40)",
+          "oklch(72.14% 0.12773 262.40)",
+          "oklch(83.57% 0.12773 262.40)",
+          "oklch(95.00% 0.12773 262.40)"
+        ]
+      },
+      "confidence-amber": {
+        "role": "secondary",
+        "displayName": "置信橙",
+        "tonalRamp": [
+          "oklch(15.00% 0.11898 67.69)",
+          "oklch(26.43% 0.11898 67.69)",
+          "oklch(37.86% 0.11898 67.69)",
+          "oklch(49.29% 0.11898 67.69)",
+          "oklch(60.71% 0.11898 67.69)",
+          "oklch(72.14% 0.11898 67.69)",
+          "oklch(83.57% 0.11898 67.69)",
+          "oklch(95.00% 0.11898 67.69)"
+        ]
+      },
+      "confidence-slate": {
+        "role": "neutral",
+        "displayName": "置信灰",
+        "tonalRamp": [
+          "oklch(15.00% 0.04072 257.42)",
+          "oklch(26.43% 0.04072 257.42)",
+          "oklch(37.86% 0.04072 257.42)",
+          "oklch(49.29% 0.04072 257.42)",
+          "oklch(60.71% 0.04072 257.42)",
+          "oklch(72.14% 0.04072 257.42)",
+          "oklch(83.57% 0.04072 257.42)",
+          "oklch(95.00% 0.04072 257.42)"
+        ]
+      },
+      "platform-rose": {
+        "role": "secondary",
+        "displayName": "小红书玫瑰",
+        "tonalRamp": [
+          "oklch(15.00% 0.17349 13.74)",
+          "oklch(26.43% 0.17349 13.74)",
+          "oklch(37.86% 0.17349 13.74)",
+          "oklch(49.29% 0.17349 13.74)",
+          "oklch(60.71% 0.17349 13.74)",
+          "oklch(72.14% 0.17349 13.74)",
+          "oklch(83.57% 0.17349 13.74)",
+          "oklch(95.00% 0.17349 13.74)"
+        ]
+      },
+      "platform-rose-soft": {
+        "role": "secondary",
+        "displayName": "小红书浅玫瑰底",
+        "tonalRamp": [
+          "oklch(15.00% 0.01640 8.16)",
+          "oklch(26.43% 0.01640 8.16)",
+          "oklch(37.86% 0.01640 8.16)",
+          "oklch(49.29% 0.01640 8.16)",
+          "oklch(60.71% 0.01640 8.16)",
+          "oklch(72.14% 0.01640 8.16)",
+          "oklch(83.57% 0.01640 8.16)",
+          "oklch(95.00% 0.01640 8.16)"
+        ]
+      },
+      "platform-ink-soft": {
+        "role": "neutral",
+        "displayName": "抖音淡墨底",
+        "tonalRamp": [
+          "oklch(15.00% 0.00744 260.73)",
+          "oklch(26.43% 0.00744 260.73)",
+          "oklch(37.86% 0.00744 260.73)",
+          "oklch(49.29% 0.00744 260.73)",
+          "oklch(60.71% 0.00744 260.73)",
+          "oklch(72.14% 0.00744 260.73)",
+          "oklch(83.57% 0.00744 260.73)",
+          "oklch(95.00% 0.00744 260.73)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "桌面页面标题",
+        "purpose": "桌面页面标题，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "headline-mobile": {
+        "displayName": "手机页面标题",
+        "purpose": "手机页面标题，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "title": {
+        "displayName": "二级标题",
+        "purpose": "二级标题，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "section": {
+        "displayName": "详情小节",
+        "purpose": "详情小节，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "正文，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "label": {
+        "displayName": "辅助说明",
+        "purpose": "辅助说明，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "chip": {
+        "displayName": "标签",
+        "purpose": "标签，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "navigation": {
+        "displayName": "当前导航",
+        "purpose": "当前导航600字重，普通导航400字重；44px高与10px半径。"
+      },
+      "workspace": {
+        "displayName": "工作区名",
+        "purpose": "工作区名，以 DESIGN.md 前言及源 CSS 级联为准。"
+      },
+      "record-author": {
+        "displayName": "列表昵称",
+        "purpose": "消息列表昵称桌面15px、手机14px；客户姓名继承14px正文，600字重。"
+      },
+      "detail-author": {
+        "displayName": "详情昵称",
+        "purpose": "详情昵称，以 DESIGN.md 前言及源 CSS 级联为准。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "detail-sheet",
+        "value": "0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a",
+        "purpose": "右侧详情 Sheet 的 shadow-lg；来自已构建 Tailwind CSS。"
+      },
+      {
+        "name": "filter-popover",
+        "value": "0 8px 24px #18243014",
+        "purpose": "日期／排序／收藏筛选弹层，来自全局CSS。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms",
+        "purpose": "按钮、字段、标签与导航状态过渡。"
+      },
+      {
+        "name": "overlay-dialog-duration",
+        "value": "100ms",
+        "purpose": "遮罩与添加账号对话框。"
+      },
+      {
+        "name": "sheet-duration",
+        "value": "200ms",
+        "purpose": "详情侧栏。"
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(.4, 0, .2, 1)",
+        "purpose": "现有默认状态／侧栏 easing；reduced-motion 时关闭动效。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "dialog-sm",
+        "value": "640px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "767px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "新增回放、查找后确认保存账号的主要操作；未选中匹配结果时确认禁用。",
+      "html": "<button class=\"ds-button-primary\">确认保存</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.6;height:32px;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:var(--radius);background:var(--primary);color:var(--primary-foreground);cursor:pointer;transition:all .15s cubic-bezier(.4,0,.2,1);}.ds-button-primary:hover{background:color-mix(in oklab,var(--primary) 80%,transparent);}.ds-button-primary:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);}.ds-button-primary:active:not([aria-haspopup]){transform:translateY(1px);}.ds-button-primary:disabled{opacity:.5;pointer-events:none;}@media(max-width:767px){.ds-button-primary{min-height:44px;}}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "查找账号、翻页、取消及未收藏状态。",
+      "html": "<button class=\"ds-button-outline\">取消</button>",
+      "css": ".ds-button-outline{display:inline-flex;align-items:center;justify-content:center;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.6;height:32px;min-height:36px;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--background);color:var(--foreground);cursor:pointer;transition:all .15s cubic-bezier(.4,0,.2,1);}.ds-button-outline:hover{background:var(--muted);}.ds-button-outline:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);}.ds-button-outline:active:not([aria-haspopup]){transform:translateY(1px);}.ds-button-outline:disabled{opacity:.5;pointer-events:none;}@media(max-width:767px){.ds-button-outline{min-height:44px;}}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition:none;}}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "已收藏记录的状态按钮。",
+      "html": "<button class=\"ds-button-secondary\">取消收藏</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.6;height:32px;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:var(--radius);background:var(--secondary);color:var(--secondary-foreground);cursor:pointer;transition:all .15s cubic-bezier(.4,0,.2,1);}.ds-button-secondary:hover{background:color-mix(in oklch,var(--secondary),var(--foreground) 5%);}.ds-button-secondary:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);}.ds-button-secondary:active:not([aria-haspopup]){transform:translateY(1px);}.ds-button-secondary:disabled{opacity:.5;pointer-events:none;}@media(max-width:767px){.ds-button-secondary{min-height:44px;}}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none;}}"
+    },
+    {
+      "name": "Ghost Icon Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "列表中未收藏记录的图标操作；无常驻底色。",
+      "html": "<button class=\"ds-button-ghost\" aria-label=\"收藏记录\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg></button>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.6;width:28px;height:28px;min-height:36px;padding:4px;border:1px solid transparent;border-radius:calc(var(--radius) * .8);background:transparent;color:var(--foreground);cursor:pointer;transition:all .15s cubic-bezier(.4,0,.2,1);}.ds-button-ghost:hover{background:var(--muted);}.ds-button-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);}.ds-button-ghost:active{transform:translateY(1px);}.ds-button-ghost:disabled{opacity:.5;pointer-events:none;}@media(max-width:767px){.ds-button-ghost{min-height:44px;min-width:44px;}}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "客户搜索及添加账号的名称／ID 查询字段；消息看板没有搜索框。",
+      "html": "<input class=\"ds-input\" aria-label=\"账号名称或 ID\" name=\"account-query\" autocomplete=\"off\" placeholder=\"例如：港房汤姆\" required maxlength=\"100\"/>",
+      "css": ".ds-input{box-sizing:border-box;width:100%;min-width:0;height:32px;padding:4px 10px;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.6;border:1px solid var(--input);border-radius:var(--radius);background:transparent;color:var(--foreground);transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1),border-color .15s cubic-bezier(.4,0,.2,1);}.ds-input::placeholder{color:var(--muted-foreground);}.ds-input:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);}.ds-input:disabled{background:color-mix(in oklab,var(--input) 50%,transparent);opacity:.5;pointer-events:none;}.ds-input[aria-invalid=true]{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in oklab,var(--destructive) 20%,transparent);}@media(max-width:767px){.ds-input{min-height:44px;}}@media(prefers-reduced-motion:reduce){.ds-input{transition:none;}}"
+    },
+    {
+      "name": "Workspace Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "白色侧栏中的三个任务入口；44px高、10px圆角，当前项浅绿底与绿色600字重。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"工作区\"><a class=\"ds-nav-link\" href=\"/leads\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/></svg><span>消息看板</span></a><a class=\"ds-nav-link\" href=\"/customers\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg><span>客户看板</span></a><a class=\"ds-nav-link\" href=\"/sources\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg><span>监控账号</span></a></nav>",
+      "css": ".ds-nav{display:grid;gap:6px;padding:8px 12px;background:var(--sidebar);color:var(--sidebar-foreground);font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;}.ds-nav-link{box-sizing:border-box;display:flex;align-items:center;gap:8px;height:44px;padding:8px 14px;border-radius:10px;color:var(--muted-foreground);text-decoration:none;font-size:.875rem;font-weight:400;line-height:1.25rem;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1);}.ds-nav-link:hover,.ds-nav-link:active{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);}.ds-nav-link[aria-current=page]{background:var(--secondary);color:var(--primary);font-weight:600;}.ds-nav-link:focus-visible{outline:2px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 2px var(--sidebar-ring);}.ds-nav-link svg{width:16px;height:16px;flex-shrink:0;}@media(prefers-reduced-motion:reduce){.ds-nav-link{transition:none;}}"
+    },
+    {
+      "name": "Outline Badge",
+      "kind": "chip",
+      "refersTo": "badge-outline",
+      "description": "详情中的真实历史样本、演示数据与辅助分类标签；列表数据标记另用 lg 半径。",
+      "html": "<span class=\"ds-badge\">真实历史样本</span>",
+      "css": ".ds-badge{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:fit-content;height:20px;padding:2px 8px;border:1px solid var(--border);border-radius:calc(var(--radius) * 2.6);background:transparent;color:var(--foreground);font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:.75rem;font-weight:500;line-height:1rem;white-space:nowrap;overflow:hidden;}"
+    },
+    {
+      "name": "Signal Item",
+      "kind": "card",
+      "refersTo": "signal-item",
+      "description": "白色圆角面板内的消息／客户分隔行；平台短标签、可聚焦Jev置信方块与两行摘要。",
+      "html": "<div class=\"ds-signal-list\" role=\"list\"><div class=\"ds-signal-item\" role=\"listitem\"><div class=\"ds-signal-content\"><div class=\"ds-signal-heading\"><div class=\"ds-signal-person\"><button class=\"ds-customer-name\" aria-label=\"查看用户昵称的客户档案\">用户昵称</button><span class=\"ds-platform-mark\" data-platform=\"wechat\" title=\"微信公众号\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/></svg>公众号</span><span class=\"ds-dataset-mark\" title=\"真实历史快照\">样本</span></div><div class=\"ds-signal-aside\"><span class=\"ds-marker-wrap\"><span class=\"ds-intent-mark\" data-confidence=\"likely\" role=\"img\" tabindex=\"0\" aria-label=\"存在购房意向；Jev 判断置信度 70%；非成交概率\" aria-describedby=\"ds-signal-confidence\"></span><span class=\"ds-marker-tooltip\" id=\"ds-signal-confidence\" role=\"tooltip\">存在购房意向；Jev 判断置信度 70%；非成交概率</span></span><span class=\"ds-signal-time\">时间未提供</span></div></div><button class=\"ds-record-excerpt\" aria-label=\"查看用户昵称的客户档案\"><span class=\"ds-excerpt-text\">发言摘要；全部已取得帖子与评论在客户档案中展开。</span></button></div></div></div>",
+      "css": ".ds-signal-list{display:flex;flex-direction:column;gap:0;border:0;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;line-height:1.6;color:var(--foreground);background:var(--card);padding-inline:20px;border-radius:var(--radius);}.ds-signal-item{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 4px;border:0;border-bottom:1px solid var(--border);border-radius:0;}.ds-signal-item:last-child{border-bottom:0;}.ds-signal-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}.ds-signal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}.ds-signal-person{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0;}.ds-customer-name{min-height:36px;margin-inline:-8px 0;padding:4px 8px;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;text-align:left;overflow-wrap:anywhere;cursor:pointer;}.ds-customer-name:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px;}.ds-customer-name:focus-visible,.ds-record-excerpt:focus-visible{outline:2px solid var(--ring);outline-offset:3px;}.ds-dataset-mark,.ds-signal-time{font-size:12px;color:var(--muted-foreground);}.ds-dataset-mark{padding-inline:5px;border:1px solid var(--border);border-radius:var(--radius);}.ds-signal-aside{display:flex;align-items:center;flex-shrink:0;gap:16px;}.ds-signal-time{white-space:nowrap;font-variant-numeric:tabular-nums;}.ds-record-excerpt{display:block;width:calc(100% + 16px);min-height:36px;margin-inline:-8px;padding:4px 8px;border:0;border-radius:var(--radius);background:transparent;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer;}.ds-excerpt-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.7;max-width:72ch;text-wrap:balance;color:var(--muted-foreground);}.ds-record-excerpt:hover{background:var(--muted);}.ds-record-excerpt:hover .ds-excerpt-text{color:var(--primary);}.ds-platform-mark{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--radius);white-space:nowrap;font-size:12px;}.ds-platform-mark svg{width:13px;height:13px;}.ds-platform-mark[data-platform=\"wechat\"]{color:var(--primary);background:var(--secondary);}.ds-platform-mark[data-platform=\"channels\"]{color:var(--intent-medium-foreground);background:var(--intent-medium);}.ds-platform-mark[data-platform=\"xhs\"]{color:var(--platform-rose);background:var(--platform-rose-soft);}.ds-platform-mark[data-platform=\"douyin\"]{color:var(--foreground);background:var(--platform-ink-soft);}@media(max-width:767px){.ds-signal-list{padding-inline:12px;}.ds-signal-item{padding:18px 0;gap:8px;}.ds-signal-heading{gap:10px;}.ds-signal-person{gap:4px 6px;}.ds-customer-name{flex-basis:100%;min-height:44px;}.ds-signal-aside{flex-direction:column;align-items:flex-end;gap:6px;}.ds-record-excerpt{min-height:44px;}}.ds-intent-mark{display:inline-block;width:14px;height:14px;border-radius:4px;flex:0 0 14px;background:var(--confidence-slate);}.ds-intent-mark[data-confidence=certain]{background:var(--primary);}.ds-intent-mark[data-confidence=strong]{background:var(--confidence-teal);}.ds-intent-mark[data-confidence=likely]{background:var(--confidence-blue);}.ds-intent-mark[data-confidence=uncertain]{background:var(--confidence-amber);}.ds-intent-mark[data-confidence=pending]{background:transparent;border:1px dashed var(--confidence-slate);}.ds-intent-mark:focus-visible{outline:2px solid var(--ring);outline-offset:3px;}.ds-marker-wrap{position:relative;display:inline-flex;}.ds-marker-tooltip{display:none;position:absolute;z-index:50;bottom:calc(100% + 8px);right:0;width:max-content;max-width:280px;padding:6px 12px;border-radius:calc(var(--radius) * .8);background:var(--foreground);color:var(--background);font-size:12px;font-weight:400;line-height:1.7;white-space:normal;}.ds-marker-wrap:hover>.ds-marker-tooltip,.ds-marker-wrap:focus-within>.ds-marker-tooltip{display:block;}"
+    },
+    {
+      "name": "Fixed Platform Filters",
+      "kind": "nav",
+      "refersTo": "platform-filter",
+      "description": "始终保留全部与四平台入口；小红书选中示例使用玫瑰边界和浅玫瑰底。",
+      "html": "<div class=\"ds-platform-filter\" role=\"group\" aria-label=\"筛选平台\"><button class=\"ds-platform-filter-all\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3-10 5 10 5 10-5-10-5Z\"/><path d=\"m2 12 10 5 10-5m-20 7 10 5 10-5\"/></svg>全部</button><button aria-pressed=\"false\"><span class=\"ds-platform-mark\" data-platform=\"wechat\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/></svg>公众号</span></button><button aria-pressed=\"false\"><span class=\"ds-platform-mark\" data-platform=\"channels\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.934a.5.5 0 0 0-.777-.416L16 11\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/></svg>视频号</span></button><button aria-pressed=\"true\"><span class=\"ds-platform-mark\" data-platform=\"xhs\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v18h-6a3 3 0 0 0-3 0 3 3 0 0 0-3 0H3z\"/></svg>小红书</span></button><button aria-pressed=\"false\"><span class=\"ds-platform-mark\" data-platform=\"douyin\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/></svg>抖音</span></button></div>",
+      "css": ".ds-platform-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;color:var(--foreground);}.ds-platform-filter button{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:inherit;font-size:13px;line-height:1.6;cursor:pointer;}.ds-platform-filter button:hover{border-color:var(--input);}.ds-platform-filter button:focus-visible{outline:2px solid var(--ring);outline-offset:3px;}.ds-platform-filter button[aria-pressed=true]{border-color:var(--primary);background:var(--secondary);color:var(--primary);}.ds-platform-filter button:has([data-platform=xhs])[aria-pressed=true]{border-color:var(--platform-rose);background:var(--platform-rose-soft);}.ds-platform-filter button:has([data-platform=channels])[aria-pressed=true]{border-color:var(--intent-medium-foreground);background:var(--intent-medium);}.ds-platform-filter button:has([data-platform=douyin])[aria-pressed=true]{border-color:var(--foreground);background:var(--platform-ink-soft);}.ds-platform-filter-all svg{width:15px;height:15px;}.ds-platform-filter .ds-platform-mark{padding:2px 4px;}.ds-platform-mark{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--radius);white-space:nowrap;font-size:12px;}.ds-platform-mark svg{width:13px;height:13px;}.ds-platform-mark[data-platform=\"wechat\"]{color:var(--primary);background:var(--secondary);}.ds-platform-mark[data-platform=\"channels\"]{color:var(--intent-medium-foreground);background:var(--intent-medium);}.ds-platform-mark[data-platform=\"xhs\"]{color:var(--platform-rose);background:var(--platform-rose-soft);}.ds-platform-mark[data-platform=\"douyin\"]{color:var(--foreground);background:var(--platform-ink-soft);}@media(max-width:767px){.ds-platform-filter{width:100%;gap:6px;}.ds-platform-filter button{flex:1 0 auto;min-height:44px;padding-inline:6px;}.ds-platform-filter .ds-platform-mark{font-size:12px;padding-inline:2px;gap:3px;}}"
+    },
+    {
+      "name": "Jev Confidence Legend / AnalysisDetail",
+      "kind": "custom",
+      "refersTo": "analysis-detail",
+      "description": "五档常显图例、可聚焦Tooltip与详情中的准确confidence；70%展示已保存的真实样本值，非在线推理。",
+      "html": "<div class=\"ds-confidence-legend\"><span class=\"ds-marker-wrap\"><button class=\"ds-confidence-help\" aria-label=\"查看 Jev 置信颜色说明\" aria-describedby=\"ds-confidence-help\">Jev 置信度<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4m0-4h.01\"/></svg></button><span class=\"ds-marker-tooltip\" id=\"ds-confidence-help\" role=\"tooltip\">仅对识别为购房意向的判断按 confidence 上色；灰色实心也用于未识别购房意向，空心表示待分析。非意向强度或成交概率。</span></span><span class=\"ds-legend-level\"><span class=\"ds-intent-mark\" data-confidence=\"certain\" aria-hidden=\"true\"></span>90–100%</span><span class=\"ds-legend-level\"><span class=\"ds-intent-mark\" data-confidence=\"strong\" aria-hidden=\"true\"></span>75–90%</span><span class=\"ds-legend-level\"><span class=\"ds-intent-mark\" data-confidence=\"likely\" aria-hidden=\"true\"></span>60–75%</span><span class=\"ds-legend-level\"><span class=\"ds-intent-mark\" data-confidence=\"uncertain\" aria-hidden=\"true\"></span>40–60%</span><span class=\"ds-legend-level\"><span class=\"ds-intent-mark\" data-confidence=\"weak\" aria-hidden=\"true\"></span>0–40%</span></div><div class=\"ds-analysis-detail\"><span class=\"ds-marker-wrap\"><span class=\"ds-intent-mark\" data-confidence=\"likely\" role=\"img\" tabindex=\"0\" aria-label=\"存在购房意向；Jev 判断置信度 70%；非成交概率\" aria-describedby=\"ds-analysis-confidence\"></span><span class=\"ds-marker-tooltip\" id=\"ds-analysis-confidence\" role=\"tooltip\">存在购房意向；Jev 判断置信度 70%；非成交概率</span></span><div><strong>Jev confidence · 70%</strong><p class=\"ds-detail-hint\">识别到购房意向 · typesafe/jev-1.13-20260917 · 2026-10-02 保存的实测结果。置信度不表示意向强弱或成交概率。</p></div></div>",
+      "css": ".ds-confidence-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:8px 16px;color:var(--muted-foreground);font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:12px;line-height:1.6;}.ds-confidence-help{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;margin-left:-8px;min-height:36px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;}.ds-confidence-help svg{width:13px;height:13px;}.ds-confidence-help:focus-visible{outline:2px solid var(--ring);outline-offset:3px;}.ds-legend-level{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;}.ds-legend-level .ds-intent-mark{width:8px;height:8px;border-radius:2px;flex-basis:8px;}.ds-analysis-detail{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--muted);color:var(--foreground);border-radius:var(--radius);margin-block:20px;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;font-size:14px;line-height:1.6;}.ds-analysis-detail>.ds-marker-wrap{margin-top:4px;}.ds-analysis-detail strong{font-weight:700;}.ds-detail-hint{margin:4px 0 0;color:var(--muted-foreground);font-size:12px;}.ds-confidence-legend .ds-marker-tooltip{left:0;right:auto;}.ds-intent-mark{display:inline-block;width:14px;height:14px;border-radius:4px;flex:0 0 14px;background:var(--confidence-slate);}.ds-intent-mark[data-confidence=certain]{background:var(--primary);}.ds-intent-mark[data-confidence=strong]{background:var(--confidence-teal);}.ds-intent-mark[data-confidence=likely]{background:var(--confidence-blue);}.ds-intent-mark[data-confidence=uncertain]{background:var(--confidence-amber);}.ds-intent-mark[data-confidence=pending]{background:transparent;border:1px dashed var(--confidence-slate);}.ds-intent-mark:focus-visible{outline:2px solid var(--ring);outline-offset:3px;}.ds-marker-wrap{position:relative;display:inline-flex;}.ds-marker-tooltip{display:none;position:absolute;z-index:50;bottom:calc(100% + 8px);right:0;width:max-content;max-width:280px;padding:6px 12px;border-radius:calc(var(--radius) * .8);background:var(--foreground);color:var(--background);font-size:12px;font-weight:400;line-height:1.7;white-space:normal;}.ds-marker-wrap:hover>.ds-marker-tooltip,.ds-marker-wrap:focus-within>.ds-marker-tooltip{display:block;}@media(max-width:767px){.ds-confidence-legend{gap:8px 10px;}.ds-confidence-legend>.ds-marker-wrap{width:100%;}.ds-confidence-help{width:100%;justify-content:flex-start;min-height:44px;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "原文工作台",
+    "overview": "模式为 Operate。沿用已确认的浅色、紧凑方向：浅绿灰画布、白色面板与侧栏、克制的绿色操作。品牌感来自清晰文字、稳定对齐与可复核的原文，不增加独立品牌、营销画面或装饰资产。\n\n平台入口与 Jev 置信颜色在既有工作台中提供稳定的扫读线索；信息层级仍由昵称、来源、时间及原文建立。记录依据为全局 CSS、三个页面、详情与已使用的 shadcn 原语；真实历史样本、演示数据和待接入状态保持可辨认。",
+    "keyCharacteristics": [
+      "原文、昵称与来源优先。",
+      "白色面板与细分隔线承载紧凑记录。",
+      "固定四平台入口，图标与文字共同识别来源。",
+      "五档置信色可扫读，准确判断与原文可展开。"
+    ],
+    "rules": [
+      {
+        "name": "Jev 置信标记",
+        "body": "仅对 `choice=purchase` 按 confidence 上色：≥90% 绿、≥75% 且 <90% 青绿、≥60% 且 <75% 蓝、≥40% 且 <60% 橙、<40% 灰。`choice=no_purchase` 无论 confidence 多高均为实心灰；无匹配分析为空心灰色虚线方块。消息与客户标记为 14px 方块、4px 圆角，图例为 8px 方块、2px 圆角。标记保持可聚焦、读屏名称与悬停／键盘 Tooltip；准确值与模型信息另在详情展示。confidence 表示判断确定性，不表示意向强弱、规则分或成交概率。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** 沿用浅绿灰画布、白色面板与侧栏、紧凑原文工作台方向。",
+      "**Do** 保留真实历史样本、演示数据与待接入状态的文字标记。",
+      "**Do** 保留固定四平台入口、置信图例、键盘焦点与准确分析详情。"
+    ],
+    "donts": [
+      "**Don't** 添加大幅欢迎区、虚构统计、装饰图表或未确立的品牌资产。",
+      "**Don't** 将本机保存、虚构回放或日期缓存展示成真实监控或自动在线推理成功。",
+      "**Don't** 用昵称合并未知用户，或把 confidence 当规则分、意向强弱或成交概率。"
+    ]
+  }
+}

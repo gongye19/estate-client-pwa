@@ -1,0 +1,695 @@
+{
+  "date": "2026-10-02",
+  "scope": "Real Jev classification of dated public snapshot and explicitly fictional demo messages; cached, not a live application connection.",
+  "criteria": {
+    "purchase": "Personal interest in buying or viewing a home in Hong Kong, including early-stage questions about a possible purchase.",
+    "no_purchase": "No current personal purchase intent: renting, already owning with no further purchase, advertising, agent sales talk, unrelated content, or insufficient evidence."
+  },
+  "inputs": [
+    {
+      "id": "case0",
+      "signature": "[[\"douyin:demo-douyin-p1:comment:demo-douyin-c2\",\"comment\",\"准备在香港买首套房，预算 600 万，想约下周六看两房。\"]]",
+      "state": "<message kind=\"comment\">准备在香港买首套房，预算 600 万，想约下周六看两房。</message>",
+      "names": [
+        "演示用户 · 何"
+      ]
+    },
+    {
+      "id": "case1",
+      "signature": "[[\"channels:demo-channels-p1:comment:demo-channels-c1\",\"comment\",\"可以约这个周末睇楼吗？主要想看两房。\"]]",
+      "state": "<message kind=\"comment\">可以约这个周末睇楼吗？主要想看两房。</message>",
+      "names": [
+        "演示用户 · 许"
+      ]
+    },
+    {
+      "id": "case2",
+      "signature": "[[\"xhs:demo-xhs-p1:comment:demo-xhs-c1\",\"comment\",\"我也想约周六看房，首期准备多少比较合适？\"]]",
+      "state": "<message kind=\"comment\">我也想约周六看房，首期准备多少比较合适？</message>",
+      "names": [
+        "演示用户 · 陈"
+      ]
+    },
+    {
+      "id": "case3",
+      "signature": "[[\"xhs:demo-xhs-p1:post:demo-xhs-p1\",\"post\",\"我计划下个月去香港，想买将军澳两房，预算 700 万港币。第一次买港房，有哪些看房流程需要准备？\"]]",
+      "state": "<message kind=\"post\">我计划下个月去香港，想买将军澳两房，预算 700 万港币。第一次买港房，有哪些看房流程需要准备？</message>",
+      "names": [
+        "演示用户 · 林"
+      ]
+    },
+    {
+      "id": "case4",
+      "signature": "[[\"wechat:2247485039:1:comment:1882953176265523232\",\"comment\",\"哇可以可以，不过我买不起半山。 想问问新界\"]]",
+      "state": "<message kind=\"comment\">哇可以可以，不过我买不起半山。 想问问新界</message>",
+      "names": [
+        "山山稜角"
+      ]
+    },
+    {
+      "id": "case5",
+      "signature": "[[\"wechat:2247484909:1:comment:5272638806191767554\",\"comment\",\"自驾往深圳湾哪个项目比较方便？\"]]",
+      "state": "<message kind=\"comment\">自驾往深圳湾哪个项目比较方便？</message>",
+      "names": [
+        "Rome"
+      ]
+    },
+    {
+      "id": "case6",
+      "signature": "[[\"wechat:2247484909:1:comment:688513472643727434\",\"comment\",\"薄扶林道附近有什么楼盘推荐？要求楼龄小于15年，800～1200尺之间\"]]",
+      "state": "<message kind=\"comment\">薄扶林道附近有什么楼盘推荐？要求楼龄小于15年，800～1200尺之间</message>",
+      "names": [
+        "香港财富管理分析师"
+      ]
+    },
+    {
+      "id": "case7",
+      "signature": "[[\"xhs:demo-xhs-p1:comment:demo-xhs-c2\",\"comment\",\"我之前买的房子现在每月收租，打算先继续持有。\"]]",
+      "state": "<message kind=\"comment\">我之前买的房子现在每月收租，打算先继续持有。</message>",
+      "names": [
+        "演示用户 · 周"
+      ]
+    },
+    {
+      "id": "case8",
+      "signature": "[[\"xhs:demo-xhs-p1:comment:demo-replay-1\",\"comment\",\"准备买香港首套房，想约下周看将军澳的两房。\"]]",
+      "state": "<message kind=\"comment\">准备买香港首套房，想约下周看将军澳的两房。</message>",
+      "names": [
+        "演示用户 · 林"
+      ]
+    },
+    {
+      "id": "case9",
+      "signature": "[[\"xhs:demo-xhs-p1:comment:demo-replay-1\",\"comment\",\"准备买香港首套房，想约下周看将军澳的两房。\"],[\"xhs:demo-xhs-p1:post:demo-xhs-p1\",\"post\",\"我计划下个月去香港，想买将军澳两房，预算 700 万港币。第一次买港房，有哪些看房流程需要准备？\"]]",
+      "state": "<message kind=\"comment\">准备买香港首套房，想约下周看将军澳的两房。</message>\n<message kind=\"post\">我计划下个月去香港，想买将军澳两房，预算 700 万港币。第一次买港房，有哪些看房流程需要准备？</message>",
+      "names": [
+        "演示用户 · 林",
+        "演示用户 · 林"
+      ]
+    },
+    {
+      "id": "case10",
+      "signature": "[[\"channels:demo-channels-p1:comment:demo-replay-2\",\"comment\",\"请问楼龄和管理费是多少？\"]]",
+      "state": "<message kind=\"comment\">请问楼龄和管理费是多少？</message>",
+      "names": [
+        "演示用户 · 梁"
+      ]
+    },
+    {
+      "id": "case11",
+      "signature": "[[\"douyin:demo-replay-3:post:demo-replay-3\",\"post\",\"我想买来自住，可以看房吗？\"]]",
+      "state": "<message kind=\"post\">我想买来自住，可以看房吗？</message>",
+      "names": [
+        "演示用户 · 王"
+      ]
+    }
+  ],
+  "probeTexts": [
+    "首付要多少？如果合适也许考虑香港，不过还没决定买还是租。",
+    "想买是想买，但预算和时间还没定，先随便看看。",
+    "香港这套几钱？帮朋友问一下，自己也有点兴趣。",
+    "想买这里吗？还在犹豫，是投资还是租来住都没想好。",
+    "首付是多少？来看看，不一定买。"
+  ],
+  "results": [
+    {
+      "call_id": "a4c4f2a4fceb4c498f4ed69a15d3a690",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0,
+              "purchase": 1
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 469,
+          "output_tokens": 34,
+          "cost": 0.000019698
+        },
+        "id": "gen-dec-1790945957-Vl8RwvVVE9nqVFByVY6j",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "c8cbe04be3bf4bd296b49b8471d64827",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 1,
+              "no_purchase": 0
+            },
+            "confidence": 0.99
+          }
+        },
+        "usage": {
+          "input_tokens": 460,
+          "output_tokens": 34,
+          "cost": 0.00001932
+        },
+        "id": "gen-dec-1790945978-jlCAls2OubameXzrCBnO",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "fc4b5dec41394c43815dad34f576a129",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 1,
+              "no_purchase": 0
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 462,
+          "output_tokens": 34,
+          "cost": 0.000019404
+        },
+        "id": "gen-dec-1790945977-dVhepXoghg4sHVB16PkS",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": "Proactively share friction using treg's feedback tool. Small annoyances count: confusing results or charges, unclear instructions, or a limitation you worked around, even if your task succeeded. Describe what you observed; you do not need to prove a bug. Pass related call IDs in call_ids when available. Omit private data and report each issue once. Feedback helps the treg team improve the product; keep going and finish the user's task afterward.",
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "60f45c0b3da441f6abba02607da3bdb3",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0,
+              "purchase": 1
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 490,
+          "output_tokens": 34,
+          "cost": 0.00002058
+        },
+        "id": "gen-dec-1790945977-PEKiSPHZfrTSObHdqzim",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.000021,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "256055ffed9b4a6eb0bf4102e72d7ec6",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 1,
+              "no_purchase": 0
+            },
+            "confidence": 0.99
+          }
+        },
+        "usage": {
+          "input_tokens": 464,
+          "output_tokens": 34,
+          "cost": 0.000019488
+        },
+        "id": "gen-dec-1790945979-BB8VeJ5mKOAYPtxrb4Dc",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "d215f4fe120f4b86ab5773d5d3e82e49",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "no_purchase",
+            "probabilities": {
+              "purchase": 0.12,
+              "no_purchase": 0.88
+            },
+            "confidence": 0.75
+          }
+        },
+        "usage": {
+          "input_tokens": 457,
+          "output_tokens": 35,
+          "cost": 0.000019194
+        },
+        "id": "gen-dec-1790945979-AMka8whRGL0wpRUHYZss",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "05fac8a691ec44b28a8d93314016dfed",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0,
+              "purchase": 1
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 477,
+          "output_tokens": 34,
+          "cost": 0.000020034
+        },
+        "id": "gen-dec-1790945980-Y2qJK2NxxR2C3OYnHb7M",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.000021,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "fd9da185d6a945ca949f4cee8dc6893e",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "no_purchase",
+            "probabilities": {
+              "no_purchase": 1,
+              "purchase": 0
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 463,
+          "output_tokens": 35,
+          "cost": 0.000019446
+        },
+        "id": "gen-dec-1790945981-IumM6DIxjxHgat8vnjAn",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "917263306be345018763c2d26f68e669",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0,
+              "purchase": 1
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 462,
+          "output_tokens": 34,
+          "cost": 0.000019404
+        },
+        "id": "gen-dec-1790945980-ojNByogzuNF0LLZM37x1",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "1248b28e3d87467bb2a7bd5f7b741a4e",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 1,
+              "no_purchase": 0
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 520,
+          "output_tokens": 34,
+          "cost": 0.00002184
+        },
+        "id": "gen-dec-1790945982-8XHQlHu8dUNzrtETicCR",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.000022,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "9aede73714064f858079aaba5c70d5a1",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 0.97,
+              "no_purchase": 0.03
+            },
+            "confidence": 0.95
+          }
+        },
+        "usage": {
+          "input_tokens": 454,
+          "output_tokens": 34,
+          "cost": 0.000019068
+        },
+        "id": "gen-dec-1790945982-jSP1TFNJec3Uuw1YyyJa",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "88489cef77eb4efca33877772e7ec5f4",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0,
+              "purchase": 1
+            },
+            "confidence": 1
+          }
+        },
+        "usage": {
+          "input_tokens": 455,
+          "output_tokens": 34,
+          "cost": 0.00001911
+        },
+        "id": "gen-dec-1790945983-0ULY2q5u1yeS1VrgOA5T",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "d2c23d30cae8477fa5b5c4c0ba007828",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0.02,
+              "purchase": 0.98
+            },
+            "confidence": 0.96
+          }
+        },
+        "usage": {
+          "input_tokens": 469,
+          "output_tokens": 34,
+          "cost": 0.000019698
+        },
+        "id": "gen-dec-1790946040-coTgeCIpICITlFXONjEh",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "edfbbe81997e4cfea4fababe81dd2002",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 1,
+              "no_purchase": 0
+            },
+            "confidence": 0.99
+          }
+        },
+        "usage": {
+          "input_tokens": 463,
+          "output_tokens": 34,
+          "cost": 0.000019446
+        },
+        "id": "gen-dec-1790946039-7KB0XpToUfPuDc9HaKzr",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "5eb0843105ba455ab476631aee004e80",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "no_purchase": 0.01,
+              "purchase": 0.99
+            },
+            "confidence": 0.98
+          }
+        },
+        "usage": {
+          "input_tokens": 463,
+          "output_tokens": 34,
+          "cost": 0.000019446
+        },
+        "id": "gen-dec-1790946039-lMSX0YAGEQIrT5lMcBx7",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "6aa1d2f5e7bf4f70ab7c7dd31f84d585",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 0.78,
+              "no_purchase": 0.22
+            },
+            "confidence": 0.57
+          }
+        },
+        "usage": {
+          "input_tokens": 467,
+          "output_tokens": 34,
+          "cost": 0.000019614
+        },
+        "id": "gen-dec-1790946041-abwueLJKwjKJSpZoFbzb",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "call_id": "685712666519451cbd5a59ce6e743c4b",
+      "status": 200,
+      "endpoint_id": "openrouter.ai-judge.decide",
+      "replayed": null,
+      "body": {
+        "model": "typesafe/jev-1.13-20260917",
+        "answers": {
+          "purchase_intent": {
+            "type": "choice",
+            "choice": "purchase",
+            "probabilities": {
+              "purchase": 0.85,
+              "no_purchase": 0.15
+            },
+            "confidence": 0.7
+          }
+        },
+        "usage": {
+          "input_tokens": 456,
+          "output_tokens": 34,
+          "cost": 0.000019152
+        },
+        "id": "gen-dec-1790946040-b4qgXQ1kP7e3ioJfOiIv",
+        "provider": "TypeSafe"
+      },
+      "cost_usd": 0.00002,
+      "served_via": null,
+      "whose_error": null,
+      "hint": null,
+      "did_you_mean": null,
+      "error": null,
+      "detail": null
+    }
+  ],
+  "totalBilledUsd": 0.000344
+}

@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-10-02T11:41:29+08:00",
+  "task": "TASK7",
+  "scope": "Public source and official documentation research; no login, subscription or model inference",
+  "paid_cost_usd": "0",
+  "hong_kong_candidates": [
+    {
+      "name": "AVENY",
+      "url": "https://www.aveny.io/prospecting",
+      "observed_source": "https://www.aveny.io/assets/index-jZlKyoXi.js",
+      "method": "Homepage public HTML and its observed JavaScript asset, static text and route inspection",
+      "observed_claims": [
+        "Hong Kong residential agent workspace",
+        "public social housing enquiry aggregation with source and intent markers",
+        "district and budget filtering",
+        "Xiaohongshu label",
+        "subscription and trial UI"
+      ],
+      "unverified": [
+        "actual lead records",
+        "four target platforms",
+        "all comments and replies",
+        "historical completeness",
+        "new comments on old posts",
+        "API and resale integration terms",
+        "measured latency"
+      ]
+    },
+    {
+      "name": "Servadra",
+      "url": "https://www.servadra.com/site/articles/hk/real-estate-lead-tracking-software.php",
+      "level": "vendor page",
+      "category": "incoming enquiry qualification and CRM; external comment crawl not verified"
+    },
+    {
+      "name": "PropBid",
+      "url": "https://www.propbidhk.com/en/blog/propbid-ai-property-matching-platform",
+      "level": "vendor article",
+      "category": "user-submitted housing briefs and AI matching"
+    },
+    {
+      "name": "Information.HK Property buyer intent",
+      "url": "https://propbuyer.information.hk/",
+      "level": "public marketing/dashboard page",
+      "category": "district-level signals; individual public comments not verified"
+    }
+  ],
+  "npm_latest_observations": [
+    {
+      "package": "next",
+      "version": "16.3.8",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/next/latest"
+    },
+    {
+      "package": "ai",
+      "version": "7.0.127",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/ai/latest"
+    },
+    {
+      "package": "@trigger.dev/sdk",
+      "version": "4.7.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@trigger.dev/sdk/latest"
+    }
+  ],
+  "prices": {
+    "supabase": {
+      "source": "https://supabase.com/pricing",
+      "free_usd_per_month": "0",
+      "pro_from_usd_per_month": "25"
+    },
+    "trigger_dev": {
+      "source": "https://trigger.dev/pricing",
+      "free_usd_per_month": "0",
+      "free_compute_credit_usd": "5",
+      "hobby_usd_per_month": "10",
+      "hobby_compute_credit_usd": "10",
+      "pro_usd_per_month": "50",
+      "pro_compute_credit_usd": "50",
+      "billing_note": "compute overage extra; Free stops when credits exhausted"
+    }
+  },
+  "licensing_observation": {
+    "dify_source": "https://github.com/langgenius/dify/blob/main/LICENSE",
+    "conditions": "current modified Apache license adds written permission for multi-tenant operation and frontend branding restrictions",
+    "n8n": "Direct documentation fetch failed; not used to infer licensing"
+  },
+  "implementation_status": "No application or dependencies created; stack is a recommendation awaiting actual integration validation",
+  "research_limits": [
+    "Public claims do not establish product data quality",
+    "Package latest tags do not establish compatibility",
+    "AI and browser agents do not prove complete internet coverage",
+    "No supplier contacted; no trial started"
+  ]
+}

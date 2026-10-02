@@ -1,0 +1,446 @@
+{
+  "endpoint": "tikhub.x.wechat-search-v2-fetch-search",
+  "call_id": "44a23822d0c344648a9fe06431ece90d",
+  "status": 200,
+  "cost_usd": 0.01,
+  "queriedAt": "2026-10-02T10:07:00Z",
+  "keyword": "港房研究所",
+  "request_id": "e4b21647-960a-4be4-b0c7-2f2b71a0af5c",
+  "continue_flag": 1,
+  "items": [
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "684篇原创内容",
+      "desc": "+v：Tomgangfang1 \n中山大学医学士/<em class=\"highlight\">香港</em>大学硕士/LSE房地产证书\n珠海人来港 10 年，创立一沙地产科技\n从产房到<em class=\"highlight\">房产</em>，弃医从商\n团队年成交 50 亿<em class=\"highlight\">香港</em>新房/二手/豪宅/大宗资产",
+      "docID": "3949023801",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GnPP3FsMrB5MNB5FziajicL3QyaPhicgRtJBVq1V2SJEdLCFicV1XwChIyUp8IKSulvYZlDKialzXed3TzlfE5sxUdw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "fanginhk",
+        "bizType": 0,
+        "bizuin": "3949023801",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzk0OTAyMzgwMQ==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"深圳市不器科技有限公司\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=Mzk0OTAyMzgwMQ==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":1,\"VerifyCustomerType\":1}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/d2fJZTzRTulLPZdRtsO1FeS46RvqVFJ5LHCEhEjMB4MmrOPYQvfYZndUpGIre4scId3b9Ht9j3Q/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/d2fJZTzRTulLPZdRtsO1FeS46RvqVFJ5LHCEhEjMB4MmrOPYQvfYZndUpGIre4scId3b9Ht9j3Q/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GnPP3FsMrB5MNB5FziajicL3QyaPhicgRtJBVq1V2SJEdLCFicV1XwChIyUp8IKSulvYZlDKialzXed3TzlfE5sxUdw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港房汤姆",
+        "signature": "+v：Tomgangfang1 \n中山大学医学士/香港大学硕士/LSE房地产证书\n珠海人来港 10 年，创立一沙地产科技\n从产房到房产，弃医从商\n团队年成交 50 亿香港新房/二手/豪宅/大宗资产",
+        "userName": "gh_356978924b08",
+        "verifyFlag": 24
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "深圳市不器科技有限公司"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">港房</em>汤姆"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "768篇原创内容",
+      "desc": "聚焦家庭跨境服务，专注打造<em class=\"highlight\">香港</em>身份、港险配置、金融、<em class=\"highlight\">房产</em>、教育等，搭建家庭短/中/长期配置结构。",
+      "docID": "3944324106",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/NhE6DmBWvFNgVHswlecSg0PeTUESMnichHVVCd1OuGLM3MdpM6WaIjViaANuQXmRP7k85lncAvBwXQyOUhHBcwAA/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "GDmizhai",
+        "bizType": 0,
+        "bizuin": "3944324106",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzk0NDMyNDEwNg==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"深圳米宅科技有限公司\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=Mzk0NDMyNDEwNg==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":1,\"VerifyCustomerType\":1}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM5kEOdjUqqhqJliauricM2lBFfqnQZmfic1gcxIHEv4qqIYw/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM5kEOdjUqqhqJliauricM2lBFfqnQZmfic1gcxIHEv4qqIYw/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/NhE6DmBWvFNgVHswlecSg0PeTUESMnichHVVCd1OuGLM3MdpM6WaIjViaANuQXmRP7k85lncAvBwXQyOUhHBcwAA/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "米宅港研所",
+        "signature": "聚焦家庭跨境服务，专注打造香港身份、港险配置、金融、房产、教育等，搭建家庭短/中/长期配置结构。",
+        "userName": "gh_6452b93b9022",
+        "verifyFlag": 24
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "深圳米宅科技有限公司"
+      },
+      "style": 0,
+      "title": "米宅<em class=\"highlight\">港研所</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "authInfo": "房产博主",
+      "desc": "🔺<em class=\"highlight\">香港</em>一手新盘、二手笋盘、按揭\n📍 选盘 → 收楼，全程跟！不催单，先把账算清楚，服务赴港求学及陪读家庭。解决“读书+置业”的两地难题信息+V：LamSZG",
+      "docID": "finderacctv0kaNXFpxUzxRe9Av+8BBh3/1BUaZdz8Tk+K1qGwwMmBg=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8cae2881fc3d2c706e935b077f3bff30998679f8a42875ff40ee3efeb@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0kaNXFpxUzxRe9Av+8BBh3/1BUaZdz8Tk+K1qGwwMmBg=",
+        "finderUsername": "v2_060000231003b20faec8cae2881fc3d2c706e935b077f3bff30998679f8a42875ff40ee3efeb@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/eTMHsbnI6dKuho3EJscxAYDdeQlYfJlKNasIibBcLzLDuAQQ9DibUgIk75uCkvCCxENvjGzSiaRbyROFZ9xmJmLIXbJpOjhtOLp0r3EqTR8emO4x2LxfV7z0UyM2rL9bLkV/132",
+      "title": "lam的<em class=\"highlight\">港房研究所</em>",
+      "titleTag": {
+        "append": [
+          {
+            "iconUrl": "https://dldir1v6.qq.com/weixin/checkresupdate/auth_icon_level1_ba9f2ea346de48a3ae0428273fc48117.png"
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "400篇原创内容",
+      "desc": "严肃搞数据，谈笑写文章。",
+      "docID": "2394929494",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/VbicyF6iajpWMEl7bw3utwGX3MbrgBuD4gvctdVpfOcdMwmMfLl6sCleFCPx4Dhe9F5upXR8M2sCag8oxIVLIUYQ/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "wanfangyanjiusuo",
+        "bizType": 0,
+        "bizuin": "2394929494",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MjM5NDkyOTQ5NA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"个人\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM7ffRe1nLjladO2qkbHnCcBLdop1KphLjK48drF8icv23Q/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM7ffRe1nLjladO2qkbHnCcBLdop1KphLjK48drF8icv23Q/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/VbicyF6iajpWMEl7bw3utwGX3MbrgBuD4gvctdVpfOcdMwmMfLl6sCleFCPx4Dhe9F5upXR8M2sCag8oxIVLIUYQ/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "万房研究所",
+        "signature": "严肃搞数据，谈笑写文章。",
+        "userName": "gh_faa87e788327",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "个人"
+      },
+      "style": 0,
+      "title": "万<em class=\"highlight\">房研究所</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "desc": "这里聚集了各种有趣的科普知识\r\n你想看的都有哦\r\n感谢关注",
+      "docID": "finderacctv0NtCDae2t6MWIAJWCvmJCeCie4Wq+YEgzmFQQu3se5io=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c6e58e1ac3dccb05ed32b07773849756885078396ed8b719dc52e707@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0NtCDae2t6MWIAJWCvmJCeCie4Wq+YEgzmFQQu3se5io=",
+        "finderUsername": "v2_060000231003b20faec8c6e58e1ac3dccb05ed32b07773849756885078396ed8b719dc52e707@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/TGQpKpDluoIjq6xalTzkic3toA93lJHhduPVwhoQPATtic5iaQ0zBbc97t0ltlfKeIoXfPSRHZJ9AGBFMd10LAcpmDPrTcNsdlBEP0ibRl92AyQ/132",
+      "title": "科普<em class=\"highlight\">研究所</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "desc": "超前<em class=\"highlight\">研究所</em>\n｜专注 AI、机器人与尖端科技\n｜提前抵达未来\n  商V:15570377768",
+      "docID": "finderacctv0W4OnsfBxhXYarzBqfFB9DvqrcUFo3Nz09/lRiZJ4NJY=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c5ea8c1ec4d2cb05e430b077a165012453b50fe9e83ce66beebe53b4@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0W4OnsfBxhXYarzBqfFB9DvqrcUFo3Nz09/lRiZJ4NJY=",
+        "finderUsername": "v2_060000231003b20faec8c5ea8c1ec4d2cb05e430b077a165012453b50fe9e83ce66beebe53b4@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/ib1xB3tOMjYMIIJHmLpdTVwqQCZW9SCWve6yUvm47OWibUGBicUWEHicD7hCEPZ3RxmicLB3w8wRcwwic9HibAY3NkhqNg1HZLh2nYAZicbHx4vnGLvU6EIpjCdkJoygrmeRFAYEHWS5rCRACuuA5J7HFSicRtA/132",
+      "title": "超前<em class=\"highlight\">研究所</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "desc": "港澳<em class=\"highlight\">研究所</em>公众平台为会员提供新闻资讯，促进学术成果的共享，繁荣港澳研究事业。",
+      "docID": "3862822661",
+      "foldHide": 0,
+      "iconUrl": "",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3862822661",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzg2MjgyMjY2MQ==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"国务院港澳事务办公室港澳研究所\"}}",
+        "headHDImgUrl": "",
+        "headImgUrl": "",
+        "iconUrl": "",
+        "jumpType": 1,
+        "nickName": "港澳研究所",
+        "signature": "港澳研究所公众平台为会员提供新闻资讯，促进学术成果的共享，繁荣港澳研究事业。",
+        "userName": "gh_3b8d2e6e950e",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "国务院港澳事务办公室港澳研究所"
+      },
+      "style": 0,
+      "title": "港澳<em class=\"highlight\">研究所</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "5篇原创内容",
+      "desc": "<em class=\"highlight\">香港</em>城市大学<em class=\"highlight\">研究</em>生课程介绍及最新发展",
+      "docID": "3879555564",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/ibCVYyzQxhum6NEcfm1xOicMwwBtn7p4ZbfNuia1nPYaI9uT4Gp3nvYiapV8ibMVQ42nRb4oJia5z1mU3XfXw1ia6ib1fw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "CityU_PG",
+        "bizType": 0,
+        "bizuin": "3879555564",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzg3OTU1NTU2NA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"香港城市大学深圳研究院\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=Mzg3OTU1NTU2NA==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":4,\"VerifyCustomerType\":11}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/X6Ucic5kYIBMS2P5BkweVaPI7xF0euNGGQhaBMKCT6u40RMRnjK2FIvQ9T8cUIz42ibZe6dK3f6x8/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/X6Ucic5kYIBMS2P5BkweVaPI7xF0euNGGQhaBMKCT6u40RMRnjK2FIvQ9T8cUIz42ibZe6dK3f6x8/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/ibCVYyzQxhum6NEcfm1xOicMwwBtn7p4ZbfNuia1nPYaI9uT4Gp3nvYiapV8ibMVQ42nRb4oJia5z1mU3XfXw1ia6ib1fw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "香港城大研究生课程",
+        "signature": "香港城市大学研究生课程介绍及最新发展",
+        "userName": "gh_77fefe575542",
+        "verifyFlag": 24
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "香港城市大学深圳研究院"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">香港</em>城大<em class=\"highlight\">研究</em>生课程",
+      "titleTag": {
+        "append": [
+          {
+            "noBg": true,
+            "title": "事业单位",
+            "type": 12
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "154篇原创内容",
+      "desc": "买丝绸、游古村，就来港廊丝绸手造村！",
+      "docID": "3964699349",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/9Kx3C1v7LGRcbT9riapCzSTJZspIWh1NWQtzYP48tdY5ice8PkWdbicW6HODeZ45ECX14VTq7NGPnMECRQ0hUt8lw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3964699349",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzk2NDY5OTM0OQ==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"湖州南浔港廊文化旅游发展有限公司\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/DQgGDOqYFIZqah3eowgbnkRytL7Fn5HMEE9PCnaiazo2MicdVdHDIUodo7UrbVQIZkDMC04WusEtc/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/DQgGDOqYFIZqah3eowgbnkRytL7Fn5HMEE9PCnaiazo2MicdVdHDIUodo7UrbVQIZkDMC04WusEtc/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/9Kx3C1v7LGRcbT9riapCzSTJZspIWh1NWQtzYP48tdY5ice8PkWdbicW6HODeZ45ECX14VTq7NGPnMECRQ0hUt8lw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港廊生活研究所",
+        "signature": "买丝绸、游古村，就来港廊丝绸手造村！",
+        "userName": "gh_50583659cc33",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "湖州南浔港廊文化旅游发展有限公司"
+      },
+      "style": 0,
+      "title": "港廊生活<em class=\"highlight\">研究所</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "78篇原创内容",
+      "desc": "深港双城妈妈团 | 武大+中科院学姐 | 分享接地气的育儿心经 & 家庭财富规划智慧。用心养娃，聪明理财，守护家的未来。",
+      "docID": "3012298136",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/kEYfm5GStQ9YodBWBZf7lRKvnvq8CojXYzGNhbTqMYj0emEstXfic3DIicCFvPj6MsBD5mnictE4AKibJPGJZLTHxg/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "rice2meal",
+        "bizType": 0,
+        "bizuin": "3012298136",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzAxMjI5ODEzNg==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"个人\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4gbdjIbqDD4Wk2uo6WbIm8lLkuZkmGOSAORic06g3G7iaA/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4gbdjIbqDD4Wk2uo6WbIm8lLkuZkmGOSAORic06g3G7iaA/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/kEYfm5GStQ9YodBWBZf7lRKvnvq8CojXYzGNhbTqMYj0emEstXfic3DIicCFvPj6MsBD5mnictE4AKibJPGJZLTHxg/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港深妈研所",
+        "signature": "深港双城妈妈团 | 武大+中科院学姐 | 分享接地气的育儿心经 & 家庭财富规划智慧。用心养娃，聪明理财，守护家的未来。",
+        "userName": "gh_ce0b42696bc2",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "个人"
+      },
+      "style": 0,
+      "title": "港深妈<em class=\"highlight\">研所</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "1篇原创内容",
+      "desc": "<em class=\"highlight\">香港</em>身份、<em class=\"highlight\">香港</em>生活、<em class=\"highlight\">香港</em>教育、湾区<em class=\"highlight\">房产</em>，资讯分享，助你有才更有财！",
+      "docID": "3893884965",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/NVbJRjRjJKpY7BAbYianjxqwHOAXngnIP46WO2DwrdM5rhepd2hpMxNeVD26HyYCIiaJNAibHOOQZbVUmibgmnlpLw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "U_Change_HK",
+        "bizType": 0,
+        "bizuin": "3893884965",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzg5Mzg4NDk2NQ==#wechat_webview_type=1&wechat_redirect\"},{\"title\":\"查看地理位置\",\"title_key\":\"__mp_wording__brandinfo_location\",\"url\":\"http://3gimg.qq.com/lightmap/v1/wxmarker/index.html?marker=coord:22.29395,114.173578;title:%E6%B8%AF%E6%89%8D%E7%A0%94%E7%A9%B6%E6%89%80;addr:%E4%B8%AD%E5%9B%BD%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E6%B2%B9%E5%B0%96%E6%97%BA%E5%8C%BA%E5%B9%BF%E4%B8%9C%E9%81%9328%E5%8F%B7&referer=wexinmp_profile\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"深圳优嘉港才科技有限公司\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4Kuk7kdiaKGXibicy5LQa0b3KicS3IRwxBfEV3rj887NmKlw/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4Kuk7kdiaKGXibicy5LQa0b3KicS3IRwxBfEV3rj887NmKlw/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/NVbJRjRjJKpY7BAbYianjxqwHOAXngnIP46WO2DwrdM5rhepd2hpMxNeVD26HyYCIiaJNAibHOOQZbVUmibgmnlpLw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港才研究所",
+        "signature": "香港身份、香港生活、香港教育、湾区房产，资讯分享，助你有才更有财！",
+        "userName": "gh_cfb56089304f",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "深圳优嘉港才科技有限公司"
+      },
+      "style": 0,
+      "title": "港才<em class=\"highlight\">研究所</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "8篇原创内容",
+      "desc": "何耀棣律师事务所成立于1977年，是<em class=\"highlight\">香港</em>最具规模及最为人熟悉的华人律师事务所之一。本所为个人及公司客户提供全面的诉讼及非诉讼法律服务，涵盖各类商业、企业及房地产相关活动。本所通过<em class=\"highlight\">香港</em>办事处、广州代表处及上海代表处提供法律服务。",
+      "docID": "3876032234",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/Z8AG3aZOAItia5vBvZUO3ZvkoZAJzDeicJ8XlEEH57P6SGasMrC0PKFPjz7JQUGytWqFKMvGs2kKQoooxgjhibbEw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3876032234",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzg3NjAzMjIzNA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"香港何耀棣律师事务所驻上海代表处\",\"VerifyCustomerType\":6}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4W2T7rgbddfzCbxt1ha6poKQcUlibc6ibjyXia8s6WJvic1g/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM4W2T7rgbddfzCbxt1ha6poKQcUlibc6ibjyXia8s6WJvic1g/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/Z8AG3aZOAItia5vBvZUO3ZvkoZAJzDeicJ8XlEEH57P6SGasMrC0PKFPjz7JQUGytWqFKMvGs2kKQoooxgjhibbEw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "香港何耀棣律师事务所",
+        "signature": "何耀棣律师事务所成立于1977年，是香港最具规模及最为人熟悉的华人律师事务所之一。本所为个人及公司客户提供全面的诉讼及非诉讼法律服务，涵盖各类商业、企业及房地产相关活动。本所通过香港办事处、广州代表处及上海代表处提供法律服务。",
+        "userName": "gh_c1398aca5a1a",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "香港何耀棣律师事务所驻上海代表处"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">香港</em>何耀棣律师事务所"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "10篇原创内容",
+      "desc": "<em class=\"highlight\">香港</em>中文大学商学<em class=\"highlight\">院房</em>地产理学硕士课程  Master of Science in Real Estate, CUHK Business School",
+      "docID": "3075408941",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/iaItO6FzJj3VxgaGo8LhDF7GA6WuTF4yP6kia3qnlAIgTiaCo1kxZl5m3jffEdryHeyDCjvEPFEexW4P1mluL8Liaw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "CUHK_MRE",
+        "bizType": 0,
+        "bizuin": "3075408941",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzA3NTQwODk0MQ==#wechat_webview_type=1&wechat_redirect\"},{\"title\":\"查看地理位置\",\"title_key\":\"__mp_wording__brandinfo_location\",\"url\":\"http://3gimg.qq.com/lightmap/v1/wxmarker/index.html?marker=coord:22.40990772476608,114.21565353870392;title:%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%A6%E5%95%86%E5%AD%A6%E9%99%A2%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A1%95%E5%A3%AB;addr:%E9%A6%99%E6%B8%AF%E6%B2%99%E7%94%B0%E5%8C%BA%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%A6%E9%83%91%E8%A3%95%E5%BD%A4%E6%A5%BC&referer=wexinmp_profile\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"个人\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/JcDicrZBlREhiaevKOibjhnicgHrmmFSuFTZXEY3A0Iljial1Ut7ghQozicIx9ay8Pb8oeDicdGOj3dtqU/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/JcDicrZBlREhiaevKOibjhnicgHrmmFSuFTZXEY3A0Iljial1Ut7ghQozicIx9ay8Pb8oeDicdGOj3dtqU/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/iaItO6FzJj3VxgaGo8LhDF7GA6WuTF4yP6kia3qnlAIgTiaCo1kxZl5m3jffEdryHeyDCjvEPFEexW4P1mluL8Liaw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "香港中文大学商学院房地产硕士",
+        "signature": "香港中文大学商学院房地产理学硕士课程  Master of Science in Real Estate, CUHK Business School",
+        "userName": "gh_71f3bceaef82",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "个人"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">香港</em>中文大学商学<em class=\"highlight\">院房</em>地产硕士"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "3篇原创内容",
+      "desc": "<em class=\"highlight\">房产</em>咨询",
+      "docID": "3990721624",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GwgevBQxE1DXMy5xI5ISyicev8icm31jRkuELcGpibRoMgYDknhs0dMTOIJickA7I7jMODCvqvQ1yHZrj6nlqdBa1g/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "Rabbits6712",
+        "bizType": 0,
+        "bizuin": "3990721624",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzk5MDcyMTYyNA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"个人\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/7SPO0mRJt6Dpcw6ts0S5D4ibj2RdClLMhHeoOAeA9VibYFnZNzZpF8y8icExQTkMGs9HriclNepMICU/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/7SPO0mRJt6Dpcw6ts0S5D4ibj2RdClLMhHeoOAeA9VibYFnZNzZpF8y8icExQTkMGs9HriclNepMICU/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GwgevBQxE1DXMy5xI5ISyicev8icm31jRkuELcGpibRoMgYDknhs0dMTOIJickA7I7jMODCvqvQ1yHZrj6nlqdBa1g/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "京房研究所",
+        "signature": "房产咨询",
+        "userName": "gh_99a4c612d083",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "个人"
+      },
+      "style": 0,
+      "title": "京<em class=\"highlight\">房研究所</em>"
+    }
+  ]
+}

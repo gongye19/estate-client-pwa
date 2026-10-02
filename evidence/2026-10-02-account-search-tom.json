@@ -1,0 +1,437 @@
+{
+  "endpoint": "tikhub.x.wechat-search-v2-fetch-search",
+  "call_id": "22c6e6639c084411aa190ae999c540be",
+  "status": 200,
+  "cost_usd": 0.01,
+  "queriedAt": "2026-10-02T10:07:00Z",
+  "keyword": "港房汤姆",
+  "request_id": "47e1f452-15e3-44ea-826a-a55c22f1d8ff",
+  "continue_flag": 1,
+  "items": [
+    {
+      "accTypeName": "视频号",
+      "authInfo": "深圳一沙科技有限公司",
+      "desc": "💚19575439761\n🟣珠海港漂，中山大学医学学士，港大硕士\n🟣一沙地产创始人，<em class=\"highlight\">港房</em>一哥（全网100万）\n🟣点击 ⬇️⬇️“置顶视频”联系我❗️❗️❗️\n🟣团队年成交 50 亿<em class=\"highlight\">香港</em>豪宅\n🟣是接生过小孩又有LSE房地产证书的人\n🟣如果你喊我一声陈伟霆or<em class=\"highlight\">港房</em>一哥，会优先回覆😌",
+      "docID": "finderacctv0Sxq+SqtUoKLVU9HW/6ZNNip0iaLUvsrbs3ORfykx8HI=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8cae38011c2d0cd0ce434b077939502edc370ebe471263d72d9a9c541@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "thumbRichStyle": {
+        "borderColor": "linear-gradient(to bottom,#FF8D7A,#FFB285)",
+        "desc": "直播中",
+        "jumpInfo": {
+          "extInfo": "{\"action\":\"autoOpenFinderLive\",\"chnlExtra\":\"{\\\"s1s\\\":{\\\"docid\\\":\\\"finderacctv0Sxq+SqtUoKLVU9HW/6ZNNip0iaLUvsrbs3ORfykx8HI=\\\"}}\",\"commentScene\":6,\"exportId\":\"export/UzFfBgAAxIyBXEMAWCHbk8zT4DCKjPTXIfeROeOfRTyVRAEj3g\",\"finderUserName\":\"v2_060000231003b20faec8cae38011c2d0cd0ce434b077939502edc370ebe471263d72d9a9c541@finder\"}",
+          "jumpType": 12
+        }
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/ZhhzeFn9q68ibPOjxLSdjenJmWHj3nsgFRaEgHiajJKeFANpgicDcviacGlDydGShCzR1IEuGA8JldyMqfHLrXrt5U3yq8ibuNbOG7669tYHznXXxt3OGtOVX7wP2hG26OoJm7tX2mLYpQ464M5D8pOK1Yw/132",
+      "title": "<em class=\"highlight\">汤姆港房</em>",
+      "titleTag": {
+        "append": [
+          {
+            "iconUrl": "https://dldir1v6.qq.com/weixin/checkresupdate/icons_filled_channels_authentication_enterprise_a2658032368245639e666fb11533a600.png"
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "684篇原创内容",
+      "desc": "+v：<em class=\"highlight\">Tom</em>gangfang1 \n中山大学医学士/<em class=\"highlight\">香港</em>大学硕士/LSE房地产证书\n珠海人来港 10 年，创立一沙地产科技\n从产房到房产，弃医从商\n团队年成交 50 亿<em class=\"highlight\">香港</em>新房/二手/豪宅/大宗资产",
+      "docID": "3949023801",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GnPP3FsMrB5MNB5FziajicL3QyaPhicgRtJBVq1V2SJEdLCFicV1XwChIyUp8IKSulvYZlDKialzXed3TzlfE5sxUdw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "fanginhk",
+        "bizType": 0,
+        "bizuin": "3949023801",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=Mzk0OTAyMzgwMQ==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"深圳市不器科技有限公司\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=Mzk0OTAyMzgwMQ==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":1,\"VerifyCustomerType\":1}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/d2fJZTzRTulLPZdRtsO1FeS46RvqVFJ5LHCEhEjMB4MmrOPYQvfYZndUpGIre4scId3b9Ht9j3Q/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/d2fJZTzRTulLPZdRtsO1FeS46RvqVFJ5LHCEhEjMB4MmrOPYQvfYZndUpGIre4scId3b9Ht9j3Q/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/GnPP3FsMrB5MNB5FziajicL3QyaPhicgRtJBVq1V2SJEdLCFicV1XwChIyUp8IKSulvYZlDKialzXed3TzlfE5sxUdw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港房汤姆",
+        "signature": "+v：Tomgangfang1 \n中山大学医学士/香港大学硕士/LSE房地产证书\n珠海人来港 10 年，创立一沙地产科技\n从产房到房产，弃医从商\n团队年成交 50 亿香港新房/二手/豪宅/大宗资产",
+        "userName": "gh_356978924b08",
+        "verifyFlag": 24
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "深圳市不器科技有限公司"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">港房汤姆</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "authInfo": "深圳市不器科技有限公司",
+      "desc": "⁠🧑‍🎓珠海港漂 香港地产经纪平台创始人\n📖中山大学学士+香港大学硕士\n🔥团队专注住宅 豪宅交易\n➕v：Tomgangfang1\n❤️感谢关注，您的私信我会亲自查阅\n🎤偶尔开麦，讲讲香港豪宅的故事",
+      "docID": "finderacctv0HxAgFwL/1/q4Fs92QPUCS3z/Q2VL+BeirZpNCiDp74I=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c4e2891bc3d0ca03ed32b077b9ae8c2d5ef5212b409e2435995ccaa4@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0HxAgFwL/1/q4Fs92QPUCS3z/Q2VL+BeirZpNCiDp74I=",
+        "finderUsername": "v2_060000231003b20faec8c4e2891bc3d0ca03ed32b077b9ae8c2d5ef5212b409e2435995ccaa4@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/JZorfNbOicib4GAkMrxmEu578p8ggVz6g8KFEp4KTJGn4RwCRO3o1XxwEcXxXLCQ2zgQ7icBcXCxcMc5TibicDicSR7aUck143FgIUCjQHkcxuF5BTI1Plk0QVibamxgfTR0hibt0V1Jwicj0GvY79LSctS5bzQ/132",
+      "title": "<em class=\"highlight\">港房汤姆</em>探家",
+      "titleTag": {
+        "append": [
+          {
+            "iconUrl": "https://dldir1v6.qq.com/weixin/checkresupdate/icons_filled_channels_authentication_enterprise_a2658032368245639e666fb11533a600.png"
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "公众号",
+      "desc": "<em class=\"highlight\">汤姆港房</em>本人原创！<em class=\"highlight\">香港</em>最新房产资讯我都有\n👇👇👇下方文章可以直接联系我\n+v：<em class=\"highlight\">Tom</em>gangfang",
+      "docID": "3199074925",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/I3bGFpzQ8N55f0JQs7yGicqueRRqbYH8hmqODdYSjdWjW2zWcug3DWqicsaVzSBMvMHc1FCCDRTuPzFhaKBfA0oQ/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "tangmugangfang888",
+        "bizType": 0,
+        "bizuin": "3199074925",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzE5OTA3NDkyNQ==#wechat_webview_type=1&wechat_redirect\"},{\"title\":\"查看地理位置\",\"title_key\":\"__mp_wording__brandinfo_location\",\"url\":\"http://3gimg.qq.com/lightmap/v1/wxmarker/index.html?marker=coord:22.5435276031,114.057937622;title:%E6%B1%A4%E5%A7%86%E6%B8%AF%E6%88%BF;addr:%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82&referer=wexinmp_profile\"}]}",
+        "externalInfo": "{\"PersonVerifyInfo\":{\"VerifyDescribe\":\"专注于香港房产类领域相关知识分享\",\"VerifyIdentity\":\"房产自媒体\",\"VerifyName\":\"陈荣强\"},\"VerifySource\":{\"Description\":\"个人\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/0sDCa2E8S1tBcMnOdqZLNsjsLUv7Qq9icqic3XoiaSUW02c0IicsDXNKxzGicqg7vBvTbIgKZxvTna4o/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/0sDCa2E8S1tBcMnOdqZLNsjsLUv7Qq9icqic3XoiaSUW02c0IicsDXNKxzGicqg7vBvTbIgKZxvTna4o/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/I3bGFpzQ8N55f0JQs7yGicqueRRqbYH8hmqODdYSjdWjW2zWcug3DWqicsaVzSBMvMHc1FCCDRTuPzFhaKBfA0oQ/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "汤姆港房",
+        "signature": "汤姆港房本人原创！香港最新房产资讯我都有\n👇👇👇下方文章可以直接联系我\n+v：Tomgangfang",
+        "userName": "gh_6cbf618e5824",
+        "verifyFlag": 520
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/person_auth.svg",
+        "title": "个人"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">汤姆港房</em>",
+      "titleTag": {
+        "append": [
+          {
+            "iconAfter": true,
+            "iconSize": 14,
+            "iconUrl": "https://dldir1v6.qq.com/weixin/checkresupdate/auth_icon_level3_2e2f94615c1e4651a25a7e0446f63135.png",
+            "noBg": true,
+            "title": "房产自媒体",
+            "type": 3
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "服务号",
+      "desc": "感谢关注 领资料💾戳“发消息” 或扫二维码🤝🤝加我",
+      "docID": "3634460933",
+      "foldHide": 0,
+      "iconUrl": "http://mmecoa.qpic.cn/sz_mmecoa_png/qiaReC7Z8GShDIxicSg3kcgF69HwcwsicuicKFINgHWqJENvwSgRHuuQ2CHp28pdSggPJBgia1LtkAXbynVM8dQCCOg/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 1,
+        "bizuin": "3634460933",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzYzNDQ2MDkzMw==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"广州茹婷广告有限公司\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/BA8GZZ2EGwUsknljzMJNHsQKAhXxE3FuK0NiaHM33qr0vZ6pGXvbPUPdDlrM13f912NHaARUfQLU/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/BA8GZZ2EGwUsknljzMJNHsQKAhXxE3FuK0NiaHM33qr0vZ6pGXvbPUPdDlrM13f912NHaARUfQLU/132",
+        "iconUrl": "http://mmecoa.qpic.cn/sz_mmecoa_png/qiaReC7Z8GShDIxicSg3kcgF69HwcwsicuicKFINgHWqJENvwSgRHuuQ2CHp28pdSggPJBgia1LtkAXbynVM8dQCCOg/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "HK汤姆港房",
+        "signature": "感谢关注 领资料💾戳“发消息” 或扫二维码🤝🤝加我",
+        "userName": "gh_68668e5ecdf6",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "广州茹婷广告有限公司"
+      },
+      "style": 0,
+      "title": "HK<em class=\"highlight\">汤姆港房</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "desc": "🔴珠海港漂，中山大学学士港大硕士🇨🇳🇭🇰\n伦敦LSE房地产经纪金融证书\n🔴已为上千组全球华人家庭提供<em class=\"highlight\">香港</em>资产增值服务\n🔴主号：@<em class=\"highlight\">汤姆港房</em>",
+      "docID": "finderacctv0fADTwHFp0HAM9L+CJ1Srx6hYBqnxK2o5yVpVcN91uL0=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c6ea8019cbd7c601e836b077b3706e90720e80fd8e832ac853f2b08e@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0fADTwHFp0HAM9L+CJ1Srx6hYBqnxK2o5yVpVcN91uL0=",
+        "finderUsername": "v2_060000231003b20faec8c6ea8019cbd7c601e836b077b3706e90720e80fd8e832ac853f2b08e@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/zQHgHpowT5o68FGTT6N7qicHOpOIYubZicIYBStCCY7qZ8d7oNm23o566YulSHBxkjLPQrZacsSxgfPhCze0ImS2NX2UKrQu0WLEofoicGQJFFP9sLIudDJ8WX3eic8WrC4C/132",
+      "title": "<em class=\"highlight\">港房</em>一哥<em class=\"highlight\">汤姆</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "authInfo": "深圳一沙科技有限公司",
+      "desc": "珠海港漂，中山大学学士，港大硕士\n房地产经纪平台创始人，团队专注<em class=\"highlight\">香港房</em>地产交易\n感谢大家的支持，\n咨询港房可戳👇👇置顶视频下方🔗",
+      "docID": "finderacctv0jCuvDEIOsZNZ57Tsrepll+q38abgf5sSxz74ZNWJxyE=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c4e38b10c4ddc60dec36b0775537a38425cd4a2a126b2fd2e16d6eb3@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0jCuvDEIOsZNZ57Tsrepll+q38abgf5sSxz74ZNWJxyE=",
+        "finderUsername": "v2_060000231003b20faec8c4e38b10c4ddc60dec36b0775537a38425cd4a2a126b2fd2e16d6eb3@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/iaa7BGRYJATiaoJeJnOZ4WVXpvicib13OT7FBRGKLOfVx5EuCFX6plVANa1ZKCX71vicqjPo6cNib23apvAS3pnEKCJ8zQ8agqwE4wPTXhaB6c6yWibyxz1vPlOOaoMW7TTG4t7/132",
+      "title": "<em class=\"highlight\">汤姆</em>探房资讯",
+      "titleTag": {
+        "append": [
+          {
+            "iconUrl": "https://dldir1v6.qq.com/weixin/checkresupdate/icons_filled_channels_authentication_enterprise_a2658032368245639e666fb11533a600.png"
+          }
+        ]
+      }
+    },
+    {
+      "accTypeName": "视频号",
+      "desc": "专注<em class=\"highlight\">港房</em>10年！从豪宅到刚需一站备齐！\n加15818532215领取楼盘资料。",
+      "docID": "finderacctv0dPOHzYK1leFnr8XPvM76l3WPx02bv2Ea3UxHFgzTDPI=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c7e48d1dc5d6cf02e832b077e5597385cf9b6e69860e3ebf83453b3b@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0dPOHzYK1leFnr8XPvM76l3WPx02bv2Ea3UxHFgzTDPI=",
+        "finderUsername": "v2_060000231003b20faec8c7e48d1dc5d6cf02e832b077e5597385cf9b6e69860e3ebf83453b3b@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/Kuth7PczTaL9clQdh1fLas8iaJbAAGA6og53icEQibNiaLPcMBkzaQkdLpbiaklrD6uuL3LjvvjuzWn3BEb6fibRcQvp0gj3lIiacPIictY6Y9FiaZ4rutTfyjva4e235Mkr0sQUr/132",
+      "title": "<em class=\"highlight\">港房</em>Miss张"
+    },
+    {
+      "accTypeName": "视频号",
+      "docID": "finderacctv0IM2hp91npeH3tpMCdkIlsXfa/y0frICuGWsCX8B6VaM=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c4e28b18c3d5c900e933b077f50f95686b478a12bb4bbdafb5de2b2e@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0IM2hp91npeH3tpMCdkIlsXfa/y0frICuGWsCX8B6VaM=",
+        "finderUsername": "v2_060000231003b20faec8c4e28b18c3d5c900e933b077f50f95686b478a12bb4bbdafb5de2b2e@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/xd2YHvknYhcupFTClicv7OCZabGkbagotktB78EECpBmgkdC0FVwibOjhicvs4fU7qavSYuO85ZNEAmsx7OjCroialcvTqYRBY9akxRfpGwkVLNHdxRCfcMiccFtO6b41XnNI/132",
+      "title": "<em class=\"highlight\">汤姆</em>鼠鼠看<em class=\"highlight\">港房</em>"
+    },
+    {
+      "accTypeName": "视频号",
+      "desc": "專職經營<em class=\"highlight\">香港房</em>地產租、售代理\n如有意實地看房/查詢，請加我微訊ID: clktomtom",
+      "docID": "finderacctv0ZP06q8yiSa4ZDkJEu6AY0KN/z6r6AmfTtI22GGzzhOs=",
+      "isMixedAcc": true,
+      "jumpInfo": {
+        "commentScene": 6,
+        "jumpType": 7,
+        "userName": "v2_060000231003b20faec8c6e68b18c2d2cc0cee34b0779dafb1621b0c7db9d474bade56409e37@finder"
+      },
+      "needAsyncGetFinderAcctAbs": 1,
+      "needAsyncUpdateLiveNotice": 1,
+      "noticeParam": {
+        "encryptFinderuin": "finderacctv0ZP06q8yiSa4ZDkJEu6AY0KN/z6r6AmfTtI22GGzzhOs=",
+        "finderUsername": "v2_060000231003b20faec8c6e68b18c2d2cc0cee34b0779dafb1621b0c7db9d474bade56409e37@finder",
+        "themeType": 2
+      },
+      "thumbUrl": "https://wx.qlogo.cn/finderhead/ver_1/exd3PImI5cZQYZhCqCWzN93DRWxScnzFvfBPU3JA6cqjEn92bGbFpLP5X1ZT2PkUjD8QLxySTiaKBTJzY9oAv5G0msU1eBrztpxyDD81JImnPgq2VcxVKj75UgknrnkiaM/132",
+      "title": "<em class=\"highlight\">湯姆</em>鄭港樓看房"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "447篇原创内容",
+      "desc": "免责声明：资讯仅供一般参考，实际情况或有变动。阁下应自行核实资料的准确性及完整性，中原地产不对资料的完整及/或准确性作出任何明示或隐含的保证，对因使用或依赖此内容而引致的任何损失或法律责任，概不负责。",
+      "docID": "3079155299",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/FVXwB61xwC9ggl8Zl1zs4C3ia3QtXjEm5TzEnmvtYtnubgR0yhF34CXvy71iaF5iaiaaumwoCicAibEm6yMCYsNacGjQ/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3079155299",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzA3OTE1NTI5OQ==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"中原(中国)房地产代理有限公司\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=MzA3OTE1NTI5OQ==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":1,\"VerifyCustomerType\":1}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/y5RpFDuUObxCBVEOXsibyevk2iaNBGsqn8wC747icBj36Licl9yjjr97S9IflXWPZcQtxkYFM7ZuB4s/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/y5RpFDuUObxCBVEOXsibyevk2iaNBGsqn8wC747icBj36Licl9yjjr97S9IflXWPZcQtxkYFM7ZuB4s/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/FVXwB61xwC9ggl8Zl1zs4C3ia3QtXjEm5TzEnmvtYtnubgR0yhF34CXvy71iaF5iaiaaumwoCicAibEm6yMCYsNacGjQ/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "中原香港",
+        "signature": "免责声明：资讯仅供一般参考，实际情况或有变动。阁下应自行核实资料的准确性及完整性，中原地产不对资料的完整及/或准确性作出任何明示或隐含的保证，对因使用或依赖此内容而引致的任何损失或法律责任，概不负责。",
+        "userName": "gh_5841f831b79a",
+        "verifyFlag": 24
+      },
+      "menus": [
+        {
+          "accIconUrl": "https://res.wx.qq.com/t/components/icons/base/link_regular.svg",
+          "id": 618460720,
+          "jumpInfo": {
+            "jumpType": 3,
+            "jumpUrl": "https://hk.centanet.com/info/zh-cn/property-news"
+          },
+          "title": "港房新闻"
+        },
+        {
+          "accIconUrl": "https://res.wx.qq.com/t/components/icons/base/link_regular.svg",
+          "id": 618460720,
+          "jumpInfo": {
+            "jumpType": 3,
+            "jumpUrl": "https://hk.centanet.com/findproperty/zh-cn/list/buy"
+          },
+          "title": "二手房"
+        }
+      ],
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "中原(中国)房地产代理有限公司"
+      },
+      "style": 0,
+      "title": "中原<em class=\"highlight\">香港</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "307篇原创内容",
+      "desc": "欢迎关注“<em class=\"highlight\">港房</em>教授”，一个专注研究<em class=\"highlight\">香港</em>楼市资讯、购房攻略的平台，品质服务，做内地客户链接<em class=\"highlight\">香港</em>市场的“解码器”，减少买家置业成本。",
+      "docID": "3901709830",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/2VKcYKT82pS6YLYBVOTzTBucSibmuicAsrbEibtXkTEVvnvKCLa7Kp8rtd0wxaJtuUqPhH0oLDwbtH1E1vzO1icoLA/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3901709830",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzkwMTcwOTgzMA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"盈时房地产经纪(深圳)有限公司\",\"IntroUrl\":\"http://mp.weixin.qq.com/mp/getverifyinfo?__biz=MzkwMTcwOTgzMA==#wechat_webview_type=1&wechat_redirect\",\"Type\":0,\"VerifyBizType\":1,\"VerifyCustomerType\":1}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/sstLNDibp2U5MTcEN2Qd3XSWiaXiaNiaCiasPePTob1KIOln9Dr2gOlkoqh3CJTsA2CFnJianOzoHJ2NM/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/sstLNDibp2U5MTcEN2Qd3XSWiaXiaNiaCiasPePTob1KIOln9Dr2gOlkoqh3CJTsA2CFnJianOzoHJ2NM/132",
+        "iconUrl": "http://mmbiz.qpic.cn/mmbiz_png/2VKcYKT82pS6YLYBVOTzTBucSibmuicAsrbEibtXkTEVvnvKCLa7Kp8rtd0wxaJtuUqPhH0oLDwbtH1E1vzO1icoLA/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "港房教授",
+        "signature": "欢迎关注“港房教授”，一个专注研究香港楼市资讯、购房攻略的平台，品质服务，做内地客户链接香港市场的“解码器”，减少买家置业成本。",
+        "userName": "gh_195d26c1218c",
+        "verifyFlag": 24
+      },
+      "menus": null,
+      "source": {
+        "auth": 1,
+        "authIconUrl": "https://search.wxqcloud.qq.com/t/fed_upload/79bfc7bc6766e841b2bfa1e6b61eba10/company_auth.svg",
+        "title": "盈时房地产经纪(深圳)有限公司"
+      },
+      "style": 0,
+      "title": "<em class=\"highlight\">港房</em>教授"
+    },
+    {
+      "accTypeName": "公众号",
+      "desc": "买港房 | <em class=\"highlight\">香港房</em>产信息网 专注香港新房中介服务，提供香港新房投资指南・香港楼盘实探评测・最新政策资讯解析",
+      "docID": "3198494652",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/Yp82rwqPS8sdFQ0u1fCAmB79wC4G3JWoX2PljgBX0HndtrCJf6IUaRfwowdDvzQkqSsIxbGDSdPDYL3RARIARw/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3198494652",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzE5ODQ5NDY1Mg==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"珠海市鹏盈科技有限公司\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/icF4iau8Sj7b2sU00z6facjup8Q0VbwuUcFWmHG5OtO3ibQr3UVPgVEGfU5klGot9aQMHIne8ic97mc/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/icF4iau8Sj7b2sU00z6facjup8Q0VbwuUcFWmHG5OtO3ibQr3UVPgVEGfU5klGot9aQMHIne8ic97mc/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/Yp82rwqPS8sdFQ0u1fCAmB79wC4G3JWoX2PljgBX0HndtrCJf6IUaRfwowdDvzQkqSsIxbGDSdPDYL3RARIARw/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "买港房",
+        "signature": "买港房 | 香港房产信息网 专注香港新房中介服务，提供香港新房投资指南・香港楼盘实探评测・最新政策资讯解析",
+        "userName": "gh_833faada3b9d",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "珠海市鹏盈科技有限公司"
+      },
+      "style": 0,
+      "title": "买<em class=\"highlight\">港房</em>"
+    },
+    {
+      "accTypeName": "公众号",
+      "acctDesc": "604篇原创内容",
+      "desc": "银河集团旗下房产平台，分享<em class=\"highlight\">香港房</em>产资讯、楼盘信息等，提供专业的<em class=\"highlight\">香港房</em>产配置服务，有兴趣可私信💚yinhehk2025",
+      "docID": "3907702790",
+      "foldHide": 0,
+      "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/QKq1eBicxe0lwxPUxbRn6UBwKg9a46ph01hibFghMiaGK55IC3KKhMFuFbMAEdSE2rJ5Eibn9kMUrhzibz6tq7xIU0A/0?wx_fmt=png",
+      "isMixedAcc": true,
+      "isTwoLineExpt": false,
+      "jumpInfo": {
+        "aliasName": "",
+        "bizType": 0,
+        "bizuin": "3907702790",
+        "brandFlag": 2,
+        "brandInfo": "{\"urls\":[{\"title\":\"查看历史消息\",\"title_key\":\"__mp_wording__brandinfo_history_massmsg\",\"url\":\"http://mp.weixin.qq.com/mp/getmasssendmsg?__biz=MzkwNzcwMjc5MA==#wechat_webview_type=1&wechat_redirect\"}]}",
+        "externalInfo": "{\"VerifySource\":{\"Description\":\"深圳市盈河世纪科技有限公司\"}}",
+        "headHDImgUrl": "http://wx.qlogo.cn/mmhead/sstLNDibp2U7uyNWwibYuyHibTXzQOxNIutdI8vINMX247SR6eaE9t9JLXAulu9NGOtbGZD40NUlU4/0",
+        "headImgUrl": "http://wx.qlogo.cn/mmhead/sstLNDibp2U7uyNWwibYuyHibTXzQOxNIutdI8vINMX247SR6eaE9t9JLXAulu9NGOtbGZD40NUlU4/132",
+        "iconUrl": "http://mmbiz.qpic.cn/sz_mmbiz_png/QKq1eBicxe0lwxPUxbRn6UBwKg9a46ph01hibFghMiaGK55IC3KKhMFuFbMAEdSE2rJ5Eibn9kMUrhzibz6tq7xIU0A/0?wx_fmt=png",
+        "jumpType": 1,
+        "nickName": "银河港房",
+        "signature": "银河集团旗下房产平台，分享香港房产资讯、楼盘信息等，提供专业的香港房产配置服务，有兴趣可私信💚yinhehk2025",
+        "userName": "gh_e77f37e2f357",
+        "verifyFlag": 8
+      },
+      "menus": null,
+      "source": {
+        "title": "深圳市盈河世纪科技有限公司"
+      },
+      "style": 0,
+      "title": "银河<em class=\"highlight\">港房</em>"
+    }
+  ]
+}
