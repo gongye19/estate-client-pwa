@@ -12,7 +12,7 @@ Safari → 分享 → 添加到主屏幕 → 若显示「作为网页 App 打开
 
 ## 公网访问
 
-Railway 可以作为宿主，也可使用其他支持 Node 的平台。公网 HTTPS 地址才支持离开 Wi-Fi 后访问；部署前仍需接 Supabase 登录和工作区访问控制，目前尚未部署公网。当前采集数据库使用本机 SQLite，Railway 需挂持久卷并配置 `COLLECTOR_DB_PATH`，或者迁移正式数据入口到 Supabase；还需安排常驻采集进程，不能只发布前端。PWA 不会代替后台采集，也不会因 iPhone 关闭应用就自行采集。
+已部署独立 Railway 展示环境：[港房线索](https://web-production-82491.up.railway.app)。公网使用 HTTPS 和访问密码，SQLite 挂载持久盘，云端常驻监控受既有预算限制。iPhone 在 Safari 登录后，通过分享菜单「添加到主屏幕」。离开 Wi-Fi 后也可以访问，电脑无需持续开机。配置和数据迁移见 [DEPLOYMENT.md](DEPLOYMENT.md)。PWA 不代替后台采集；当前浏览器收藏和已读仍未接 Supabase 同步。
 
 收藏和已读仍按浏览器／设备本地保存，手机、电脑及不同地址尚未同步；推送通知尚未接入。在线显示真实数据；断线仅展示静态重连页，Service Worker 不缓存客户记录、接口响应或工作区 HTML。
 
