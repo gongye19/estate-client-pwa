@@ -6,7 +6,7 @@ export const PLATFORMS = {
 } as const;
 
 export type Platform = keyof typeof PLATFORMS;
-export type Dataset = "snapshot" | "demo";
+export type Dataset = "snapshot" | "demo" | "live";
 export type Kind = "post" | "comment" | "reply";
 export const TAGS = {
   purchase: "买房／看房",
@@ -31,6 +31,8 @@ export type RecordItem = {
   parentId: string | null;
   authorName: string;
   authorId: string | null;
+  authorIdScope?: string;
+  authorHandle?: string;
   text: string;
   postTitle: string;
   url: string | null;
@@ -38,6 +40,7 @@ export type RecordItem = {
   collectedOn: string;
   mediaPending: boolean;
   imageCount: number;
+  collectedAt?: string;
 };
 
 export type Source = {
@@ -46,7 +49,7 @@ export type Source = {
   platform: Platform;
   stableId: string | null;
   url: string | null;
-  mode: "snapshot" | "demo" | "candidate";
+  mode: "snapshot" | "demo" | "candidate" | "live";
   // Legacy local-store fields remain readable; they do not control monitoring cadence.
   interval: 1 | 5 | 15;
   paused: boolean;
@@ -55,9 +58,6 @@ export type Source = {
 
 export const INITIAL_SOURCES: Source[] = [
   { id: "jianguan", name: "鉴观楼市", platform: "wechat", stableId: "gh_142b55a1382b", url: null, mode: "snapshot", interval: 15, paused: false, discovery: null },
-  { id: "demo-xhs", name: "演示 · 香港置业日记", platform: "xhs", stableId: null, url: null, mode: "demo", interval: 5, paused: false, discovery: null },
-  { id: "demo-channels", name: "演示 · 港房观察", platform: "channels", stableId: null, url: null, mode: "demo", interval: 5, paused: false, discovery: null },
-  { id: "demo-douyin", name: "演示 · 香港看房笔记", platform: "douyin", stableId: null, url: null, mode: "demo", interval: 15, paused: false, discovery: null },
 ];
 
 type RawReply = { id: string; parent_id: string; nickname: string; content: string; created_at_unix?: number };
@@ -121,27 +121,46 @@ export function classify(record: RecordItem): { tag: Tag; evidence: string } {
   if (record.mediaPending) return { tag: "unclassified", evidence: "图片正文尚未识别，保留待分类。" };
   if (record.dataset === "snapshot" && record.kind === "post") return { tag: "property", evidence: "公众号房产内容，未据此判断作者的购房意向。" };
   if (/求租|想租|租金|月租|租房/.test(text)) return { tag: "rental", evidence: "原文提及租赁，需与购房需求区分。" };
-  if (!/买不起|買不起|不买|不買|没打算|沒有打算/.test(text) && /打算.{0,8}[买買]|想.{0,8}[买買]|计划.{0,8}[买買]|準備.{0,8}[买買]|准备.{0,8}[买買]|想.{0,12}(看房|睇楼|睇樓)|可以.{0,12}(看房|睇楼|睇樓)|想约|想約/.test(text)) {
+  if (!hasPurchaseStop(text) && /打算.{0,8}[买買]|想.{0,8}[买買]|计划.{0,8}[买買]|準備.{0,8}[买買]|准备.{0,8}[买買]|想.{0,12}(看房|睇楼|睇樓)|可以.{0,12}(看房|睇楼|睇樓)|想约|想約/.test(text)) {
     return { tag: "purchase", evidence: "原文表达买房或看房需求，仍需人工复核。" };
   }
   if (/我.{0,8}(收租|买了|買咗)|每月收租|刚买|啱買|已买|已買/.test(text)) return { tag: "owner", evidence: "自述已购或收租，不自动认定有再次购房需求。" };
   if (record.kind === "post" && /房源|放盘|放盤|新盘|新盤/.test(text)) return { tag: "property", evidence: "房源或楼盘信息，不直接视为作者购房需求。" };
-  if (/请问|請問|想问|想問|多少钱|幾錢|几钱|[?？]/.test(text)) return { tag: "inquiry", evidence: "存在相关询问，但购买意向尚不明确。" };
+  if (isPropertyConsultation(record)) return { tag: "inquiry", evidence: "主动咨询选盘、住房条件或看房事宜。" };
+  if (/请问|請問|想问|想問|多少钱|幾錢|几钱|[?？]/.test(text)) return { tag: "inquiry", evidence: "一般询问，尚未表达具体选房需求。" };
   return { tag: "other", evidence: "未发现明确购买信号；原文仍完整保留。" };
 }
 
-export type Store = { sources: Source[]; favorites: string[]; tags: Record<string, Tag> };
-export const DEFAULT_STORE: Store = { sources: INITIAL_SOURCES, favorites: [], tags: {} };
+export type Store = { sources: Source[]; favorites: string[]; readMessages: string[]; tags: Record<string, Tag> };
+export const DEFAULT_STORE: Store = { sources: INITIAL_SOURCES, favorites: [], readMessages: [], tags: {} };
 
 export function parseStore(raw: string | null): { value: Store; error: string | null } {
   if (raw === null) return { value: DEFAULT_STORE, error: null };
   try {
     const parsed = JSON.parse(raw) as Store;
     if (!parsed || !Array.isArray(parsed.sources) || !Array.isArray(parsed.favorites) || !parsed.tags || Array.isArray(parsed.tags) || typeof parsed.tags !== "object") throw new Error();
-    if (!parsed.sources.every(s => typeof s.id === "string" && typeof s.name === "string" && Object.hasOwn(PLATFORMS,s.platform) && [1,5,15].includes(s.interval) && typeof s.paused === "boolean" && ["snapshot","demo","candidate"].includes(s.mode) && (s.stableId === null || typeof s.stableId === "string") && (s.url === null || (typeof s.url === "string" && safeUrl(s.url) !== null)) && (s.discovery === null || typeof s.discovery === "string"))) throw new Error();
+    if (!parsed.sources.every(s => typeof s.id === "string" && typeof s.name === "string" && Object.hasOwn(PLATFORMS,s.platform) && [1,5,15].includes(s.interval) && typeof s.paused === "boolean" && ["snapshot","demo","candidate","live"].includes(s.mode) && (s.stableId === null || typeof s.stableId === "string") && (s.url === null || (typeof s.url === "string" && safeUrl(s.url) !== null)) && (s.discovery === null || typeof s.discovery === "string"))) throw new Error();
     if (!parsed.favorites.every(x => typeof x === "string") || !Object.values(parsed.tags).every(x => typeof x === "string" && Object.hasOwn(TAGS,x))) throw new Error();
-    return { value: parsed, error: null };
+    const readMessages = parsed.readMessages ?? [];
+    if (!Array.isArray(readMessages) || !readMessages.every(id => typeof id === "string")) throw new Error();
+    return { value: { ...parsed, favorites: [...new Set(parsed.favorites)], readMessages: [...new Set(readMessages)], sources: parsed.sources.filter(s => s.mode !== "demo") }, error: null };
   } catch { return { value: DEFAULT_STORE, error: "本机配置无法读取，原数据已保留。请先备份配置再修复；当前不覆盖它。" }; }
+}
+
+export function toggleFavorite(store: Store, id: string): Store {
+  return { ...store, favorites: store.favorites.includes(id) ? store.favorites.filter(saved => saved !== id) : [...store.favorites, id] };
+}
+
+export function markMessageRead(store: Store, id: string): Store {
+  return store.readMessages.includes(id) ? store : { ...store, readMessages: [...store.readMessages, id] };
+}
+
+export function savedMessages(records: RecordItem[], store: Store): RecordItem[] {
+  const byId = new Map(records.map(record => [record.id, record]));
+  return [...new Set(store.favorites)].reverse().flatMap(id => {
+    const record = byId.get(id);
+    return record ? [record] : [];
+  });
 }
 
 export function validateSource(input: { platform: Platform; name: string; url: string; stableId: string }, existing: Source[]): { error: string | null; value: Omit<Source, "id"> | null } {
@@ -165,32 +184,77 @@ export function appendUnique(records: RecordItem[], additions: RecordItem[]) {
 
 export function effectiveTag(record: RecordItem, tags: Store["tags"]) { return tags[record.id] ?? classify(record).tag; }
 
+// Binary lead selection is independent of the historical numeric scoring helpers.
+export function hasPotentialIntent(record: RecordItem, tags: Store["tags"] = {}): boolean {
+  if (!record.text.trim() || record.mediaPending) return false;
+  const manual = tags[record.id];
+  if (manual) return manual === "purchase" || manual === "inquiry";
+  // Replies from agents offering stock are not buyer enquiries.
+  if (/我[这這]边|我[这這]邊|我[这這]裡|我有|我们有|我們有/.test(record.text) && /房源|楼盘|樓盤|新盘|新盤|带看|帶看|推荐|推薦/.test(record.text)) return false;
+  if (/房子.{0,5}考[虑慮]|房源.{0,5}考[虑慮]|有符合.{0,10}房源/.test(record.text)) return false;
+  if (/从事.{0,8}(地产|地產)|從事.{0,8}(地产|地產)|我是.{0,10}(中介|经纪|經紀)|我.{0,8}(帮你|幫你|帮到你|幫到你)|一定.{0,5}(帮到你|幫到你)/.test(record.text)) return false;
+  if (/私信我|联系我|聯繫我|关注我|關注我|点击左下|點擊左下/.test(record.text)) return false;
+  const tag = classify(record).tag;
+  if (hasPurchaseStop(record.text) || ["rental", "property", "owner", "unclassified"].includes(tag)) return false;
+  return tag === "purchase" || isPropertyConsultation(record);
+}
+
+export function customerProfile(record: RecordItem, allRecords: RecordItem[]) {
+  const key = customerKey(record);
+  const byId = new Map([...allRecords, record].filter(r => customerKey(r) === key).map(r => [r.id, r]));
+  const records = latestFirst([...byId.values()]);
+  const collected = records.map(r => r.collectedOn).filter(Boolean).sort();
+  return { records, messageCount: records.length, postCount: new Set(records.map(r => r.postId)).size, firstCollectedOn: collected[0] ?? null, identified: !!record.authorId };
+}
+
 export type IntentScore = { score: number | null; reasons: string[] };
 export type CustomerIntent = IntentScore & { records: RecordItem[]; identified: boolean; latest: RecordItem; tag: Tag };
+
+function isPropertyConsultation(record: RecordItem) {
+  const asks = /请问|請問|想问|想問|想了解|想瞭解|有什么|有什麼|有没有|有沒有|哪个|哪個|推荐|推薦|多少钱|多少錢|幾錢|几钱|[?？]/.test(record.text);
+  const subject = /楼盘|樓盤|项目|項目|买房|買房|看房|睇楼|睇樓|房子|房价|房價|房源|首付|首期|管理费|管理費|楼龄|樓齡|户型|戶型|几房|幾房|预算|預算|尺/.test(record.text);
+  const areaRequest = /想[问問](?:[问問]|一下)?\s*(新界|香港|将军澳|將軍澳|启德|啟德|红磡|紅磡|港岛|港島|薄扶林)/.test(record.text);
+  const housingContext = /房|楼|樓|置业|置業|地产|地產|住宅|新界|港岛|港島/.test(record.postTitle);
+  const contextualRequest = /多少钱|多少錢|幾錢|几钱|怎么[买買约約]|可以.{0,8}(看看|[约約])|怎么联系|联系方式|聯絡方式|面积|面積|多少平|幾平|几平|幾錢|价钱|價錢/.test(record.text);
+  return asks && (subject || ((areaRequest || contextualRequest) && housingContext));
+}
+
+function hasPurchaseStop(text: string) {
+  // Affordability of one location is separate from refusing to buy altogether.
+  const stop = /不买|不買|没打算|沒有打算|暂缓买|暫緩買|不看房|不睇樓|不睇楼/.test(text);
+  const alternative = /(?:但|不过|不過|改看|改買|改买|换|換).{0,40}(?:想问|想問|想买|想買|想看|考虑|考慮)/.test(text);
+  return stop && !alternative;
+}
+
+const HESITATION = /还在犹豫|還在猶豫|不一定[买買]|随便看看|隨便看看|看看而已|没决定|沒決定|没想好|沒想好|不确定|不確定/;
 const INTENT_SIGNALS: [RegExp, number, string][] = [
   [/预算.{0,12}\d|預算.{0,12}\d|\d[\d.,，]*\s*(万|萬)\s*(港币|港幣)?/i,15,"具体资金或预算"],
   [/周[末一二三四五六日天]|星期|下个月|下個月|本月|月底|明天|这周|這周|下周|下週/,15,"明确时间安排"],
   [/将军澳|將軍澳|启德|啟德|红磡|紅磡|港岛|港島|新界|薄扶林|[一二三四两兩\d]+房|户型|戶型|尺|楼龄|樓齡/,10,"具体地区或户型条件"],
+  [/楼龄.{0,8}\d|樓齡.{0,8}\d|\d+\s*[～~至到-]\s*\d+\s*(尺|平方米)|要求.{0,20}(小于|小於|大于|大於|不超过|不超過)/,10,"具体筛选条件或范围"],
+  [/自驾|自駕|通勤|港铁|港鐵|地铁|地鐵|交通.{0,10}(方便|便利)|往.{0,12}(方便|便利)/,10,"主动比较交通或通勤适配"],
 ];
 
 export function messageIntent(record: RecordItem): IntentScore {
   // ponytail: uncalibrated rules rank review priority; replace with a validated model when labeled data exists.
   const tag = classify(record).tag;
   if (tag === "unclassified") return { score: null, reasons: ["图片正文尚未识别，无法评分。"] };
-  const base = { purchase: 55, inquiry: 25, owner: 15, rental: 5, property: 0, other: 0 }[tag];
+  const base = tag === "inquiry" && isPropertyConsultation(record) ? 70 : { purchase: 55, inquiry: 25, owner: 15, rental: 5, property: 0, other: 0 }[tag];
   const reasons = [classify(record).evidence + ` 基础分 ${base}。`];
   if (!["purchase","inquiry"].includes(tag)) return { score: base, reasons };
   let score = base;
   for (const [pattern, points, reason] of INTENT_SIGNALS) if (pattern.test(record.text)) { score += points; reasons.push(`${reason} +${points}。`); }
-  if (/买不起|買不起|不买|不買|没打算|沒有打算/.test(record.text)) {
-    score = Math.min(score,20); reasons.push("包含购房否定或能力限制，最多 20 分；仍保留询问。")
+  if (hasPurchaseStop(record.text)) {
+    score = Math.min(score,20); reasons.push("明确暂缓或否定整体购买／看房，最多 20 分。")
   }
-  return { score: Math.min(score,tag === "purchase" ? 95 : 65), reasons };
+  if (HESITATION.test(record.text)) { score = Math.min(score,45); reasons.push("明确仍在犹豫或仅随意浏览，最多 45 分。"); }
+  return { score: Math.min(score,tag === "purchase" ? 95 : 90), reasons };
 }
 
 export function customerKey(record: RecordItem) {
   // Unknown identity stays a separate candidate even when two nicknames match.
-  return JSON.stringify([record.dataset,record.platform,record.authorId ? "user" : "record",record.authorId || record.id]);
+  const scope=record.authorIdScope ?? (record.platform === "wechat" ? record.sourceId : "platform");
+  return JSON.stringify([record.dataset==="demo"?"demo":"real",record.platform,scope,record.authorId ? "user" : "record",record.authorId || record.id]);
 }
 
 export function latestFirst(records: RecordItem[]) {
@@ -200,7 +264,7 @@ export function latestFirst(records: RecordItem[]) {
 
 export function filterMessages(records: RecordItem[], store: Store, options: { platform: string; from: string; to: string; order: "asc" | "desc"; saved: boolean }) {
   const filtered = records.filter(r => {
-    if (!["purchase","inquiry"].includes(effectiveTag(r,store.tags))) return false;
+    if (!hasPotentialIntent(r,store.tags)) return false;
     if (options.platform !== "all" && r.platform !== options.platform) return false;
     if (options.saved && !store.favorites.includes(r.id)) return false;
     const day = r.publishedAt ? new Date(new Date(r.publishedAt).getTime()+8*60*60*1000).toISOString().slice(0,10) : null;
@@ -209,6 +273,12 @@ export function filterMessages(records: RecordItem[], store: Store, options: { p
   });
   if (options.order === "desc") return latestFirst(filtered);
   return filtered.sort((a,b) => !a.publishedAt ? (b.publishedAt ? 1 : 0) : !b.publishedAt ? -1 : a.publishedAt.localeCompare(b.publishedAt));
+}
+
+export function filterMessageFeed(records: RecordItem[], store: Store, options: Parameters<typeof filterMessages>[2]) {
+  const matches = new Set(filterMessages(records, store, options).map(r => r.id));
+  const arrivals = options.order === "desc" ? [...records].reverse() : records;
+  return arrivals.filter(r => matches.has(r.id));
 }
 
 export function customerIntents(records: RecordItem[]): Map<string,CustomerIntent> {
@@ -228,25 +298,38 @@ export function customerIntents(records: RecordItem[]): Map<string,CustomerInten
   for (const customer of groups.values()) {
     if (!customer.identified || customer.records.length < 2) continue;
     if (["purchase","inquiry"].includes(customer.tag)) {
-      const base = customer.tag === "purchase" ? 55 : 25;
+      const base = customer.tag === "purchase" ? 55 : customer.records.some(isPropertyConsultation) ? 70 : 25;
       let combined = base;
       const reasons = [`统一分析 ${customer.records.length} 条同身份发言，${TAGS[customer.tag]}基础分 ${base}。`];
       for (const [pattern,points,reason] of INTENT_SIGNALS) {
-        const evidence = customer.records.find(r => !["rental","property","owner","unclassified"].includes(classify(r).tag) && !/买不起|買不起|不买|不買|没打算|沒有打算|暂缓买|暫緩買|不看房|不睇樓|不睇楼/.test(r.text) && pattern.test(r.text));
+        const evidence = customer.records.find(r => !["rental","property","owner","unclassified"].includes(classify(r).tag) && !hasPurchaseStop(r.text) && pattern.test(r.text));
         if (evidence) { combined += points;reasons.push(`${reason} +${points}；依据记录 ${evidence.nativeId}。`); }
       }
-      customer.score = Math.max(customer.score ?? 0,Math.min(combined,customer.tag === "purchase" ? 95 : 65));
+      customer.score = Math.max(customer.score ?? 0,Math.min(combined,customer.tag === "purchase" ? 95 : 90));
       customer.reasons = reasons;
     }
-    if (/买不起|買不起|不买|不買|没打算|沒有打算|暂缓买|暫緩買|不看房|不睇樓|不睇楼/.test(customer.latest.text)) {
+    if (hasPurchaseStop(customer.latest.text)) {
       customer.score = Math.min(customer.score ?? 0,20);
       customer.reasons.push("最新发言明确暂缓或否定购买／看房，客户分降至最多 20；历史证据保留。")
     }
+    if (HESITATION.test(customer.latest.text)) { customer.score = Math.min(customer.score ?? 0,45);customer.reasons.push("最新发言仍在犹豫或随意浏览，客户分最多 45。"); }
   }
   return groups;
 }
 
 export function intentLevel(score: number | null) { return score === null ? "待评分" : score >= 70 ? "高意向" : score >= 40 ? "中意向" : "低意向"; }
+
+export const INTENT_BANDS = [
+  { id: "certain", label: "90–100 分", min: 90 },
+  { id: "strong", label: "75–89 分", min: 75 },
+  { id: "likely", label: "60–74 分", min: 60 },
+  { id: "uncertain", label: "40–59 分", min: 40 },
+  { id: "weak", label: "0–39 分", min: 0 },
+] as const;
+
+export function intentBand(score: number | null) {
+  return score === null ? "pending" : INTENT_BANDS.find(b => score >= b.min)!.id;
+}
 
 export function csvCell(value: string, identifier = false) {
   // Numeric IDs stay text when opened in spreadsheet software; formula-like text cannot execute.
@@ -255,13 +338,10 @@ export function csvCell(value: string, identifier = false) {
 }
 
 export function recordsCsv(records: RecordItem[], tags: Store["tags"], allRecords = records) {
-  const customers = customerIntents(allRecords);
-  const header = ["平台", "数据类型", "记录类型", "账号来源", "昵称", "用户ID", "帖子ID", "记录ID", "父评论ID", "原文", "客户类别", "分类方式", "来源链接", "发布时间", "取得日期", "消息意向分", "客户意向分", "客户身份状态", "客户已取得发言数", "消息评分依据", "评分方式"];
+  const header = ["平台", "记录类型", "账号来源", "用户名", "用户ID", "帖子ID", "记录ID", "父评论ID", "原文", "潜在意向", "来源链接", "发布时间", "取得日期", "用户身份状态", "已收录发言数"];
   return "\uFEFF" + [header.map(v => csvCell(v)).join(","), ...records.map(r => [
-    PLATFORMS[r.platform], r.dataset === "snapshot" ? "真实历史样本" : "演示数据", r.kind, r.sourceName,
-    r.authorName, r.authorId ?? "", r.postId, r.nativeId, r.parentId ?? "", r.text, TAGS[effectiveTag(r,tags)],
-    tags[r.id] ? "人工标签" : "规则初筛", r.url ?? "", r.publishedAt ?? "", r.collectedOn,
-    String(messageIntent(r).score ?? ""), String(customers.get(customerKey(r))!.score ?? ""),
-    r.authorId ? "平台用户 ID 已取得" : "身份待核验，仅本条候选", String(customers.get(customerKey(r))!.records.length), messageIntent(r).reasons.join(" "), "规则评分 v2，客户统一分析，非成交概率",
-  ].map((v,i) => csvCell(v, [5,6,7,8].includes(i))).join(","))].join("\r\n");
+    PLATFORMS[r.platform], r.kind, r.sourceName, r.authorName, r.authorId ?? "", r.postId, r.nativeId, r.parentId ?? "", r.text,
+    hasPotentialIntent(r,tags) ? "有" : "无", r.url ?? "", r.publishedAt ?? "", r.collectedOn,
+    r.authorId ? "平台用户 ID 已取得" : "身份未取得，仅本条记录", String(customerProfile(r,allRecords).messageCount),
+  ].map((v,i) => csvCell(v, [4,5,6,7].includes(i))).join(","))].join("\r\n");
 }

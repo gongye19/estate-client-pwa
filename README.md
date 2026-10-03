@@ -1,37 +1,52 @@
-# 港房线索 · 本机 Demo
+# 港房线索
 
-已实现消息看板、客户看板、监控账号三个页面。Demo 只监听本机回环地址，不需要 API 密钥；Supabase／Stripe 测试接入准备见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)。
+已实现消息看板、收藏夹、监控账号三个页面。展示服务只监听本机回环地址；真实采集使用已登录的 TREG CLI 或服务端 TREG_TOKEN。Supabase／Stripe 测试接入准备见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)。
 
-GitHub 私有仓库：[gongye19/estate-client](https://github.com/gongye19/estate-client)，默认分支 `main`。
+GitHub 私有仓库：[gongye19/estate-client-pwa](https://github.com/gongye19/estate-client-pwa)，默认分支 `main`。
 
 ## 启动
 
 ```bash
-git clone https://github.com/gongye19/estate-client.git
-cd estate-client
+git clone https://github.com/gongye19/estate-client-pwa.git
+cd estate-client-pwa
 bun install --frozen-lockfile
 bun run dev
 ```
 
 打开 http://127.0.0.1:3000/leads 。依赖已安装时，只需最后一条命令。生产展示：`bun run build` 后运行 `bun run start`。使用 Bun 1.3.12；测试需要支持 TypeScript 类型擦除的 Node.js（本次 Node 25.9.0）。
 
-## 2 分钟展示
+## 界面使用
 
-1. 在消息看板查看用户名、平台、类别、消息分和发言摘要；点发言展开全文，可改类别或收藏。
-2. 展开“筛选”，设置香港日期范围、时间顺序，或勾选只看收藏；消息搜索及其余高级筛选已移除。37 条真实原始记录仍完整保留在不可变快照及数据检查。
-3. 点击“演示新增”，12 秒后切到客户看板：林的两条发言归为同一客户；颜色标记显示 Jev 判断置信度，点发言查看完整历史及折叠的意向依据。
-4. 在监控账号页切换四个平台池；添加账号先查找已核验目录，选择匹配身份后确认保存。下方发现栏常显，每页20条。点击客户姓名查看帖子和评论历史。
-5. 点击右上角下载图标导出 CSV，在浏览器下载中查看。右上角“演示环境”集中说明数据边界；列表不重复展示说明。
+1. 消息看板显示已读圆点、作者、平台、发言摘要、时间与收藏。点击发言在本条下方展开全文和来源资料，并自动标记已读。
+2. 未读为蓝色实心点，已读为空心点，刷新后保留；消息可按平台或文字搜索。
+3. 消息点击星标后进入收藏夹，取消收藏即时移除；收藏夹支持平台和文本搜索。收藏列表显示已收录发言次数及帖子名称；点击帖子向下展开用户 ID、来源账号、首次取得日期、涉及帖子数和该稳定身份的全部已取得发言。旧客户看板地址跳转到收藏夹。
+4. 监控账号页保留四个平台入口；发现栏跟随所选平台，只显示已核验账号，点击「添加」直接加入对应监控池。手动添加先查找已核验目录，选择匹配身份后保存。
+5. 筛选和下载入口已移除；顶栏信息图标说明数据来源。
 
 ## 数据边界
 
-真实内容来自既有接口快照；全部 37 条都已导入，不代表已经验证平台全部历史或评论。另有 11 条明确标记的演示样本及 3 条新增回放。公众号图片正文尚未识别。评论用户稳定 ID 未取得，不按昵称合并。
+已接通四个平台的账号列表及评论接口，并实测微信搜索、小红书搜索、抖音搜索。初始池为鉴观楼市（公众号）、汤姆港房（视频号／抖音）和美联Evan探房（小红书）。已有真实历史与新取得内容按平台原生 ID 去重，长数字 ID 完整保存。微信搜索的视频 exportId 先换取真实 objectId，不能用搜索哈希冒充视频 ID。搜索预览不会当作买家原文，小红书图文详情取得后才参与二分类。
 
-类别仍由规则初筛与人工选择；颜色使用14组实际 Jev 判断的本机缓存，不是自动在线分析。评分为 0–100 的规则复核优先级：70 起高意向、40 起中意向；不是成交概率。客户统一分析同平台稳定 ID 下各条发言的互补预算、时间与地区线索；最新明确否定或暂缓降低客户分，未知身份按单条候选保留。颜色与分数独立：confidence 表示判断确定性，非意向强度或成交概率。90／75／60／40% 为五档颜色分界；未识别购房意向为灰色，待分析为空心。具体计分及限制见 [docs/PRODUCT.md](docs/PRODUCT.md) 第 2.3 节；人工类别不自动改写规则分。
+消息仅显示有潜在购房意向的内容，不显示强弱分数和分析过程；全部原始内容保留。当前二分类仍是规则，未经过人工标注校准。平台只返回公开／可访问内容，原始总评论数不等于可取得条数；历史、折叠、删除、图片文字和真实覆盖率仍待进一步验证，不能承诺全网全量或分钟级实时。
 
-账号保存在本机，前端已移除间隔和暂停；后台 SQL 视图按有效订阅决定检查节奏，尚未执行远端迁移；真实采集、实时推送、登录、多工作区、订阅计费未接入。收藏和配置保存在当前浏览器的 `estate-client-demo-v1`，不会同步到其他设备；换浏览器或清空站点存储会失去这些配置。回放跨看板导航保持，刷新页面重置；第三条演示帖子同时产生未监控的账号发现。账号搜索只查2026-10-02已核验的22个身份，真实平台搜索和每日发现任务未接入。CSV 共 21 列，包含两种分数、评分依据及身份归组范围；筛选不会改变客户的已取得证据范围。
+采集数据、账号池、分页任务、原始响应和费用账本存于 `.data/collector.sqlite`；收藏、已读、人工标签仍由浏览器保存。收到新内容后，页面每5秒读取本机更新，无假数据回放。刷新按钮合并15分钟内重复触发；添加已核验账号会建立真实采集任务。监控程序在机器运行期间每12小时建立新批次，持续处理待完成分页，近期内容优先，较旧帖子评论每周低优先级复查。
 
-CSV 生成与安全检查已通过；内置浏览器的下载落盘事件尚未确认。已核验的真实样本导出备份保存在本机 `.ui-quality-gate/real-snapshot.csv`，生成的截图及检查报告不上传 GitHub。
+```bash
+# Node 25；另一终端持续运行，不依赖浏览器打开
+npm run monitor
+# 单轮低成本验证 / 手动更新 / 显式重试已失败任务
+npm run collect -- --drain
+npm run collect -- --refresh
+npm run collect -- --retry
+```
+
+预算建议先充值 TREG **US$10**，设每日上限 **US$1**、月度上限 **US$30**、单轮 **US$0.20**；这是上限而非实际费用保证。还设有累计预算 `COLLECTOR_TOTAL_USD`，按已充值额度控制。当前 `.env.local` 的累计验证额度为 **US$0.25**，余额较低时不会自动启用 US$10 额度；超出额度保留分页等待补充。配置示例在 `.env.example`，详细范围／限制见 [COLLECTOR.md](docs/COLLECTOR.md)。
+
+Supabase 保存接口及迁移已准备，SQL 权限／原子性通过离线测试；尚无远端项目凭证，未完成 Supabase 云端接入；Railway 展示版使用访问密码和持久 SQLite 数据盘。使用已有工作区后执行 `npm run supabase:sync` 可保存当前采集快照，配置不依赖 Stripe。Stripe 仍保留测试接入准备，不参与当前展示版采集。
+
+截图和本地服务凭证不上传 GitHub。
+
+Railway 的独立展示环境、iPhone 安装和维护说明见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ## 检查与项目记录
 
@@ -42,4 +57,4 @@ bun run test
 bun run build
 ```
 
-数据／安全检查在 [tests/demo.test.ts](tests/demo.test.ts)。需求与进度见 [docs/GOAL.md](docs/GOAL.md)、[docs/PROGRESS.md](docs/PROGRESS.md)；后续真实监控安排见 [docs/MVP_PLAN.md](docs/MVP_PLAN.md)。界面规则见 [DESIGN.md](DESIGN.md)。
+评论者 ID 实测及意向识别优化方案见 [INTENT_RECOGNITION.md](docs/INTENT_RECOGNITION.md)。数据／安全检查在 [tests/demo.test.ts](tests/demo.test.ts)。需求与进度见 [docs/GOAL.md](docs/GOAL.md)、[docs/PROGRESS.md](docs/PROGRESS.md)；后续真实监控安排见 [docs/MVP_PLAN.md](docs/MVP_PLAN.md)。界面规则见 [DESIGN.md](DESIGN.md)。

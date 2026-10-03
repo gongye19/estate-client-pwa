@@ -1,0 +1,22 @@
+{
+  "code": 200,
+  "data": {
+    "has_more": 0,
+    "cursor": 20,
+    "status_code": 0,
+    "comments": [
+      {
+        "cid": "7691967022138245898",
+        "text": "一房的房子，如果楼价下跌，这种房子没有出路，就算楼价上升这种房子也一赚不了多少，住落你就觉得细小放多少少东西都不行，连个厨房都不是独立的，如果你没有比到楼价五成，你供起来就很贵，因为还有差饷管理费，要管理好自己供楼的能力",
+        "user": {
+          "uid": "3078222501645647",
+          "sec_uid": "MS4wLjABAAAAMNu0KDl6DPvO_b40ILTeFZyWd5V2hmS1Z3KpHYhVXhdIQunLcKO16JAJQKW105WI",
+          "unique_id": "yangguo58132",
+          "nickname": "楊過"
+        },
+        "create_time": 1790925637,
+        "reply_comment_total": 0
+      }
+    ]
+  }
+}

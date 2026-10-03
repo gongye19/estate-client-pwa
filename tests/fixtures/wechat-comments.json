@@ -1,0 +1,21 @@
+{
+  "code": 200,
+  "data": {
+    "has_more": false,
+    "buffer": "GAEgADAA",
+    "comments": [
+      {
+        "content_id": "1882953176265523232",
+        "content": "哇可以可以，不过我买不起半山。 想问问新界",
+        "nick_name": "山山稜角",
+        "openid": "oNTq0253Jskck-PtCcHgS_FKBU2o",
+        "create_time": 1790857149,
+        "reply_new": {
+          "max_reply_id": 1,
+          "reply_list": [],
+          "reply_total_cnt": 0
+        }
+      }
+    ]
+  }
+}

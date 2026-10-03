@@ -2,22 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Inbox, Users, Radio, Info, AlertCircle } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import { Building2, Inbox, Star, Radio, Info, AlertCircle, ChevronRight, HardDrive, RefreshCw, LogOut } from "lucide-react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useRecords } from "./records-provider";
+import { filterMessageFeed, savedMessages } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
 
-export function DemoShell({ children }: { children: React.ReactNode }) {
-  return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "14rem" } as React.CSSProperties}><WorkspaceShell>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
+export function DemoShell({ children,protectedWorkspace=false }: { children: React.ReactNode;protectedWorkspace?:boolean }) {
+  return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "15rem" } as React.CSSProperties}><WorkspaceShell protectedWorkspace={protectedWorkspace}>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
 }
 
-function WorkspaceShell({ children }: { children: React.ReactNode }) {
+function WorkspaceShell({ children,protectedWorkspace }: { children: React.ReactNode;protectedWorkspace:boolean }) {
   const pathname = usePathname();
-  const { storageError } = useDemoStore();
+  const { storageError, store } = useDemoStore();
+  const { records,status,error,refreshing,mutate } = useRecords();
+  const counts: Record<string, number> = { "/leads": filterMessageFeed(records,store,{platform:"all",from:"",to:"",order:"desc",saved:false}).length, "/favorites": savedMessages(records,store).length, "/sources": (status?.sources??store.sources).length };
   const { setOpenMobile } = useSidebar();
   return (
     <>
@@ -25,17 +27,17 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader className="workspace-header">
             <span className="workspace-mark" aria-hidden="true"><Building2 /></span>
-            <span className="workspace-name group-data-[collapsible=icon]:hidden">港房线索</span>
-            <Badge variant="outline" className="group-data-[collapsible=icon]:hidden">本机</Badge>
+            <div className="workspace-identity group-data-[collapsible=icon]:hidden"><span className="workspace-name">港房线索</span><span className="workspace-caption">ESTATE INTELLIGENCE</span></div>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
+              <SidebarGroupLabel>工作空间</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {[{ href: "/leads", title: "消息看板", icon: Inbox }, { href: "/customers", title: "客户看板", icon: Users }, { href: "/sources", title: "监控账号", icon: Radio }].map(item => (
+                  {[{ href: "/leads", title: "消息看板", icon: Inbox }, { href: "/favorites", title: "收藏夹", icon: Star }, { href: "/sources", title: "监控账号", icon: Radio }].map(item => (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.title}>
-                        <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpenMobile(false)}><item.icon /><span>{item.title}</span></Link>
+                        <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpenMobile(false)}><item.icon /><span>{item.title}</span><span className="nav-count group-data-[collapsible=icon]:hidden">{counts[item.href]}</span></Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -43,14 +45,16 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
+          <SidebarFooter className="workspace-footer"><HardDrive aria-hidden="true" /><div className="group-data-[collapsible=icon]:hidden"><strong>{protectedWorkspace?"工作区":"本机工作区"}</strong><span>采集数据持续保存</span></div>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
         </Sidebar>
         <SidebarInset id="main-content" tabIndex={-1}>
           <header className="app-toolbar">
-            <div className="toolbar-location"><SidebarTrigger aria-label="切换导航" /><span>{pathname === "/customers" ? "客户" : pathname === "/sources" ? "账号" : "消息"}</span></div>
-            <Dialog><DialogTrigger asChild><Button variant="ghost" size="sm" className="toolbar-state" aria-label="查看演示数据说明"><Info aria-hidden="true" />演示环境</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>演示数据说明</DialogTitle><DialogDescription>历史快照与虚构回放；真实监控尚未接入。</DialogDescription></DialogHeader><div className="demo-notes"><section><h3>已有原文</h3><p>鉴观楼市快照：8 篇帖子、21 条留言、8 条回复。已全部导入，但平台全部历史与评论尚未独立验证。</p></section><section><h3>演示记录</h3><p>其他平台的演示样本与新增回放均为虚构。账号配置、收藏及人工标签保存在本浏览器。查找使用已核验账号库；发现栏随新记录更新，真实每日采集尚未接入。</p></section><section><h3>意向与身份</h3><p>购房意向判断按 Jev confidence 分为五档：90%、75%、60%、40% 为分界；未识别购房意向为灰色，待分析为空心。置信度不表示意向强弱或成交概率；规则意向分另列在详情。只按同平台稳定用户 ID 归组，未知身份不按昵称合并。Jev 实测结果保存于本机，新增内容尚未自动调用模型。真实采集、Supabase 和 Stripe 尚未接通。</p></section></div></DialogContent></Dialog>
+            <div className="toolbar-location"><SidebarTrigger aria-label="切换导航" /><span className="breadcrumb-workspace">工作空间</span><ChevronRight className="breadcrumb-divider" aria-hidden="true" /><span className="breadcrumb-current">{pathname === "/favorites" ? "收藏夹" : pathname === "/sources" ? "监控账号" : "消息看板"}</span></div>
+            <div className="monitor-toolbar"><span className="monitor-updated">{status?.running ? "正在更新" : status?.lastCollectedAt ? `更新于 ${new Date(status.lastCollectedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Hong_Kong"})}` : "读取中"}</span><Button variant="ghost" size="sm" disabled={refreshing||!!status?.running} onClick={()=>void mutate({action:"refresh"})}><RefreshCw className={refreshing||status?.running?"animate-spin":""} aria-hidden="true" />更新</Button><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" aria-label="查看数据来源"><Info aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>{status ? `已取得 ${records.length} 条原始内容 · ${status.pending} 项待更新 · 采集 ${status.dailySpentUsd.toFixed(3)} / ${status.dailyLimitUsd} 美元／日` : "正在读取采集状态"}</TooltipContent></Tooltip></div>
           </header>
           <div className="app-content">
             {storageError && <Alert variant="destructive"><AlertCircle /><AlertTitle>本机保存不可用</AlertTitle><AlertDescription>{storageError}</AlertDescription></Alert>}
+            {(error||status?.notice) && <p className="monitor-notice" role="status">{error??status?.notice}</p>}
             {children}
           </div>
         </SidebarInset>

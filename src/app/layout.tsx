@@ -1,15 +1,24 @@
-import type { Metadata } from "next";
-import { DemoShell } from "@/components/demo-shell";
-import { RecordsProvider } from "@/components/records-provider";
-import { getDemoRecords } from "@/lib/data";
+import type { Metadata, Viewport } from "next";
+import { PwaRegistration } from "@/components/pwa-registration";
 import "./globals.css";
 
+export const dynamic="force-dynamic";
+
 export const metadata: Metadata = {
-  title: "港房线索 · 本机 Demo",
-  description: "香港置业发言与账号监控演示工作台",
+  title: "港房线索 · 置业情报工作台",
+  description: "香港置业发言与账号监控工作台",
   robots: { index: false, follow: false },
+  applicationName: "港房线索",
+  appleWebApp: { capable: true, title: "港房线索", statusBarStyle: "default" },
+  other: { "apple-mobile-web-app-capable": "yes" },
+  icons: { apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f6f7fb",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="zh-CN"><body><RecordsProvider initialRecords={getDemoRecords()}><DemoShell>{children}</DemoShell></RecordsProvider></body></html>;
+  return <html lang="zh-CN"><body><PwaRegistration />{children}</body></html>;
 }

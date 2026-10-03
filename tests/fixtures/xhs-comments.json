@@ -1,0 +1,21 @@
+{
+  "code": 200,
+  "data": {
+    "has_more": true,
+    "cursor": "{\"contextId\":\"6ec0049e49e7445a9877c144015585ba\",\"cursor\":\"6abc7cb7000000001202b96b\",\"index\":2,\"pageArea\":\"ALL\"}",
+    "comments": [
+      {
+        "id": "6abf5b3d00000000070100df",
+        "content": "[加一R]，，有要換，[向右R]美嗎？？？我要換轉內地，對調？[拔草R][拔草R][害羞R]",
+        "user": {
+          "userid": "a7502b02479fe74f4a3859d0a20ca",
+          "nickname": "Alan",
+          "red_id": "42221091539"
+        },
+        "time": 1790925630,
+        "sub_comment_count": 0,
+        "sub_comments": []
+      }
+    ]
+  }
+}

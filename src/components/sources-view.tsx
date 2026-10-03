@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Search, Check, AlertCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { Plus, Search, Check, AlertCircle, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -10,17 +10,22 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Item, ItemActions, ItemContent, ItemGroup } from "@/components/ui/item";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { DetailPanel } from "./detail-panel";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { PLATFORMS, safeUrl, validateSource, type Platform } from "@/lib/domain";
-import { searchAccounts, discoveredAccounts, discoveryPage, type AccountMatch } from "@/lib/account-directory";
+import { PLATFORMS, safeUrl, type Platform } from "@/lib/domain";
+import { ACCOUNT_DIRECTORY, discoveryPage, type AccountMatch, type DiscoveredAccount } from "@/lib/account-directory";
 import { useDemoStore } from "@/lib/store";
 import { useRecords } from "./records-provider";
-import { SignalAvatar, PlatformMark } from "./signal-labels";
+import { AccountId, PlatformMark, IdentityMark } from "./signal-labels";
+import { formatTime } from "./record-detail";
 
 export function SourcesView() {
-  const { store, save } = useDemoStore();
-  const { records } = useRecords();
+  const { store: preferences } = useDemoStore();
+  const { records, status, mutate, refreshing } = useRecords();
+  const store = { ...preferences, sources: status?.sources ?? preferences.sources };
+  const directory = status?.directory ?? ACCOUNT_DIRECTORY;
+  const searchAccounts = (p: Platform, q: string) => directory.filter(a => a.platform === p && `${a.name} ${a.stableId} ${a.aliases.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase()));
   const [platform,setPlatform] = useState<Platform>("wechat");
   const [open,setOpen] = useState(false);
   const [lookupPlatform,setLookupPlatform] = useState<Platform>("wechat");
@@ -32,8 +37,9 @@ export function SourcesView() {
   const [selected,setSelected] = useState<string | null>(null);
   const [page,setPage] = useState(1);
   const sources = store.sources.filter(s => s.platform === platform);
-  const selectedSource = store.sources.find(s=>s.id===selected);
-  const discoveries = discoveredAccounts(records,store.sources);
+  const selectedSource = sources.find(s=>s.id===selected);
+  const sourceRecords = selectedSource ? records.filter(r=>r.platform===selectedSource.platform && r.sourceId===selectedSource.id) : [];
+  const discoveries = directory.filter(a=>a.platform===platform && !store.sources.some(s=>s.platform===a.platform && s.stableId===a.stableId)).map(a=>({key:`${a.platform}:${a.stableId}`,name:a.name,platform:a.platform,stableId:a.stableId,url:a.url,discovery:a.discovery,discoveredOn:a.verifiedOn,demo:false}));
   const feed = discoveryPage(discoveries,page);
   const alreadyAdded = (a: AccountMatch) => store.sources.some(s=>s.platform===a.platform && s.stableId===a.stableId);
 
@@ -44,28 +50,35 @@ export function SourcesView() {
   function search(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();setMatches(searchAccounts(lookupPlatform,query));setMatch(null);setFormError(null);
   }
-  function confirm() {
+  async function confirm() {
     if (!match || !matches?.includes(match)) return;
-    const result = validateSource({name:match.name,platform:match.platform,url:match.url ?? "",stableId:match.stableId},store.sources);
-    if (!result.value) { setFormError(result.error);return; }
-    const pending = store.sources.filter(s=>s.platform===match.platform && s.name===match.name && s.stableId===null && s.mode==="candidate");
-    const source = {...result.value,id:pending.length===1 ? pending[0].id : crypto.randomUUID(),discovery:`${match.discovery}；身份核对于 ${match.verifiedOn}`};
-    const error = save({...store,sources:pending.length===1 ? store.sources.map(s=>s.id===source.id ? source : s) : [...store.sources,source]});
+    const error=await mutate({action:"add",platform:match.platform,stableId:match.stableId});
     setFormError(error);
-    if (!error) { setOpen(false);setPlatform(match.platform);setNotice({error:false,text:`已保存「${match.name}」；真实监控待接入。`}); }
+    if (!error) { setOpen(false);setPlatform(match.platform);setSelected(null);setPage(1);setNotice({error:false,text:`已加入「${match.name}」，开始取得内容。`}); }
+  }
+  async function addDiscovered(account: DiscoveredAccount) {
+    if (!account.stableId) return;
+    const error=await mutate({action:"add",platform:account.platform,stableId:account.stableId});
+    setNotice({error:!!error,text:error ?? `已加入「${account.name}」，开始取得内容。`});
+  }
+  async function removeSource(id: string) {
+    const error=await mutate({action:"remove",id});
+    if (!error) setSelected(null);
+    setNotice({error:!!error,text:error ?? "已移出监控池。"});
   }
 
   return <div data-demo-ready="sources">
-    <div className="page-heading"><h1>监控账号 <span className="result-count" aria-live="polite">{store.sources.length}</span></h1><Dialog open={open} onOpenChange={v=>{if(v)openLookup(platform);else setOpen(false);}}><DialogTrigger asChild><Button><Plus data-icon="inline-start" />添加账号</Button></DialogTrigger><DialogContent className="source-dialog"><DialogHeader><DialogTitle>查找监控账号</DialogTitle><DialogDescription>查询已核验账号库（10月2日快照），匹配后确认保存。实时全网搜索待接入。</DialogDescription></DialogHeader><form onSubmit={search}><FieldGroup><Field><FieldLabel htmlFor="source-platform">平台</FieldLabel><NativeSelect id="source-platform" value={lookupPlatform} onChange={e=>{setLookupPlatform(e.target.value as Platform);clearSearch();}}>{Object.entries(PLATFORMS).map(([key,name])=><NativeSelectOption key={key} value={key}>{name}</NativeSelectOption>)}</NativeSelect></Field><Field><FieldLabel htmlFor="source-query">账号名称或 ID</FieldLabel><div className="account-search"><Input id="source-query" name="account-query" spellCheck={false} autoComplete="off" placeholder="例如：港房汤姆" required maxLength={100} value={query} onChange={e=>{setQuery(e.target.value);clearSearch();}} /><Button type="submit" variant="outline" disabled={!query.trim()}><Search aria-hidden="true" />查找</Button></div></Field></FieldGroup></form>
-      {matches!==null && <div className="account-results" aria-live="polite">{matches.length===0 ? <p className="lookup-empty">未匹配到账号。当前账号库没有该结果，不代表平台上不存在。</p> : <><p className="detail-hint">匹配到 {matches.length} 个账号，请选择：</p>{matches.map(a=><button key={a.stableId} className="account-result" aria-pressed={match===a} disabled={alreadyAdded(a)} onClick={()=>{setMatch(a);setFormError(null);}}><div><strong>{a.name}</strong><PlatformMark platform={a.platform} /><span className="account-id">{a.stableId}</span></div>{alreadyAdded(a) ? <span>已添加</span> : match===a ? <Check aria-label="已选择" /> : <span className="selection-ring" aria-hidden="true" />}</button>)}</>}</div>}
-      {formError && <Alert variant="destructive" className="action-notice"><AlertCircle /><AlertDescription role="alert">{formError}</AlertDescription></Alert>}<div className="form-actions"><Button variant="outline" onClick={()=>setOpen(false)}>取消</Button><Button onClick={confirm} disabled={!match || alreadyAdded(match)}>确认保存</Button></div>
+    <div className="page-heading"><div><h1>监控账号 <span className="result-count" aria-live="polite">{store.sources.length}</span></h1></div><Dialog open={open} onOpenChange={v=>{if(v)openLookup(platform);else setOpen(false);}}><DialogTrigger asChild><Button><Plus data-icon="inline-start" />添加账号</Button></DialogTrigger><DialogContent className="source-dialog"><DialogHeader><DialogTitle>查找监控账号</DialogTitle><DialogDescription>查询已取得的真实账号，添加后开始更新内容。</DialogDescription></DialogHeader><form onSubmit={search}><FieldGroup><Field><FieldLabel htmlFor="source-platform">平台</FieldLabel><NativeSelect id="source-platform" value={lookupPlatform} onChange={e=>{setLookupPlatform(e.target.value as Platform);clearSearch();}}>{Object.entries(PLATFORMS).map(([key,name])=><NativeSelectOption key={key} value={key}>{name}</NativeSelectOption>)}</NativeSelect></Field><Field><FieldLabel htmlFor="source-query">账号名称或 ID</FieldLabel><div className="account-search"><Input id="source-query" name="account-query" spellCheck={false} autoComplete="off" placeholder="例如：港房汤姆" required maxLength={100} value={query} onChange={e=>{setQuery(e.target.value);clearSearch();}} /><Button type="submit" variant="outline" disabled={!query.trim()}><Search aria-hidden="true" />查找</Button></div></Field></FieldGroup></form>
+      {matches!==null && <div className="account-results" aria-live="polite">{matches.length===0 ? <p className="lookup-empty">未匹配到账号。当前账号库没有该结果，不代表平台上不存在。</p> : <><p className="detail-hint">匹配到 {matches.length} 个账号，请选择：</p>{matches.map(a=><button key={a.stableId} className="account-result" aria-pressed={match===a} disabled={alreadyAdded(a)} onClick={()=>{setMatch(a);setFormError(null);}}><IdentityMark name={a.name} platform={a.platform} /><div><strong>{a.name}</strong><PlatformMark platform={a.platform} /><span className="account-id">{a.stableId}</span></div>{alreadyAdded(a) ? <span>已添加</span> : match===a ? <Check aria-label="已选择" /> : <span className="selection-ring" aria-hidden="true" />}</button>)}</>}</div>}
+      {formError && <Alert variant="destructive" className="action-notice"><AlertCircle /><AlertDescription role="alert">{formError}</AlertDescription></Alert>}<div className="form-actions"><Button variant="outline" onClick={()=>setOpen(false)}>取消</Button><Button onClick={confirm} disabled={refreshing || !match || alreadyAdded(match)}>确认保存</Button></div>
     </DialogContent></Dialog></div>
-    {notice && <Alert variant={notice.error ? "destructive" : "default"} className="action-notice">{notice.error ? <AlertCircle /> : <Check />}<AlertDescription role="status">{notice.text}</AlertDescription></Alert>}
-    <ToggleGroup className="platform-pool" type="single" value={platform} onValueChange={value=>{if(value)setPlatform(value as Platform);}} variant="outline" aria-label="监控池平台">{Object.keys(PLATFORMS).map(key=><ToggleGroupItem key={key} value={key}><PlatformMark platform={key as Platform} /><span className="pool-count">{store.sources.filter(s=>s.platform===key).length}</span></ToggleGroupItem>)}</ToggleGroup>
-    <section aria-label={`${PLATFORMS[platform]}监控池`}>{!sources.length ? <p className="empty-pool">这个平台还没有账号。</p> : <ItemGroup className="signal-list sources-list">{sources.map(s=><Item role="listitem" key={s.id} className="signal-item"><SignalAvatar name={s.name} /><ItemContent className="source-content"><div className="signal-person"><button className="source-name" onClick={()=>setSelected(s.id)} aria-label={`查看 ${s.name} 的账号信息`}>{s.name}</button></div></ItemContent><ItemActions><Badge variant="outline">{s.mode==="snapshot" ? "历史样本" : s.mode==="demo" ? "演示" : s.stableId ? "待接入" : "待核验"}</Badge></ItemActions></Item>)}</ItemGroup>}</section>
-    <section className="discovery-section" aria-label="发现账号"><div className="section-heading"><h2>发现账号 <span className="result-count" aria-live="polite">{discoveries.length}</span></h2><span className="detail-hint">新发现的相关来源</span></div>{!discoveries.length ? <p className="empty-pool">暂无新的关联账号。</p> : <ItemGroup className="signal-list discovery-list">{feed.items.map(a=><Item role="listitem" key={a.key} className="signal-item"><ItemContent><div className="signal-person"><strong>{a.name}</strong><PlatformMark platform={a.platform} />{a.demo && <span className="dataset-mark">演示</span>}</div><p className="discovery-path">{a.discovery} · {a.discoveredOn}</p></ItemContent><ItemActions><Button variant="outline" size="sm" onClick={()=>openLookup(a.platform,a.name)} aria-label={`查找 ${a.name}`}>查找</Button></ItemActions></Item>)}</ItemGroup>}
-      <nav className="discovery-pagination" aria-label="发现账号分页"><span className="detail-hint">每页20条</span><Button variant="outline" size="icon" disabled={feed.page===1} onClick={()=>setPage(feed.page-1)} aria-label="上一页"><ChevronLeft aria-hidden="true" /></Button><span className="page-number">{feed.page} / {feed.pages}</span><Button variant="outline" size="icon" disabled={feed.page===feed.pages} onClick={()=>setPage(feed.page+1)} aria-label="下一页"><ChevronRight aria-hidden="true" /></Button></nav>
+    {notice && <Alert variant={notice.error ? "destructive" : "default"} className="action-notice feed-notice">{notice.error ? <AlertCircle /> : <Check />}<AlertDescription role={notice.error ? "alert" : "status"}>{notice.text}</AlertDescription><Button className="feed-notice-close" variant="ghost" size="icon-sm" aria-label="关闭操作提示" onClick={()=>setNotice(null)}><X aria-hidden="true" /></Button></Alert>}
+    <ToggleGroup className="platform-pool" type="single" value={platform} onValueChange={value=>{if(value){setPlatform(value as Platform);setSelected(null);setPage(1);setNotice(null);}}} variant="outline" aria-label="监控池平台">{Object.keys(PLATFORMS).map(key=><ToggleGroupItem key={key} value={key}><PlatformMark platform={key as Platform} /><span className="pool-count">{store.sources.filter(s=>s.platform===key).length}</span></ToggleGroupItem>)}</ToggleGroup>
+    <div className="record-workspace"><div className="source-workspace-main">
+    <section className="table-view" aria-label={`${PLATFORMS[platform]}监控池`}><div className="view-label"><span>账号池</span><span>{PLATFORMS[platform]}</span></div>{!sources.length ? <p className="empty-pool">这个平台还没有账号。</p> : <Table className="records-table sources-table"><TableHeader><TableRow><TableHead>监控账号</TableHead><TableHead>平台</TableHead><TableHead>接入状态</TableHead><TableHead>已导入内容</TableHead></TableRow></TableHeader><TableBody>{sources.map(s=><TableRow key={s.id} data-state={selected===s.id ? "selected" : undefined}><TableCell className="primary-cell"><button className="table-record-button" onClick={()=>setSelected(selected===s.id ? null : s.id)} aria-label={`查看 ${s.name} 的账号信息`} aria-expanded={selected===s.id}><span className="table-identity"><IdentityMark name={s.name} platform={s.platform} /><span className="table-identity-content"><strong>{s.name}</strong><AccountId id={s.stableId} /></span></span></button></TableCell><TableCell data-label="平台"><PlatformMark platform={s.platform} /></TableCell><TableCell data-label="接入状态"><Badge variant="outline" className="source-status" data-mode={s.mode}>{s.mode==="live" ? "已接入" : s.mode==="snapshot" ? "已导入" : s.stableId ? "等待更新" : "待核验"}</Badge></TableCell><TableCell data-label="已导入内容" className="numeric-cell">{records.filter(r=>r.platform===s.platform && r.sourceId===s.id).length} 条</TableCell></TableRow>)}</TableBody></Table>}<div className="table-summary"><span>{sources.length} 个账号</span><span>每天两轮 · 可手动更新</span></div></section>
+    <section className="discovery-section" aria-label="发现账号"><div className="section-heading"><h2>发现账号 <span className="result-count" aria-live="polite">{discoveries.length}</span></h2><span className="detail-hint">{PLATFORMS[platform]} · 已核验账号</span></div>{!discoveries.length ? <p className="empty-pool">这个平台暂无新的已核验账号。</p> : <ItemGroup className="signal-list discovery-list">{feed.items.map(a=><Item role="listitem" key={a.key} className="signal-item"><IdentityMark name={a.name} platform={a.platform} /><ItemContent><div className="signal-person"><strong>{a.name}</strong><PlatformMark platform={a.platform} /></div><p className="discovery-path">{a.discovery} · {a.discoveredOn}</p></ItemContent><ItemActions><Button variant="outline" size="sm" disabled={refreshing} onClick={()=>void addDiscovered(a)} aria-label={`添加 ${a.name}`}><Plus aria-hidden="true" />添加</Button></ItemActions></Item>)}</ItemGroup>}
+      {discoveries.length > 20 && <nav className="discovery-pagination" aria-label="发现账号分页"><span className="detail-hint">每页20条</span><Button variant="outline" size="icon" disabled={feed.page===1} onClick={()=>setPage(feed.page-1)} aria-label="上一页"><ChevronLeft aria-hidden="true" /></Button><span className="page-number">{feed.page} / {feed.pages}</span><Button variant="outline" size="icon" disabled={feed.page===feed.pages} onClick={()=>setPage(feed.page+1)} aria-label="下一页"><ChevronRight aria-hidden="true" /></Button></nav>}
     </section>
-    <Sheet open={!!selectedSource} onOpenChange={v=>{if(!v)setSelected(null);}}><SheetContent className="detail-sheet"><SheetHeader><SheetTitle>账号信息</SheetTitle><SheetDescription>本机配置；检查节奏由订阅后台决定，真实监控待接入。</SheetDescription></SheetHeader>{selectedSource && <div className="detail-body"><div className="detail-author"><div><strong>{selectedSource.name}</strong><div className="detail-platforms"><PlatformMark platform={selectedSource.platform} /></div></div><Badge variant="outline">{selectedSource.mode==="snapshot" ? "历史样本" : selectedSource.mode==="demo" ? "演示" : selectedSource.stableId ? "待接入" : "待核验"}</Badge></div><dl className="record-metadata"><div><dt>账号 ID</dt><dd>{selectedSource.stableId ?? "待核验"}</dd></div>{selectedSource.discovery && <div><dt>发现路径</dt><dd>{selectedSource.discovery}</dd></div>}{selectedSource.url && <div><dt>公开链接</dt><dd>{safeUrl(selectedSource.url) ? <a className="source-link" href={safeUrl(selectedSource.url)!} target="_blank" rel="noopener noreferrer">打开账号主页</a> : selectedSource.url}</dd></div>}</dl></div>}</SheetContent></Sheet>
+    </div><DetailPanel key={selectedSource?.id} open={!!selectedSource} title="账号信息" description="平台账号 · 内容持续保存" onClose={()=>setSelected(null)}>{selectedSource && <div className="detail-body"><div className="detail-author"><div className="detail-identity"><IdentityMark name={selectedSource.name} platform={selectedSource.platform} /><div><strong>{selectedSource.name}</strong><div className="detail-platforms"><PlatformMark platform={selectedSource.platform} /></div></div></div><Badge variant="outline">{selectedSource.mode==="live" ? "已接入" : selectedSource.mode==="snapshot" ? "已导入" : "等待更新"}</Badge></div><dl className="record-metadata"><div><dt>账号 ID</dt><dd>{selectedSource.stableId ?? "待核验"}</dd></div>{selectedSource.discovery && <div><dt>发现路径</dt><dd>{selectedSource.discovery}</dd></div>}{selectedSource.url && <div><dt>公开链接</dt><dd>{safeUrl(selectedSource.url) ? <a className="source-link" href={safeUrl(selectedSource.url)!} target="_blank" rel="noopener noreferrer">打开账号主页</a> : selectedSource.url}</dd></div>}</dl><section className="detail-section"><h3>已导入内容 · {sourceRecords.length} 条</h3><p className="detail-hint">当前工作区已取得的原始内容。</p><div className="source-content-counts">{[["帖子","post"],["评论","comment"],["回复","reply"]].map(([label,kind])=><div key={kind}><strong>{sourceRecords.filter(r=>r.kind===kind).length}</strong><span>{label}</span></div>)}</div>{sourceRecords.some(r=>r.kind==="post") && <details className="detail-disclosure"><summary>查看已导入帖子</summary><ol className="source-posts">{sourceRecords.filter(r=>r.kind==="post").map(r=><li key={r.id}><strong>{r.postTitle}</strong><span>{formatTime(r.publishedAt)}</span>{safeUrl(r.url) && <a className="source-link" href={safeUrl(r.url)!} target="_blank" rel="noopener noreferrer">打开原帖</a>}</li>)}</ol></details>}</section><Button variant="outline" disabled={refreshing} onClick={()=>void removeSource(selectedSource.id)}>移出监控池</Button></div>}</DetailPanel></div>
   </div>;
 }

@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+.env*
+.data
+.ui-quality-gate
+.impeccable
+*.tsbuildinfo
+.DS_Store

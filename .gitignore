@@ -46,3 +46,6 @@ next-env.d.ts
 .impeccable/build/
 .env*
 !.env.example
+
+# Collector state and upstream originals
+.data/

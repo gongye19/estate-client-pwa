@@ -1,0 +1,209 @@
+{
+  "checkedOn": "2026-10-03",
+  "purpose": "核实评论作者身份字段；仅把同公众号、同帖、同记录 ID 且原文一致的 OpenID 补回已有真实记录。",
+  "costUsd": 0.041,
+  "checks": [
+    {
+      "platform": "wechat",
+      "endpoint": "tikhub.x.wechat-mp-v2-fetch-article-comments",
+      "field": "data.comments[].openid",
+      "status": 200,
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1",
+      "costUsd": 0.01,
+      "commentCount": 11,
+      "withIdentity": 11
+    },
+    {
+      "platform": "wechat",
+      "endpoint": "tikhub.x.wechat-mp-v2-fetch-article-comments",
+      "field": "data.comments[].openid",
+      "status": 200,
+      "callId": "63fb2abbc4754b25989598d45b05d75c",
+      "costUsd": 0.01,
+      "commentCount": 1,
+      "withIdentity": 1
+    },
+    {
+      "platform": "channels",
+      "endpoint": "tikhub.x.wechat-channels-v2-fetch-video-comments",
+      "field": "data.commentInfo[].authorContact.username",
+      "status": 200,
+      "callId": "445e60628206419890a905f08bd05889",
+      "costUsd": 0.01,
+      "commentCount": 25,
+      "withIdentity": 25
+    },
+    {
+      "platform": "xhs",
+      "endpoint": "tikhub.x.xiaohongshu-app-v2-get-note-comments",
+      "field": "data.data.comments[].user.userid",
+      "status": 200,
+      "callId": "ed75621d69e9454c861f23156fff925a",
+      "costUsd": 0.01,
+      "commentCount": 10,
+      "withIdentity": 10
+    },
+    {
+      "platform": "douyin",
+      "endpoint": "tikhub.x.douyin-app-v3-fetch-video-comments",
+      "field": "data.comments[].user.uid / sec_uid",
+      "status": 200,
+      "callId": "f97f6f1bda974e41a153cda4534ce880",
+      "costUsd": 0.001,
+      "commentCount": 20,
+      "withIdentity": 20
+    }
+  ],
+  "identities": [
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "16802441210512801794",
+      "authorId": "oNTq022cAW0U4zb9sY6cmBMKEGzc",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "周龍ChowLung香港豪宅立山地產",
+      "text": "我們的主編很有品味",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "6249050057014771713",
+      "authorId": "oNTq02xncUP-wODrWg2c7kqW-MhE",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "Stella Zou 鄒研",
+      "text": "好奇第二集",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "16044473628451930114",
+      "authorId": "oNTq029F_5uiEebJkiy1ELPkGvGw",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "港房甄选",
+      "text": "膜拜史主编文笔",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "1882953176265523228",
+      "authorId": "oNTq0253Jskck-PtCcHgS_FKBU2o",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "山山稜角",
+      "text": "香港特别行政区沙田区新翠邨, 沙田, 新界东",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "688513472643727434",
+      "authorId": "oNTq02w72hCVRHH_oKiHXhf_Nivc",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "香港财富管理分析师",
+      "text": "薄扶林道附近有什么楼盘推荐？要求楼龄小于15年，800～1200尺之间",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "5272638806191767554",
+      "authorId": "oNTq0242EJQt55nhcT9iTOtd4WhE",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "Rome",
+      "text": "自驾往深圳湾哪个项目比较方便？",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "2792176497035575300",
+      "authorId": "oNTq02zktHCW_I5StuWtdNLkMmb4",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "啊嬌",
+      "text": "[爱心][爱心][爱心]",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "4514476868270817281",
+      "authorId": "oNTq021S0XCF0PuL-u8uRCApBsC8",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "阿喜",
+      "text": "[强][强][强]",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "14303220558676885512",
+      "authorId": "oNTq023zf7YDML0KeKrA2Jhw1amk",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "野外春光明媚",
+      "text": "期待美女后续！[强][强][强][强][玫瑰][玫瑰][玫瑰][玫瑰]",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "2828244296652554311",
+      "authorId": "oNTq025fxMs7aMkE7EmJ-pGChmcM",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "安娜 Anna",
+      "text": "主編親自踩盤，真實體驗[强]",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247484909:1",
+      "nativeId": "13518227500496322571",
+      "authorId": "oNTq026qyXNPEsb2m70bFTCeOa-Q",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "未卜",
+      "text": "新界的豪宅世界原来如此精彩！",
+      "callId": "156c4e12c0bb4178bf235bba9f0e13f1"
+    },
+    {
+      "platform": "wechat",
+      "sourceId": "jianguan",
+      "postId": "2247485039:1",
+      "nativeId": "1882953176265523232",
+      "authorId": "oNTq0253Jskck-PtCcHgS_FKBU2o",
+      "scope": "wechat-mp:gh_142b55a1382b",
+      "field": "openid",
+      "authorName": "山山稜角",
+      "text": "哇可以可以，不过我买不起半山。 想问问新界",
+      "callId": "63fb2abbc4754b25989598d45b05d75c"
+    }
+  ],
+  "limits": [
+    "OpenID 限定所属公众号，不是全微信 ID，不跨公众号或平台合并。",
+    "视频号 username 的跨会话长期稳定性仍需重复实测；不是微信号。",
+    "小红书和抖音为接口样本核查，尚未接入工作区持续采集。",
+    "未补采的平台账号、手机号码、实名信息均不推断。"
+  ]
+}

@@ -1,4 +1,6 @@
-import type { Platform, RecordItem, Source } from "./domain.ts";
+import { validateSource } from "./domain.ts";
+
+import type { Platform, RecordItem, Source, Store } from "./domain.ts";
 
 export type AccountMatch = { platform: Platform; name: string; stableId: string; url: string | null; aliases: string[]; verifiedOn: string; discovery: string };
 // ponytail: a dated, provider-verified directory for the Demo; replace this lookup with a credentialed server search for live coverage.
@@ -239,4 +241,18 @@ export function discoveryPage<T>(items: T[], page: number) {
   const pages = Math.max(1,Math.ceil(items.length/20));
   const current = Math.min(Math.max(1,Math.floor(page)),pages);
   return { items: items.slice((current-1)*20,current*20),page:current,pages };
+}
+
+export function verifiedDiscoveries(records: RecordItem[], sources: Source[], platform: Platform) {
+  return discoveredAccounts(records,sources).filter(account => account.platform===platform && !account.demo && ACCOUNT_DIRECTORY.some(known => known.platform===account.platform && known.stableId===account.stableId));
+}
+
+export function addKnownAccount(store: Store, platform: Platform, stableId: string, sourceId: string): { value: Store | null; error: string | null } {
+  const account = ACCOUNT_DIRECTORY.find(a => a.platform===platform && a.stableId===stableId);
+  if (!account) return { value: null, error: "该账号尚未核验，请先查找确认。" };
+  const result = validateSource({name:account.name,platform:account.platform,url:account.url ?? "",stableId:account.stableId},store.sources);
+  if (!result.value) return { value: null, error: result.error };
+  const pending = store.sources.filter(s => s.platform===account.platform && s.name===account.name && s.stableId===null && s.mode==="candidate");
+  const source = { ...result.value, id: pending.length===1 ? pending[0].id : sourceId, discovery: `${account.discovery}；身份核对于 ${account.verifiedOn}` };
+  return { value: { ...store, sources: pending.length===1 ? store.sources.map(s => s.id===source.id ? source : s) : [...store.sources,source] }, error: null };
 }

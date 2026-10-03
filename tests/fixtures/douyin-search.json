@@ -1,0 +1,58 @@
+{
+  "code": 200,
+  "data": {
+    "data": [
+      {
+        "aweme_info": {
+          "aweme_id": "7691917332016401705",
+          "desc": "越秀香港市区新盘1房376万，打乱了全港阵脚 越秀擎海首批 128 套房子万人抢，当之无愧是国庆香港新盘的最大黑马，也不愧开出了一个香港过去十年最便宜的市区新盘的价格，这个价格一出来，直接打乱了全香港其他所有开发商、买房者、甚至二手房卖家的节奏  \n#一沙地产  #香港买房  #香港房子  #香港房价  #香港海景房",
+          "author": {
+            "uid": "98428006764",
+            "sec_uid": "MS4wLjABAAAAaWnDTXlA8k3gY2MVtz6ek29j0XBSS0W_dLwYGIZOo3U",
+            "nickname": "汤姆港房"
+          },
+          "create_time": 1790921400
+        }
+      },
+      {
+        "aweme_info": {
+          "aweme_id": "7691221088658787638",
+          "desc": "300万在香港能买到什么样的房？ #香港买房 #香港房价 #香港生活 #房价",
+          "author": {
+            "uid": "7687432009345500209",
+            "sec_uid": "MS4wLjABAAAABmswYnt_QRL46MnRyw50fD9mE9v_A1BjDWBV92w_Hdz4l54ihPulTOJpOKWfpDx1",
+            "nickname": "Coco在港谈"
+          },
+          "create_time": 1790846760
+        }
+      },
+      {
+        "aweme_info": {
+          "aweme_id": "7690800643748973878",
+          "desc": "香港100平的房子长什么样子? #香港Kate总 #香港房价 #香港年轻人 #香港买楼 #认知觉醒 ",
+          "author": {
+            "uid": "7681499119442330673",
+            "sec_uid": "MS4wLjABAAAAC4XlkLi9GRIDBmYtsCyY7TcAPt3eeN4eTyUzY85NCRlOGCU-S6vMJf1V_AN7Xq2G",
+            "nickname": "香港 Kate 总"
+          },
+          "create_time": 1790722800
+        }
+      },
+      {
+        "aweme_info": {
+          "aweme_id": "7689010547773230363",
+          "desc": "年輕人在香港應該買樓還是租樓?下集 #香港Kate总 #香港房价 #香港年轻人 #香港买楼  #圈子",
+          "author": {
+            "uid": "7681499119442330673",
+            "sec_uid": "MS4wLjABAAAAC4XlkLi9GRIDBmYtsCyY7TcAPt3eeN4eTyUzY85NCRlOGCU-S6vMJf1V_AN7Xq2G",
+            "nickname": "香港 Kate 总"
+          },
+          "create_time": 1790550000
+        }
+      }
+    ],
+    "status_code": 0,
+    "has_more": 0,
+    "aweme_list": null
+  }
+}

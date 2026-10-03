@@ -5,10 +5,12 @@ import { createHash } from "node:crypto";
 import Stripe from "stripe";
 import { PGlite } from "@electric-sql/pglite";
 import { integrationConfig,checkoutInput,INTEGRATION_KEYS } from "../src/lib/integration-config.ts";
-import { normalizeSnapshot, appendUnique, customerIntents, customerKey, latestFirst, intentLevel, messageIntent, recordsCsv, csvCell, safeUrl, validateSource, parseStore, DEFAULT_STORE, classify, filterMessages, type Snapshot } from "../src/lib/domain.ts";
-import { searchAccounts, discoveredAccounts, discoveryPage, ACCOUNT_DIRECTORY } from "../src/lib/account-directory.ts";
+import { normalizeSnapshot, appendUnique, customerIntents, customerKey, latestFirst, intentLevel, messageIntent, recordsCsv, csvCell, safeUrl, validateSource, parseStore, DEFAULT_STORE, classify, filterMessages, filterMessageFeed, toggleFavorite, markMessageRead, savedMessages, hasPotentialIntent, customerProfile, type Snapshot } from "../src/lib/domain.ts";
+import { searchAccounts, discoveredAccounts, discoveryPage, ACCOUNT_DIRECTORY, verifiedDiscoveries, addKnownAccount } from "../src/lib/account-directory.ts";
 import { validAssessment, confidenceBand, jevAssessment } from "../src/lib/jev-confidence.ts";
+import { judgmentContext, judgmentSignature } from "../src/lib/analysis-context.ts";
 import { DEMO_RECORDS, REPLAY_RECORDS } from "../src/lib/demo-fixtures.ts";
+import { getRecords } from "../src/lib/data.ts";
 
 test("Demo preserves evidence and customer analysis; integration preparation enforces isolation and atomic billing", async () => {
   const bytes = readFileSync(new URL("../evidence/2026-10-02-jianguan-api-snapshot.json",import.meta.url));
@@ -17,6 +19,13 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
   const records = normalizeSnapshot(snapshot);
   assert.deepEqual(["post","comment","reply"].map(kind => records.filter(r => r.kind === kind).length),[8,21,8]);
   assert.equal(records.length,37);
+  const workspaceRecords = getRecords();
+  assert.deepEqual(workspaceRecords.map(r=>({...r,authorId:null,authorIdScope:undefined})), records.map(r=>({...r,authorId:null,authorIdScope:undefined})), "Identity backfill preserves all real source content and never adds synthetic records");
+  assert.equal(workspaceRecords.filter(r=>r.kind==="comment" && r.authorId).length,12);
+  const realMountain = workspaceRecords.filter(r=>r.authorName==="山山稜角" && r.authorId);
+  assert.equal(realMountain.length,2);
+  assert.equal(customerKey(realMountain[0]),customerKey(realMountain[1]), "Verified OpenID connects this customer across two posts");
+  assert.notEqual(customerKey(realMountain[0]),customerKey({...realMountain[0],authorIdScope:"wechat-mp:another-account"}), "OpenID is scoped to its Official Account");
   assert.equal(new Set(records.map(r => r.id)).size,37);
   const edge = {...DEMO_RECORDS[0],id:"midnight",publishedAt:"2026-10-01T16:00:00.000Z"};
   const before = {...edge,id:"before",publishedAt:"2026-10-01T15:59:59.000Z"};
@@ -50,7 +59,7 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
   assert.equal(records.filter(r => r.mediaPending).length,1);
   const denied = records.find(r => r.text.includes("买不起半山"))!;
   assert.equal(classify(denied).tag,"inquiry");
-  assert.ok(messageIntent(denied).score! <= 20,"A denied purchase must not become high intent");
+  assert.ok(messageIntent(denied).score! >= 70,"A location affordability limit followed by a new-area consultation is active intent");
   assert.equal(messageIntent(records.find(r => r.mediaPending)!).score,null,"Unread image is unknown, not zero");
   const positive = (confidence: number) => ({model:"typesafe/jev-1.13",choice:"purchase" as const,confidence});
   assert.deepEqual([0,.399,.4,.599,.6,.749,.75,.899,.9,1].map(n=>confidenceBand(positive(n))),["weak","weak","uncertain","uncertain","likely","likely","strong","strong","certain","certain"]);
@@ -96,8 +105,9 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
   assert.deepEqual(latestFirst([unknown1,unknown2]).map(r=>r.id),["unknown-2","unknown-1"],"Equal timestamps follow arrival order");
   assert.deepEqual([null,0,39,40,69,70,95].map(intentLevel),["待评分","低意向","低意向","中意向","中意向","高意向","高意向"]);
   const filteredCsv = recordsCsv([followup],{[followup.id]:"owner"},[lin,followup]);
-  assert.ok(filteredCsv.includes('"35","95","平台用户 ID 已取得","2"'),"Filtered export keeps full customer score and message score separate");
-  assert.ok(filteredCsv.includes('"已购／收租","人工标签"'),"Manual category is preserved without rewriting rule score");
+  assert.ok(filteredCsv.includes('"平台用户 ID 已取得","2"'),"Filtered export retains full identity history count");
+  assert.ok(filteredCsv.includes('"潜在意向"') && !filteredCsv.includes('"消息意向分"'),"Export uses a binary result and omits numerical scores");
+  assert.equal(hasPotentialIntent(followup,{[followup.id]:"owner"}),false,"Manual exclusions remain respected");
   const replayed = appendUnique([...records,...DEMO_RECORDS],REPLAY_RECORDS);
   assert.equal(replayed.length,51);
   assert.equal(appendUnique(replayed,REPLAY_RECORDS).length,51);
@@ -114,6 +124,8 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
   assert.ok(validateSource({...input,stableId:"gh_142b55a1382b"},DEFAULT_STORE.sources).error);
   assert.ok(validateSource({...input,url:"javascript:alert(1)"},[]).error);
   assert.equal(parseStore(JSON.stringify(DEFAULT_STORE)).error,null);
+  const legacyStore = { ...DEFAULT_STORE, sources: [...DEFAULT_STORE.sources, { ...DEFAULT_STORE.sources[0], id:"demo-xhs", platform:"xhs" as const, mode:"demo" as const }], favorites:[records[0].id], tags:{[records[0].id]:"owner" as const} };
+  assert.deepEqual(parseStore(JSON.stringify(legacyStore)).value, { ...legacyStore, sources:DEFAULT_STORE.sources }, "Hide legacy demo sources while preserving real accounts, favorites and manual tags");
   assert.ok(parseStore("{bad").error);
   assert.ok(parseStore(JSON.stringify({...DEFAULT_STORE,tags:{test:"constructor"}})).error);
   assert.ok(parseStore(JSON.stringify({...DEFAULT_STORE,sources:[{...DEFAULT_STORE.sources[0],platform:"__proto__"}]})).error);
@@ -192,4 +204,125 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
     await db.query("select set_config('request.jwt.claim.sub',$1,false)",[ownerA]);
     assert.deepEqual((await db.query<{workspace_id:string}>("select workspace_id from public.subscriptions")).rows.map(r=>r.workspace_id),[workspaceA]);
   } finally { await db.close(); }
+});
+
+
+test("Joint judgment includes the original post and parent without mixing identities or stale evidence", () => {
+  const post = DEMO_RECORDS[3];
+  const comment = DEMO_RECORDS[4];
+  const reply = DEMO_RECORDS[5];
+  const context = judgmentContext([reply], DEMO_RECORDS);
+  assert.equal(context.complete, true);
+  assert.equal(context.messages[0].post?.id, post.id);
+  assert.equal(context.messages[0].parent?.id, comment.id);
+  assert.equal(context.messages[0].message.id, reply.id);
+  const signature = judgmentSignature([reply], DEMO_RECORDS);
+  assert.notEqual(signature, judgmentSignature([reply], DEMO_RECORDS.map(r => r.id === post.id ? {...r,text:"这是一条租房广告"} : r)));
+  assert.notEqual(signature, judgmentSignature([reply], DEMO_RECORDS.map(r => r.id === comment.id ? {...r,text:"请问能租一个月吗"} : r)));
+  assert.equal(signature, judgmentSignature([reply], [...DEMO_RECORDS].reverse()), "Arrival order must not change the same evidence");
+  assert.equal(judgmentContext([reply], [reply]).complete, false, "Missing original post or parent prevents a complete judgment");
+  assert.equal(judgmentContext([reply], DEMO_RECORDS.map(r => r.kind === "post" ? {...r,mediaPending:true} : r)).complete, false);
+  assert.equal(judgmentContext([comment], DEMO_RECORDS.map(r => r.id === post.id ? {...r,dataset:"snapshot"} : r)).messages[0].post, null);
+  assert.throws(() => judgmentContext([comment,reply], DEMO_RECORDS), /不同身份/);
+  const lin = DEMO_RECORDS[0], later = REPLAY_RECORDS[0];
+  assert.equal(judgmentSignature([lin,later], [...DEMO_RECORDS,later]), judgmentSignature([later,lin,lin], [...DEMO_RECORDS,later]));
+  assert.notEqual(judgmentSignature([lin], DEMO_RECORDS), judgmentSignature([lin,later], [...DEMO_RECORDS,later]));
+});
+
+
+test("Message stream follows arrival order while customer scores keep their full evidence", () => {
+  const first = {...DEMO_RECORDS[0],id:"first",text:"想买香港房子，预算700万，下周看将军澳两房",publishedAt:"2026-10-02T10:00:00.000Z"};
+  const late = {...first,id:"late",text:"请问预算 700 万能买将军澳两房吗？",publishedAt:"2026-10-01T10:00:00.000Z"};
+  const options = {platform:"all",from:"",to:"",order:"desc" as const,saved:false};
+  assert.deepEqual(filterMessageFeed([first,late],DEFAULT_STORE,options).map(r=>r.id),["late","first"],"A newly received older comment still enters at the top");
+  assert.deepEqual(filterMessageFeed([first,late],DEFAULT_STORE,{...options,order:"asc"}).map(r=>r.id),["first","late"]);
+  assert.deepEqual(filterMessageFeed([first,late],{...DEFAULT_STORE,favorites:[first.id]},{...options,saved:true}).map(r=>r.id),["first"]);
+  assert.deepEqual(filterMessageFeed([first,late],DEFAULT_STORE,{...options,from:"2026-10-02"}).map(r=>r.id),["first"]);
+  const customer = customerIntents([first,late]).get(customerKey(first))!;
+  assert.equal(messageIntent(late).score,90);
+  assert.equal(customer.score,95,"Customer evidence is combined, never replaced by the newest message score");
+});
+
+test("Active property consultation differs from praise, hesitation and rejecting a specific area", () => {
+  const real = getRecords();
+  const options = {platform:"all",from:"",to:"",order:"desc" as const,saved:false};
+  const leads = filterMessageFeed(real,DEFAULT_STORE,options);
+  assert.equal(leads.length,3);
+  for (const lead of leads) assert.ok(messageIntent(lead).score! >= 70, `Proactive enquiry by ${lead.authorName} should be high priority`);
+  const detailed = leads.find(r=>r.authorName==="香港财富管理分析师")!;
+  const casual = { ...detailed,text:"楼盘看着真漂亮！[强]" };
+  const genericQuestion = { ...detailed,text:"请问作者是谁？" };
+  const cancel = { ...detailed,text:"暂时不买房了，也不看房了" };
+  const hesitant = { ...detailed,text:"请问首付是多少？随便看看，不一定买" };
+  const renting = { ...detailed,text:"这个楼盘租金多少？我想租一年" };
+  const switchArea = { ...detailed,text:"不买半山了，不过想问新界有什么楼盘推荐？" };
+  assert.ok(messageIntent(casual).score! < 40, "Positive sentiment alone is not purchase intent");
+  assert.ok(messageIntent(genericQuestion).score! < 40, "Not every question is a housing consultation");
+  assert.ok(messageIntent(cancel).score! <= 20, "Stopping the overall purchase remains low intent");
+  assert.ok(messageIntent(hesitant).score! <= 45, "An explicitly tentative question does not become a strong buyer");
+  assert.ok(messageIntent(renting).score! < 40, "Rental enquiries remain distinct from purchasing");
+  assert.ok(messageIntent(switchArea).score! >= 70, "Choosing an alternative location is not refusing the overall purchase");
+});
+
+test("Saved messages and read state persist independently with legacy-store migration", () => {
+  const records = getRecords();
+  const record = records.find(r => r.authorName === "Rome")!;
+  const another = records.find(r => r.kind === "comment" && classify(r).tag === "other")!;
+  const legacy = { sources: DEFAULT_STORE.sources, favorites: [record.id], tags: {} };
+  const migrated = parseStore(JSON.stringify(legacy));
+  assert.equal(migrated.error, null);
+  assert.deepEqual(migrated.value.readMessages, []);
+  assert.deepEqual(migrated.value.favorites, [record.id], "Existing favorites are preserved");
+  const saved = toggleFavorite(migrated.value, another.id);
+  assert.deepEqual(savedMessages(records, saved).map(r => r.id), [another.id, record.id], "Collection is ordered by saving, and retains messages of any category");
+  const read = markMessageRead(saved, record.id);
+  assert.deepEqual(saved.readMessages, [], "Marking read does not mutate the previous store");
+  assert.equal(markMessageRead(read, record.id), read, "Reopening is idempotent");
+  assert.deepEqual(read.favorites, saved.favorites, "Opening a message does not change favorites");
+  const reloaded = parseStore(JSON.stringify(read)).value;
+  assert.deepEqual(reloaded.readMessages, [record.id]);
+  assert.deepEqual(savedMessages(records, reloaded).map(r => r.id), [another.id, record.id]);
+  const removed = toggleFavorite(reloaded, record.id);
+  assert.deepEqual(savedMessages(records, removed).map(r => r.id), [another.id]);
+  assert.deepEqual(removed.readMessages, [record.id], "Removing a favorite preserves read state");
+  assert.equal(savedMessages(records, {...removed, favorites: ["no-longer-available"]}).length, 0, "Missing saved records are not fabricated");
+  assert.ok(parseStore(JSON.stringify({...legacy, readMessages: [123]})).error, "Invalid read state does not overwrite storage");
+});
+
+test("Binary intent selection includes tentative housing enquiries without ranking buyers", () => {
+  const records = getRecords();
+  const base = records.find(r => r.authorName === "香港财富管理分析师")!;
+  const options = {platform:"all",from:"",to:"",order:"desc" as const,saved:false};
+  assert.equal(filterMessageFeed(records,DEFAULT_STORE,options).length,3);
+  for (const text of ["自驾往深圳湾哪个项目比较方便？", "请问首付是多少？随便看看，不一定买", "多少钱？", "不买半山了，不过想问新界有什么楼盘推荐？", "想买香港房子"]) {
+    assert.equal(hasPotentialIntent({...base,text}),true,text);
+  }
+  for (const text of ["楼盘真漂亮", "请问作者是谁？", "暂时不买房了，也不看房了", "我想租房一年", "我去年已经买了", ""]) {
+    assert.equal(hasPotentialIntent({...base,text}),false,text);
+  }
+  assert.equal(hasPotentialIntent({...base,mediaPending:true}),false,"Unprocessed media does not fabricate a positive result");
+  const mountain = records.find(r => r.authorName === "山山稜角" && r.authorId)!;
+  const profile = customerProfile(mountain,[...records,mountain]);
+  assert.equal(profile.messageCount,2,"User history counts unique acquired records, including non-intent messages");
+  assert.equal(profile.postCount,2);
+  assert.equal(profile.firstCollectedOn,"2026-10-02");
+  assert.equal(customerProfile({...mountain,id:"unknown",authorId:null},records).messageCount,1,"Unknown identities are not joined by nickname");
+  assert.equal(customerProfile({...mountain,platform:"douyin"},records).messageCount,1,"Cross-platform IDs stay separate");
+});
+
+test("Discoveries follow the platform and only verified identities can be added directly", () => {
+  for (const platform of ["wechat","channels","xhs","douyin"] as const) {
+    const candidates = verifiedDiscoveries(getRecords(),DEFAULT_STORE.sources,platform);
+    assert.ok(candidates.every(a => a.platform===platform && a.stableId && !a.demo));
+  }
+  const candidate = verifiedDiscoveries(getRecords(),DEFAULT_STORE.sources,"channels")[0];
+  const result = addKnownAccount(DEFAULT_STORE,candidate.platform,candidate.stableId!,"new-video-account");
+  assert.equal(result.error,null);
+  assert.equal(result.value!.sources.at(-1)!.platform,"channels");
+  assert.equal(result.value!.sources.at(-1)!.stableId,candidate.stableId);
+  assert.ok(!verifiedDiscoveries(getRecords(),result.value!.sources,"channels").some(a => a.key===candidate.key));
+  assert.ok(addKnownAccount(result.value!,candidate.platform,candidate.stableId!,"duplicate").error,"Repeat clicks cannot add duplicate identities");
+  assert.ok(addKnownAccount(DEFAULT_STORE,"xhs",candidate.stableId!,"wrong-platform").error);
+  assert.ok(addKnownAccount(DEFAULT_STORE,"wechat","unverified-id","unknown").error);
+  assert.equal(DEFAULT_STORE.sources.length,1,"Adding an account does not mutate old config");
 });
