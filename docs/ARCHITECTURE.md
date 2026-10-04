@@ -55,3 +55,10 @@ TASK7 推荐 Supabase、Trigger.dev、AI SDK／Jev 与受控发现 Agent，TASK9
 ## 已废弃架构项
 
 无。最高已分配编号：LAYER3。
+
+
+## 2026-10-04 当前工作区导航与读取
+
+三个工作区视图由共享布局中的 `WorkspaceViews` 根据 `usePathname` 渲染，视图代码随首次工作区加载。`WorkspaceLink` 对普通内部点击调用 `history.pushState`；页面文件保留可直接访问的入口，布局与 proxy 的访问检查继续执行。读取仍每 5 秒一次，并保留已有预算／采集频率；监控接口用内容 ETag 返回 304，客户端不重复下载、解析与渲染未变数据。变化时保留未改记录引用，消息／收藏订阅独立记录 Context，状态变化不触发其重绘。
+
+侧栏状态订阅与工作区内容分离，拖动只写侧栏 transform 和遮罩 opacity；输入与松手的收尾不额外等待 RAF。展开锁住背景输入与焦点，开关不修改 body overflow 或重设滚动。仅新消息使用短暂位移／透明度动画，初始列表不播放高度动画。参考 [Next.js Native History API](https://nextjs.org/docs/app/getting-started/linking-and-navigating#native-history-api)。
