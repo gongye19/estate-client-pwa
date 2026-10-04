@@ -11,11 +11,11 @@ Railway 从 GitHub main 构建 Dockerfile；运行 Node 25.9.0、Next standalone
 
 首次迁移通过 SQLite backup 获得一致快照，再使用 Railway volume files 上传到 `/initial-collector.sqlite`。启动脚本在服务与监控开始前校验和导入，拒绝覆盖已有记录或费用账本，导入文件保留为 `.imported`。数据库、原始 API 响应和访问凭证不提交到 GitHub。
 
-访问密码和会话密钥只配置在 Railway 服务端变量中，工作区页面、RSC 和 API 都受保护。会话使用 HttpOnly/Secure/SameSite cookie，写操作校验站点 Origin；登录错误次数存在持久盘并限流。没有配置保护时公网服务拒绝启动。修改访问密码时同时轮换 DEMO_SESSION_SECRET 以注销既有会话。HTTPS 公网源由 APP_URL 配置，增加自定义域名时同步修改。
+2026-10-04 按用户要求启用 `DEMO_PUBLIC_ACCESS=1`：打开网址直接进入工作区，无需访问密码，页面、RSC 和采集数据接口公开可访问。移除登录入口与退出按钮；旧 `/login` 地址自动转到消息看板。写操作继续校验站点 Origin 和 Host，采集预算账本与调用上限保持。这个开关只存在服务端配置；关闭开关后恢复密码保护，缺少访问凭证的 Railway 服务仍拒绝启动。恢复密码保护时可轮换 DEMO_SESSION_SECRET 注销旧会话。HTTPS 公网源由 APP_URL 配置，增加自定义域名时同步修改。
 
 ## 手机安装
 
-在 iPhone Safari 打开公网地址，输入展示密码，再通过分享菜单「添加到主屏幕」。图标启动进入消息看板，HTTPS 支持 PWA。离线仅显示重连提示；私有工作区页面和 API 不写入 service worker 缓存。
+在 iPhone Safari 打开公网地址，再通过分享菜单「添加到主屏幕」。图标启动进入消息看板，HTTPS 支持 PWA。离线仅显示重连提示；私有工作区页面和 API 不写入 service worker 缓存。
 
 ## 采集和费用
 

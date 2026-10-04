@@ -180,13 +180,20 @@ function Sidebar({
 
   if (isMobile) {
     return (
+      <>
+      {/* The preview stays mounted while the finger moves. Opening a modal mid-touch
+          would lock scrolling and can cancel the original gesture on iOS. */}
+      <div className="sidebar-swipe-preview-overlay" aria-hidden="true" />
+      <div className="sidebar-swipe-panel sidebar-swipe-preview bg-sidebar text-sidebar-foreground" data-mobile="true" data-slot="sidebar" aria-hidden="true" inert>
+        <div className="flex h-full w-full flex-col">{children}</div>
+      </div>
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
           dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="sidebar-swipe-panel w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          className="sidebar-swipe-panel sidebar-swipe-dialog w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
           overlayClassName="sidebar-swipe-overlay"
           showCloseButton={false}
           style={
@@ -203,6 +210,7 @@ function Sidebar({
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
+      </>
     )
   }
 

@@ -1,15 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sidebarSwipeDirection, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
+import { sidebarSwipeCanStart, sidebarSwipeDirection, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
 
 test("mobile drawer leaves vertical scroll, taps and wrong-direction gestures alone",()=>{
   assert.equal(sidebarSwipeDirection(3,4,false),"wait");
   assert.equal(sidebarSwipeDirection(20,60,false),"ignore");
-  assert.equal(sidebarSwipeDirection(45,40,false),"ignore");
+  assert.equal(sidebarSwipeDirection(45,40,false),"drag");
+  assert.equal(sidebarSwipeDirection(12,12,false),"wait");
+  assert.equal(sidebarSwipeDirection(30,12,false),"drag");
   assert.equal(sidebarSwipeDirection(-60,0,false),"ignore");
   assert.equal(sidebarSwipeDirection(60,0,true),"ignore");
   assert.equal(sidebarSwipeDirection(60,10,false),"drag");
   assert.equal(sidebarSwipeDirection(-60,10,true),"drag");
+});
+test("opening accepts the reachable left region but preserves controls and other dialogs",()=>{
+  assert.equal(sidebarSwipeCanStart(0,false,false),true);
+  assert.equal(sidebarSwipeCanStart(56,false,false),true);
+  assert.equal(sidebarSwipeCanStart(72,false,false),true);
+  assert.equal(sidebarSwipeCanStart(73,false,false),false);
+  assert.equal(sidebarSwipeCanStart(40,true,false),false);
+  assert.equal(sidebarSwipeCanStart(40,false,true),false);
 });
 test("mobile drawer clamps movement, restores incomplete drags and accepts a deliberate flick",()=>{
   const width=288;

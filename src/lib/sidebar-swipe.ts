@@ -1,7 +1,12 @@
 export function sidebarSwipeDirection(dx:number,dy:number,open:boolean):"wait"|"ignore"|"drag" {
-  if(Math.max(Math.abs(dx),Math.abs(dy))<10)return "wait";
-  if(Math.abs(dx)<Math.abs(dy)*1.3||(open?dx>=0:dx<=0))return "ignore";
-  return "drag";
+  if(Math.max(Math.abs(dx),Math.abs(dy))<8)return "wait";
+  if((open?dx>8:dx<-8)||Math.abs(dy)>Math.abs(dx)*1.35)return "ignore";
+  // A slightly diagonal start should get a chance to become a horizontal swipe.
+  return Math.abs(dx)>Math.abs(dy)*1.1&&(open?dx<0:dx>0)?"drag":"wait";
+}
+
+export function sidebarSwipeCanStart(x:number,interactive:boolean,modalOpen:boolean) {
+  return x>=0&&x<=72&&!interactive&&!modalOpen;
 }
 
 export function sidebarSwipeOffset(dx:number,width:number,open:boolean) {

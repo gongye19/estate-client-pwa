@@ -12,8 +12,12 @@ Safari → 分享 → 添加到主屏幕 → 若显示「作为网页 App 打开
 
 ## 公网访问
 
-已部署独立 Railway 展示环境：[港房线索](https://web-production-82491.up.railway.app)。公网使用 HTTPS 和访问密码，SQLite 挂载持久盘，云端常驻监控受既有预算限制。iPhone 在 Safari 登录后，通过分享菜单「添加到主屏幕」。离开 Wi-Fi 后也可以访问，电脑无需持续开机。配置和数据迁移见 [DEPLOYMENT.md](DEPLOYMENT.md)。PWA 不代替后台采集；当前浏览器收藏和已读仍未接 Supabase 同步。
+已部署独立 Railway 展示环境：[港房线索](https://web-production-82491.up.railway.app)。公网使用 HTTPS，按用户要求免访问密码，SQLite 挂载持久盘，云端常驻监控受既有预算限制。iPhone 在 Safari 打开后，通过分享菜单「添加到主屏幕」。离开 Wi-Fi 后也可以访问，电脑无需持续开机。配置和数据迁移见 [DEPLOYMENT.md](DEPLOYMENT.md)。PWA 不代替后台采集；当前浏览器收藏和已读仍未接 Supabase 同步。
 
 收藏和已读仍按浏览器／设备本地保存，手机、电脑及不同地址尚未同步；推送通知尚未接入。在线显示真实数据；断线仅展示静态重连页，Service Worker 不缓存客户记录、接口响应或工作区 HTML。
 
 参考：[Apple iPhone 网页 App](https://support.apple.com/zh-tw/guide/iphone/iphea86e5236/ios)、[Next.js PWA](https://nextjs.org/docs/app/guides/progressive-web-apps)。
+
+## 手机手势导航
+
+从页面左侧 72 像素范围向右滑动拉出侧栏，向左滑动收回，页面纵向滚动保持原生行为。输入框和其他弹窗不触发侧栏手势。拖动期间只移动已挂载的预览层；松手完成动画后才打开弹层，避免 iOS 在手势中途因焦点或滚动锁而取消触摸。拖动按 animation frame 更新，去掉侧栏遮罩实时模糊以降低手机重绘。左侧细把手保留无障碍入口。

@@ -10,8 +10,10 @@ export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export const maxDuration=300;
 function allowed(request:NextRequest,mutation=false){
-  // Localhost and an explicitly configured private LAN preview only; public hosting needs authentication.
-  if(accessRequired())return validAccessSession(request.cookies.get(ACCESS_COOKIE)?.value)&&allowCloudRequest(request.headers.get("host"),request.headers.get("origin"),mutation);
+  const protectedWorkspace=accessRequired();
+  if(protectedWorkspace&&!validAccessSession(request.cookies.get(ACCESS_COOKIE)?.value))return false;
+  // Public mode skips the password, while retaining cloud host and write-origin checks.
+  if(process.env.RAILWAY_PROJECT_ID||protectedWorkspace)return allowCloudRequest(request.headers.get("host"),request.headers.get("origin"),mutation);
   return allowLocalRequest(request.nextUrl.href,request.headers.get("host"),request.headers.get("origin"),mutation);
 }
 export async function GET(request:NextRequest){

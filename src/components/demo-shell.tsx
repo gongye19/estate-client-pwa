@@ -48,7 +48,7 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
-          <SidebarFooter className="workspace-footer"><HardDrive aria-hidden="true" /><div className="group-data-[collapsible=icon]:hidden"><strong>{protectedWorkspace?"工作区":"本机工作区"}</strong><span>采集数据持续保存</span></div>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
+          <SidebarFooter className="workspace-footer"><HardDrive aria-hidden="true" /><div className="group-data-[collapsible=icon]:hidden"><strong>工作区</strong><span>采集数据持续保存</span></div>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
         </Sidebar>
         <SidebarInset id="main-content" tabIndex={-1}>
           <header className="app-toolbar">

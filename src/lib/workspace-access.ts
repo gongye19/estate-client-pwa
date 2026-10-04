@@ -2,7 +2,11 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 
 export const ACCESS_COOKIE="estate_access";
 export const ACCESS_AGE=30*86400;
-export function accessRequired() { return !!process.env.DEMO_ACCESS_PASSWORD||process.env.REQUIRE_ACCESS_PASSWORD==="1"||!!process.env.RAILWAY_PROJECT_ID; }
+export function accessRequired(env:Record<string,string|undefined>=process.env) {
+  // Public access is an explicit deployment choice, not a missing-password fallback.
+  if(env.DEMO_PUBLIC_ACCESS==="1")return false;
+  return !!env.DEMO_ACCESS_PASSWORD||env.REQUIRE_ACCESS_PASSWORD==="1"||!!env.RAILWAY_PROJECT_ID;
+}
 export function accessReady() { return !!process.env.DEMO_ACCESS_PASSWORD&&!!process.env.DEMO_SESSION_SECRET; }
 export function passwordMatches(value:string,expected=process.env.DEMO_ACCESS_PASSWORD??"") {
   return !!expected&&timingSafeEqual(createHash("sha256").update(value).digest(),createHash("sha256").update(expected).digest());

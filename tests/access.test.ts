@@ -4,8 +4,17 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { ACCESS_AGE, allowCloudRequest, createAccessSession, passwordMatches, validAccessSession } from "../src/lib/workspace-access.ts";
+import { ACCESS_AGE, accessRequired, allowCloudRequest, createAccessSession, passwordMatches, validAccessSession } from "../src/lib/workspace-access.ts";
 import { importBootstrap } from "../src/lib/collector/bootstrap.ts";
+
+test("public access requires an explicit opt-in and missing cloud credentials still fail closed",()=>{
+  assert.equal(accessRequired({RAILWAY_PROJECT_ID:"cloud"}),true);
+  assert.equal(accessRequired({RAILWAY_PROJECT_ID:"cloud",DEMO_PUBLIC_ACCESS:"0"}),true);
+  assert.equal(accessRequired({RAILWAY_PROJECT_ID:"cloud",DEMO_PUBLIC_ACCESS:"true"}),true);
+  assert.equal(accessRequired({RAILWAY_PROJECT_ID:"cloud",DEMO_ACCESS_PASSWORD:"secret",DEMO_PUBLIC_ACCESS:"1"}),false);
+  assert.equal(accessRequired({DEMO_ACCESS_PASSWORD:"secret"}),true);
+  assert.equal(accessRequired({}),false);
+});
 
 test("workspace access rejects wrong passwords, tampered/expired sessions and cross-origin writes",()=>{
   const now=Date.now(),token=createAccessSession("session-secret",now);

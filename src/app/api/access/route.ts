@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
-import { ACCESS_AGE, ACCESS_COOKIE, accessReady, allowCloudRequest, appOrigin, createAccessSession, passwordMatches } from "@/lib/workspace-access";
+import { ACCESS_AGE, ACCESS_COOKIE, accessReady, accessRequired, allowCloudRequest, appOrigin, createAccessSession, passwordMatches } from "@/lib/workspace-access";
 import { CollectorDatabase } from "@/lib/collector/database";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export async function POST(request:NextRequest) {
+  if(!accessRequired())return NextResponse.json({error:"当前工作区无需访问密码。"},{status:404});
   if(!accessReady())return NextResponse.json({error:"访问保护尚未配置。"},{status:503});
   const expected=appOrigin();
   const local=expected?.startsWith("http://127.0.0.1:")&&request.headers.get("host")===new URL(expected).host&&request.headers.get("origin")===expected;

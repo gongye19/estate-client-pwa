@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { importBootstrap } from "../src/lib/collector/bootstrap.ts";
+import { accessReady, accessRequired } from "../src/lib/workspace-access.ts";
 
 const database=process.env.COLLECTOR_DB_PATH??"/data/collector.sqlite";
 if(importBootstrap(database,join(dirname(database),"initial-collector.sqlite")))console.log("真实采集数据及预算账本已导入。");
-if(!process.env.DEMO_ACCESS_PASSWORD||!process.env.DEMO_SESSION_SECRET)throw new Error("请先配置工作区访问保护。");
+if(accessRequired()&&!accessReady())throw new Error("请先配置工作区访问保护，或明确启用公开展示。");
 const env={...process.env,HOSTNAME:"0.0.0.0",PORT:process.env.PORT??"3000"};
 const children=[spawn(process.execPath,["server.js"],{env,stdio:"inherit"})];
 if(process.env.MONITOR_ENABLED==="1"&&process.env.TREG_TOKEN)children.push(spawn(process.execPath,["--experimental-strip-types","scripts/monitor.ts"],{env,stdio:"inherit"}));
