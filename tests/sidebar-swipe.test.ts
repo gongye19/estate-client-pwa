@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sidebarSwipeCanStart, sidebarSwipeDirection, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
+import { sidebarSwipeCanStart, sidebarSwipeDirection, sidebarSwipeDuration, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
 
 test("mobile drawer leaves vertical scroll, taps and wrong-direction gestures alone",()=>{
   assert.equal(sidebarSwipeDirection(2,2,false),"wait");
@@ -12,6 +12,17 @@ test("mobile drawer leaves vertical scroll, taps and wrong-direction gestures al
   assert.equal(sidebarSwipeDirection(60,0,true),"ignore");
   assert.equal(sidebarSwipeDirection(60,10,false),"drag");
   assert.equal(sidebarSwipeDirection(-60,10,true),"drag");
+});
+test("settling adapts to the remaining distance and a partially open drawer can reverse direction",()=>{
+  const width=288;
+  assert.equal(sidebarSwipeDuration(0,width,true,0),0,"A fully dragged drawer has no remaining animation");
+  assert.equal(sidebarSwipeDuration(-width,width,false,0),0);
+  assert.ok(sidebarSwipeDuration(-200,width,true,8)<sidebarSwipeDuration(-200,width,true,0));
+  assert.equal(sidebarSwipeDirection(-40,10,false,true),"drag");
+  assert.equal(sidebarSwipeDirection(40,10,true,true),"drag");
+  assert.equal(sidebarSwipeOffset(-60,width,true,-96),-156,"Re-grab continues at the actual visual position");
+  assert.equal(sidebarSwipeSettlesOpen(-210,width,true,-.8,-96),false);
+  assert.equal(sidebarSwipeSettlesOpen(-40,width,false,.8,-180),true);
 });
 test("diagonal pulls win before native scrolling, while clearly vertical movement remains scrollable",()=>{
   assert.equal(sidebarSwipeDirection(6,8,false),"drag");

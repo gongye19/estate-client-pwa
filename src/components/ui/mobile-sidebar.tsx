@@ -18,9 +18,9 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
     const priorInert=background.map(element=>element.inert);
     background.forEach(element=>{element.inert=true;});
     const body=document.body,html=document.documentElement,scrollX=window.scrollX,scrollY=window.scrollY;
-    const prior={position:body.style.position,top:body.style.top,left:body.style.left,width:body.style.width,overflow:html.style.overflow};
-    // Preserve the exact page position while preventing background scroll on iOS.
-    body.style.position="fixed";body.style.top=`${-scrollY}px`;body.style.left=`${-scrollX}px`;body.style.width="100%";html.style.overflow="hidden";
+    const prior={bodyOverflow:body.style.overflow,overflow:html.style.overflow};
+    // Leave the page in its existing compositing layer; do not reparent it into a fixed body.
+    body.style.overflow="hidden";html.style.overflow="hidden";
     node.focus({preventScroll:true});
     const focusables=()=>Array.from(node.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>!element.inert&&element.getClientRects().length);
     function keydown(event:KeyboardEvent){
@@ -32,11 +32,18 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
       else if(!event.shiftKey&&(document.activeElement===last||document.activeElement===node)){event.preventDefault();first.focus({preventScroll:true});}
     }
     function focusin(event:FocusEvent){if(event.target instanceof Node&&!node!.contains(event.target))node!.focus({preventScroll:true});}
+    function touchmove(event:TouchEvent){
+      if(event.defaultPrevented||event.touches.length!==1)return;
+      const scroll=event.target instanceof Element?event.target.closest<HTMLElement>('[data-slot="sidebar-content"]'):null;
+      if(!scroll||scroll.scrollHeight<=scroll.clientHeight){if(event.cancelable)event.preventDefault();}
+    }
     document.addEventListener("keydown",keydown,true);document.addEventListener("focusin",focusin);
+    document.addEventListener("touchmove",touchmove,{capture:true,passive:false});
     return ()=>{
       document.removeEventListener("keydown",keydown,true);document.removeEventListener("focusin",focusin);
+      document.removeEventListener("touchmove",touchmove,true);
       background.forEach((element,index)=>{element.inert=priorInert[index];});
-      Object.assign(body.style,{position:prior.position,top:prior.top,left:prior.left,width:prior.width});html.style.overflow=prior.overflow;
+      body.style.overflow=prior.bodyOverflow;html.style.overflow=prior.overflow;
       const behavior=html.style.scrollBehavior;html.style.scrollBehavior="auto";
       window.scrollTo(scrollX,scrollY);html.style.scrollBehavior=behavior;
       if(previousFocus?.isConnected&&!previousFocus.closest("[inert]"))previousFocus.focus({preventScroll:true});

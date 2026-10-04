@@ -9,17 +9,25 @@ test("native touch locks a diagonal pull, ignores duplicate pointers, and releas
   const listeners=new Map<string,Listener>(),options=new Map<string,unknown>();
   class Surface {
     parent:Surface|null=null;
+    dataset:Record<string,string>={open:"false"};
+    visualLeft:number|null=null;
+    style={transform:"",opacity:"",transition:"",visibility:"",removeProperty:(name:string)=>{
+      if(name==="transform"||name==="opacity"||name==="transition"||name==="visibility")this.style[name]="";
+    }};
     closest(selector:string){return selector.includes('sidebar-wrapper')?wrapper:selector.includes('sidebar-swipe-panel')&&this===panel?panel:null;}
     contains(node:unknown):boolean{return node===this||(node instanceof Surface&&node.parent===this);}
-    getBoundingClientRect(){return {width:288};}
+    getBoundingClientRect(){
+      const translated=this.style.transform.match(/translate3d\((-?[\d.]+)px/);
+      return {width:288,left:this.visualLeft??(translated?Number(translated[1]):this.dataset.open==="true"?0:-288)};
+    }
     hasPointerCapture(){return false;}
     setPointerCapture(){throw new Error("Native touches must not use pointer capture");}
     releasePointerCapture(){}
   }
-  const wrapper=new Surface(),panel=new Surface(),target=new Surface();target.parent=wrapper;
-  const properties=new Map<string,string>(),dataset:Record<string,string>={};
-  const root={dataset,style:{setProperty:(key:string,value:string)=>properties.set(key,value),removeProperty:(key:string)=>properties.delete(key)}};
-  const doc={documentElement:root,querySelector:(selector:string)=>selector===".sidebar-swipe-panel"?panel:null,
+  const wrapper=new Surface(),panel=new Surface(),overlay=new Surface(),target=new Surface();target.parent=wrapper;
+  const dataset:Record<string,string>={};
+  const root={dataset};
+  const doc={documentElement:root,querySelector:(selector:string)=>selector===".sidebar-swipe-panel"?panel:selector===".sidebar-swipe-overlay"?overlay:null,
     addEventListener:(name:string,listener:Listener,option:unknown)=>{listeners.set(name,listener);options.set(name,option);},removeEventListener:(name:string)=>listeners.delete(name)};
   const win={matchMedia:()=>({matches:false}),addEventListener:()=>{},removeEventListener:()=>{}};
   const frames=new Map<number,FrameRequestCallback>();let frameId=0;
@@ -27,12 +35,12 @@ test("native touch locks a diagonal pull, ignores duplicate pointers, and releas
   const descriptors=Object.fromEntries(Object.keys(replacements).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
   Object.entries(replacements).forEach(([key,value])=>Object.defineProperty(globalThis,key,{value,configurable:true,writable:true}));
   const state={current:false},commits:boolean[]=[];
-  const cleanup=installSidebarSwipe(state,next=>commits.push(next));
+  const cleanup=installSidebarSwipe(state,next=>{commits.push(next);panel.dataset.open=String(next);});
   const touch=(x:number,y:number)=>({identifier:7,clientX:x,clientY:y});
-  const emit=(name:string,x:number,y:number)=>{
+  const emit=(name:string,x:number,y:number,surface=target)=>{
     let prevented=false;
     const point=touch(x,y);
-    const event={type:name,target,touches:name==="touchend"||name==="touchcancel"?[]:[point],changedTouches:[point],cancelable:true,preventDefault:()=>{prevented=true;}};
+    const event={type:name,target:surface,touches:name==="touchend"||name==="touchcancel"?[]:[point],changedTouches:[point],cancelable:true,preventDefault:()=>{prevented=true;}};
     listeners.get(name)?.(event);
     for(const [id,callback] of frames){frames.delete(id);callback(performance.now());}
     return prevented;
@@ -45,10 +53,16 @@ test("native touch locks a diagonal pull, ignores duplicate pointers, and releas
     assert.equal(dataset.sidebarSwiping,"dragging");
     listeners.get("pointercancel")?.({pointerType:"touch",pointerId:7,type:"pointercancel"});
     assert.equal(emit("touchmove",90,510),true,"After horizontal lock, vertical drift cannot steal the gesture");
-    assert.equal(properties.get("--sidebar-swipe-offset"),"-254px","Horizontal position keeps tracking the finger despite vertical drift");
+    assert.equal(panel.style.transform,"translate3d(-254px,0,0)","Horizontal position keeps tracking the finger despite vertical drift");
     emit("touchmove",200,550);emit("touchend",200,550);
-    assert.equal(properties.get("--sidebar-swipe-offset"),"0px");
-    await settle();assert.deepEqual(commits,[true]);assert.equal(dataset.sidebarSwiping,undefined);
+    assert.equal(panel.style.transform,"translate3d(0px,0,0)");
+    assert.deepEqual(commits,[true],"Opening is committed at release, without waiting for animation");
+    // Model the currently visible compositor position, then reverse before the old timer ends.
+    panel.visualLeft=-96;
+    emit("touchstart",150,430,panel);emit("touchmove",40,440,panel);emit("touchend",40,440,panel);
+    panel.visualLeft=null;
+    assert.deepEqual(commits,[true,false],"Reverse swipe closes immediately from the current visual position");
+    await settle();assert.deepEqual(commits,[true,false],"Old animation completion cannot reopen the drawer");assert.equal(dataset.sidebarSwiping,undefined);
     state.current=false;commits.length=0;
     emit("touchstart",56,420);
     assert.equal(emit("touchmove",57,426),false,"Clearly vertical motion remains native from its first move");
