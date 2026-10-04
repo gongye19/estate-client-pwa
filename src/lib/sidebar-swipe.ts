@@ -1,8 +1,10 @@
 export function sidebarSwipeDirection(dx:number,dy:number,open:boolean):"wait"|"ignore"|"drag" {
-  if(Math.max(Math.abs(dx),Math.abs(dy))<8)return "wait";
-  if((open?dx>8:dx<-8)||Math.abs(dy)>Math.abs(dx)*1.35)return "ignore";
-  // A slightly diagonal start should get a chance to become a horizontal swipe.
-  return Math.abs(dx)>Math.abs(dy)*1.1&&(open?dx<0:dx>0)?"drag":"wait";
+  if(Math.max(Math.abs(dx),Math.abs(dy))<4)return "wait";
+  const forward=open?-dx:dx;
+  // In the navigation region, favor a diagonal pull over starting page scroll.
+  if(forward>=4&&Math.abs(dx)>=Math.abs(dy)*.65)return "drag";
+  if(forward<=-4||Math.abs(dy)>Math.abs(dx)*1.6)return "ignore";
+  return "wait";
 }
 
 export function sidebarSwipeCanStart(x:number,interactive:boolean,modalOpen:boolean) {

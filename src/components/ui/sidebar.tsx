@@ -9,13 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet"
+import { MobileSidebar } from "@/components/ui/mobile-sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Tooltip,
@@ -27,7 +21,6 @@ import { PanelLeftIcon } from "lucide-react"
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
-const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
@@ -179,39 +172,7 @@ function Sidebar({
   }
 
   if (isMobile) {
-    return (
-      <>
-      {/* The preview stays mounted while the finger moves. Opening a modal mid-touch
-          would lock scrolling and can cancel the original gesture on iOS. */}
-      <div className="sidebar-swipe-preview-overlay" aria-hidden="true" />
-      <div className="sidebar-swipe-panel sidebar-swipe-preview bg-sidebar text-sidebar-foreground" data-mobile="true" data-slot="sidebar" aria-hidden="true" inert>
-        <div className="flex h-full w-full flex-col">{children}</div>
-      </div>
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-        <SheetContent
-          dir={dir}
-          data-sidebar="sidebar"
-          data-slot="sidebar"
-          data-mobile="true"
-          className="sidebar-swipe-panel sidebar-swipe-dialog w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
-          overlayClassName="sidebar-swipe-overlay"
-          showCloseButton={false}
-          style={
-            {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-            } as React.CSSProperties
-          }
-          side={side}
-        >
-          <SheetHeader className="sr-only">
-            <SheetTitle>工作区导航</SheetTitle>
-            <SheetDescription>选择线索收件箱或监控账号。</SheetDescription>
-          </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
-        </SheetContent>
-      </Sheet>
-      </>
-    )
+    return <MobileSidebar open={openMobile} onOpenChange={setOpenMobile} side={side} dir={dir} className={className} {...props}>{children}</MobileSidebar>
   }
 
   return (

@@ -3,15 +3,22 @@ import assert from "node:assert/strict";
 import { sidebarSwipeCanStart, sidebarSwipeDirection, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
 
 test("mobile drawer leaves vertical scroll, taps and wrong-direction gestures alone",()=>{
-  assert.equal(sidebarSwipeDirection(3,4,false),"wait");
+  assert.equal(sidebarSwipeDirection(2,2,false),"wait");
   assert.equal(sidebarSwipeDirection(20,60,false),"ignore");
   assert.equal(sidebarSwipeDirection(45,40,false),"drag");
-  assert.equal(sidebarSwipeDirection(12,12,false),"wait");
+  assert.equal(sidebarSwipeDirection(12,12,false),"drag");
   assert.equal(sidebarSwipeDirection(30,12,false),"drag");
   assert.equal(sidebarSwipeDirection(-60,0,false),"ignore");
   assert.equal(sidebarSwipeDirection(60,0,true),"ignore");
   assert.equal(sidebarSwipeDirection(60,10,false),"drag");
   assert.equal(sidebarSwipeDirection(-60,10,true),"drag");
+});
+test("diagonal pulls win before native scrolling, while clearly vertical movement remains scrollable",()=>{
+  assert.equal(sidebarSwipeDirection(6,8,false),"drag");
+  assert.equal(sidebarSwipeDirection(-6,8,true),"drag");
+  assert.equal(sidebarSwipeDirection(20,28,false),"drag");
+  assert.equal(sidebarSwipeDirection(1,5,false),"ignore");
+  assert.equal(sidebarSwipeDirection(4,20,false),"ignore");
 });
 test("opening accepts the reachable left region but preserves controls and other dialogs",()=>{
   assert.equal(sidebarSwipeCanStart(0,false,false),true);
