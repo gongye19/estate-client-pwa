@@ -5,14 +5,16 @@ type Gesture = {
   active:boolean; ignored:boolean; target:HTMLElement; clickTarget:Element; lastX:number; lastAt:number; velocity:number;
 };
 
-export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boolean)=>void) {
+type SidebarSwipeController=(()=>void)&{sync:(open:boolean)=>void};
+
+export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boolean)=>void):SidebarSwipeController {
   const panel=document.querySelector<HTMLElement>(".sidebar-swipe-panel"),overlay=document.querySelector<HTMLElement>(".sidebar-swipe-overlay");
-  if(!panel||!overlay)return ()=>{};
+  if(!panel||!overlay)return Object.assign(()=>{},{sync:()=>{}});
   let gesture:Gesture|null=null,frame=0,suppressClickUntil=0,suppressClickTarget:Element|null=null,suppressSurface:HTMLElement|null=null;
-  let settleTimer:ReturnType<typeof setTimeout>|undefined,settling=false;
+  let settleTimer:ReturnType<typeof setTimeout>|undefined,settling=false,destination:boolean|null=null;
   const pointers=new Set<number>(),root=document.documentElement;
   const clear=()=>{
-    settling=false;delete root.dataset.sidebarSwiping;
+    settling=false;destination=null;delete root.dataset.sidebarSwiping;
     for(const name of ["transform","transition","visibility"])panel.style.removeProperty(name);
     for(const name of ["opacity","transition","visibility"])overlay.style.removeProperty(name);
   };
@@ -29,7 +31,8 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
     const velocity=performance.now()-g.lastAt<100?g.velocity:0;
     const next=cancelled?g.startedOpen:sidebarSwipeSettlesOpen(g.offset,g.width,g.startedOpen,velocity,g.startOffset);
     const duration=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:sidebarSwipeDuration(g.offset,g.width,next,velocity);
-    root.dataset.sidebarSwiping="settling";settling=true;
+    const commitDeadline=performance.now()+duration+80;
+    root.dataset.sidebarSwiping="settling";settling=true;destination=next;
     suppressClickUntil=performance.now()+350;suppressClickTarget=g.clickTarget;suppressSurface=g.target;
     if(g.kind==="pointer"&&g.target.hasPointerCapture(g.id))g.target.releasePointerCapture(g.id);
     // Commit immediately: subsequent drags, links and close actions never wait for a timer.
@@ -40,6 +43,8 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
       overlay!.style.transition=`opacity ${duration}ms linear`;
       paint(next?0:-g.width,g.width);
       function complete(){
+        if(openRef.current!==next){clear();return;}
+        if(performance.now()>commitDeadline){openRef.current=panel!.dataset.open==="true";clear();return;}
         // Keep the visual endpoint until React has committed its matching state.
         if(panel!.dataset.open!==String(next)){frame=requestAnimationFrame(complete);return;}
         clear();
@@ -124,7 +129,7 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
   document.addEventListener("touchmove",touchMove,{capture:true,passive:false});
   document.addEventListener("touchend",touchEnd,true);document.addEventListener("touchcancel",touchEnd,true);
   document.addEventListener("click",click,true);window.addEventListener("blur",blur);
-  return ()=>{
+  const cleanup=()=>{
     clearTimeout(settleTimer);cancelAnimationFrame(frame);clear();
     if(gesture?.kind==="pointer"&&gesture.active&&gesture.target.hasPointerCapture(gesture.id))gesture.target.releasePointerCapture(gesture.id);
     document.removeEventListener("pointerdown",down,true);document.removeEventListener("pointermove",pointerMove,true);
@@ -133,4 +138,8 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
     document.removeEventListener("touchend",touchEnd,true);document.removeEventListener("touchcancel",touchEnd,true);
     document.removeEventListener("click",click,true);window.removeEventListener("blur",blur);
   };
+  return Object.assign(cleanup,{sync:(open:boolean)=>{
+    // Escape or a navigation click takes effect during a running animation too.
+    if(settling&&destination!==open){clearTimeout(settleTimer);cancelAnimationFrame(frame);frame=0;clear();}
+  }});
 }

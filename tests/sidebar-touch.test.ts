@@ -69,6 +69,13 @@ test("native touch locks a diagonal pull, ignores duplicate pointers, and releas
     emit("touchend",57,510);assert.deepEqual(commits,[]);assert.equal(dataset.sidebarSwiping,undefined);
     emit("touchstart",56,420);emit("touchmove",150,440);emit("touchcancel",150,440);
     await settle();assert.deepEqual(commits,[false],"Interrupted touch restores the prior closed state");
+    commits.length=0;
+    emit("touchstart",56,420);emit("touchmove",200,440);emit("touchend",200,440);
+    assert.deepEqual(commits,[true]);
+    state.current=false;panel.dataset.open="false";cleanup.sync(false);
+    assert.equal(dataset.sidebarSwiping,undefined,"Navigation/Escape releases animation styles immediately");
+    assert.equal(panel.style.transform,"");
+    await settle();assert.deepEqual(commits,[true],"The old animation cannot override external close or loop forever");
   }finally{
     cleanup();
     for(const [key,descriptor] of Object.entries(descriptors)){
