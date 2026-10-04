@@ -37,38 +37,36 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
     if(g.kind==="pointer"&&g.target.hasPointerCapture(g.id))g.target.releasePointerCapture(g.id);
     // Commit immediately: subsequent drags, links and close actions never wait for a timer.
     openRef.current=next;setOpen(next);
-    frame=requestAnimationFrame(()=>{
-      frame=0;
-      panel!.style.transition=`transform ${duration}ms cubic-bezier(.2,.8,.2,1)`;
-      overlay!.style.transition=`opacity ${duration}ms linear`;
-      paint(next?0:-g.width,g.width);
-      function complete(){
-        if(openRef.current!==next){clear();return;}
-        if(performance.now()>commitDeadline){openRef.current=panel!.dataset.open==="true";clear();return;}
-        // Keep the visual endpoint until React has committed its matching state.
-        if(panel!.dataset.open!==String(next)){frame=requestAnimationFrame(complete);return;}
-        clear();
-      }
-      // This timer only releases inline styles; it never gates interaction or changes state.
-      settleTimer=setTimeout(complete,duration+24);
-    });
+    // Flush only the transformed panel's starting position, then settle in this
+    // input turn. Waiting for another RAF here inserts a visible pause on Safari.
+    panel!.getBoundingClientRect();
+    panel!.style.transition=`transform ${duration}ms cubic-bezier(.2,.8,.2,1)`;
+    overlay!.style.transition=`opacity ${duration}ms linear`;
+    paint(next?0:-g.width,g.width);
+    function complete(){
+      if(openRef.current!==next){clear();return;}
+      if(performance.now()>commitDeadline){openRef.current=panel!.dataset.open==="true";clear();return;}
+      if(panel!.dataset.open!==String(next)){frame=requestAnimationFrame(complete);return;}
+      clear();
+    }
+    settleTimer=setTimeout(complete,duration+24);
   }
   function begin(id:number,x:number,y:number,target:EventTarget|null,kind:Gesture["kind"]) {
     if(!(target instanceof Element))return;
     let surface:HTMLElement|null;
-    const rect=panel!.getBoundingClientRect(),width=rect.width;
-    const offset=Math.max(-width,Math.min(0,rect.left));
     if(openRef.current)surface=target.closest<HTMLElement>(".sidebar-swipe-panel, .sidebar-swipe-overlay");
     else {
       const edge=target.closest<HTMLElement>(".sidebar-swipe-edge");
       const interactive=!!target.closest('input,textarea,select,[contenteditable="true"],[role="slider"],[data-sidebar-swipe="ignore"]');
       const modal=!!document.querySelector('[role="dialog"]:not(.sidebar-swipe-panel)');
       // A closing panel can be grabbed again at its current visible position.
-      const regrab=settling&&x<width+offset;
+      const regrab=settling&&!!target.closest(".sidebar-swipe-panel");
       if(modal||(!edge&&!regrab&&!sidebarSwipeCanStart(x,interactive,modal)))return;
-      surface=edge??target.closest<HTMLElement>('[data-slot="sidebar-wrapper"]');
+      surface=edge??target.closest<HTMLElement>('.sidebar-swipe-panel, [data-slot="sidebar-wrapper"]');
     }
     if(!surface)return;
+    const rect=panel!.getBoundingClientRect(),width=rect.width;
+    const offset=Math.max(-width,Math.min(0,rect.left));
     clearTimeout(settleTimer);cancelAnimationFrame(frame);frame=0;settling=false;
     panel!.style.transition="none";overlay!.style.transition="none";
     paint(offset,width);
@@ -91,7 +89,9 @@ export function installSidebarSwipe(openRef:{current:boolean},setOpen:(value:boo
     const now=performance.now(),speed=(x-g.lastX)/Math.max(1,now-g.lastAt);
     g.velocity=g.velocity*.35+speed*.65;g.lastX=x;g.lastAt=now;
     g.offset=sidebarSwipeOffset(dx,g.width,g.startedOpen,g.startOffset);
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(gesture===g)paint(g.offset,g.width);});
+    // Native touch events on iOS are not always aligned with RAF. These two
+    // compositor-only writes can run immediately, without a layout read or React.
+    paint(g.offset,g.width);
   }
   function down(event:PointerEvent) {
     if(event.pointerType==="touch"||(event.pointerType==="mouse"&&event.button!==0))return;

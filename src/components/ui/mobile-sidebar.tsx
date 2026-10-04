@@ -17,15 +17,16 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
     const background=Array.from(document.querySelectorAll<HTMLElement>('[data-slot="sidebar-inset"],.skip-link,.sidebar-swipe-edge'));
     const priorInert=background.map(element=>element.inert);
     background.forEach(element=>{element.inert=true;});
-    const body=document.body,html=document.documentElement,scrollX=window.scrollX,scrollY=window.scrollY;
-    const prior={bodyOverflow:body.style.overflow,overflow:html.style.overflow};
-    // Leave the page in its existing compositing layer; do not reparent it into a fixed body.
-    body.style.overflow="hidden";html.style.overflow="hidden";
+    // Keep document layout/scroll layers stable throughout a drag. Lock input
+    // instead of toggling body overflow and restoring scroll at either endpoint.
     node.focus({preventScroll:true});
     const focusables=()=>Array.from(node.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>!element.inert&&element.getClientRects().length);
     function keydown(event:KeyboardEvent){
       if(event.key==="Escape"){event.preventDefault();onOpenChange(false);return;}
-      if(event.key!=="Tab")return;
+      if(event.key!=="Tab"){
+        if([" ","PageUp","PageDown","Home","End","ArrowUp","ArrowDown"].includes(event.key)&&event.target===node)event.preventDefault();
+        return;
+      }
       const elements=focusables(),first=elements[0],last=elements.at(-1);
       if(!first){event.preventDefault();node!.focus({preventScroll:true});return;}
       if(event.shiftKey&&(document.activeElement===first||document.activeElement===node)){event.preventDefault();last?.focus({preventScroll:true});}
@@ -37,15 +38,18 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
       const scroll=event.target instanceof Element?event.target.closest<HTMLElement>('[data-slot="sidebar-content"]'):null;
       if(!scroll||scroll.scrollHeight<=scroll.clientHeight){if(event.cancelable)event.preventDefault();}
     }
+    function wheel(event:WheelEvent){
+      const scroll=event.target instanceof Element?event.target.closest<HTMLElement>('[data-slot="sidebar-content"]'):null;
+      if(!scroll||scroll.scrollHeight<=scroll.clientHeight)event.preventDefault();
+    }
+    document.addEventListener("wheel",wheel,{capture:true,passive:false});
     document.addEventListener("keydown",keydown,true);document.addEventListener("focusin",focusin);
     document.addEventListener("touchmove",touchmove,{capture:true,passive:false});
     return ()=>{
       document.removeEventListener("keydown",keydown,true);document.removeEventListener("focusin",focusin);
       document.removeEventListener("touchmove",touchmove,true);
+      document.removeEventListener("wheel",wheel,true);
       background.forEach((element,index)=>{element.inert=priorInert[index];});
-      body.style.overflow=prior.bodyOverflow;html.style.overflow=prior.overflow;
-      const behavior=html.style.scrollBehavior;html.style.scrollBehavior="auto";
-      window.scrollTo(scrollX,scrollY);html.style.scrollBehavior=behavior;
       if(previousFocus?.isConnected&&!previousFocus.closest("[inert]"))previousFocus.focus({preventScroll:true});
     };
   },[open,onOpenChange]);

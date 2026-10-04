@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { Building2, Inbox, Star, Radio, Info, AlertCircle, ChevronRight, HardDrive, RefreshCw, LogOut } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
@@ -10,6 +10,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useRecords } from "./records-provider";
 import { filterMessageFeed, savedMessages } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
+import { WorkspaceViews } from "./workspace-views";
+import { WorkspaceLink } from "./workspace-link";
 import { useSidebarSwipe } from "@/hooks/use-sidebar-swipe";
 
 export function DemoShell({ children,protectedWorkspace=false }: { children: React.ReactNode;protectedWorkspace?:boolean }) {
@@ -17,10 +19,14 @@ export function DemoShell({ children,protectedWorkspace=false }: { children: Rea
 }
 
 function WorkspaceShell({ children,protectedWorkspace }: { children: React.ReactNode;protectedWorkspace:boolean }) {
+  return <><WorkspaceNavigation protectedWorkspace={protectedWorkspace} /><WorkspaceContent>{children}</WorkspaceContent></>;
+}
+
+function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) {
   const pathname = usePathname();
-  const { storageError, store } = useDemoStore();
-  const { records,status,error,refreshing,mutate } = useRecords();
-  const counts: Record<string, number> = { "/leads": filterMessageFeed(records,store,{platform:"all",from:"",to:"",order:"desc",saved:false}).length, "/favorites": savedMessages(records,store).length, "/sources": (status?.sources??store.sources).length };
+  const { store } = useDemoStore();
+  const { records,status } = useRecords();
+  const counts = useMemo(() => ({ "/leads": filterMessageFeed(records,store,{platform:"all",from:"",to:"",order:"desc",saved:false}).length, "/favorites": savedMessages(records,store).length, "/sources": status.sources.length }),[records,store,status.sources]);
   const { isMobile,openMobile,setOpenMobile } = useSidebar();
   useSidebarSwipe(isMobile,openMobile,setOpenMobile);
   return (
@@ -40,7 +46,7 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
                   {[{ href: "/leads", title: "消息看板", icon: Inbox }, { href: "/favorites", title: "收藏夹", icon: Star }, { href: "/sources", title: "监控账号", icon: Radio }].map(item => (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.title}>
-                        <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpenMobile(false)}><item.icon /><span>{item.title}</span><span className="nav-count group-data-[collapsible=icon]:hidden">{counts[item.href]}</span></Link>
+                        <WorkspaceLink href={item.href} aria-current={pathname === item.href ? "page" : undefined} onNavigate={()=>setOpenMobile(false)}><item.icon /><span>{item.title}</span><span className="nav-count group-data-[collapsible=icon]:hidden">{counts[item.href as keyof typeof counts]}</span></WorkspaceLink>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -50,6 +56,15 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
           </SidebarContent>
           <SidebarFooter className="workspace-footer"><HardDrive aria-hidden="true" /><div className="group-data-[collapsible=icon]:hidden"><strong>工作区</strong><span>采集数据持续保存</span></div>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
         </Sidebar>
+    </>
+  );
+}
+
+function WorkspaceContent({children}:{children:React.ReactNode}) {
+  const pathname = usePathname();
+  const { storageError } = useDemoStore();
+  const { records,status,error,refreshing,mutate } = useRecords();
+  return (
         <SidebarInset id="main-content" tabIndex={-1}>
           <header className="app-toolbar">
             <div className="toolbar-location"><SidebarTrigger className="desktop-sidebar-trigger" aria-label="切换导航" /><span className="breadcrumb-workspace">工作空间</span><ChevronRight className="breadcrumb-divider" aria-hidden="true" /><span className="breadcrumb-current">{pathname === "/favorites" ? "收藏夹" : pathname === "/sources" ? "监控账号" : "消息看板"}</span></div>
@@ -58,9 +73,9 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
           <div className="app-content">
             {storageError && <Alert variant="destructive"><AlertCircle /><AlertTitle>本机保存不可用</AlertTitle><AlertDescription>{storageError}</AlertDescription></Alert>}
             {(error||status?.notice) && <p className="monitor-notice" role="status">{error??status?.notice}</p>}
+            <WorkspaceViews />
             {children}
           </div>
         </SidebarInset>
-    </>
   );
 }

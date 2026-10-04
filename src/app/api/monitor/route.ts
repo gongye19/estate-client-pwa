@@ -1,5 +1,5 @@
 import { after, NextRequest, NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { CollectorDatabase } from "@/lib/collector/database";
 import { monitorSnapshot } from "@/lib/collector/snapshot";
 import { enqueueCycle, runCollector } from "@/lib/collector/worker";
@@ -18,7 +18,14 @@ function allowed(request:NextRequest,mutation=false){
 }
 export async function GET(request:NextRequest){
   if(!allowed(request))return NextResponse.json({error:"当前工作区仅开放本机及已配置的局域网预览。"},{status:403});
-  const db=new CollectorDatabase();try{return NextResponse.json(monitorSnapshot(db),{headers:{"Cache-Control":"no-store"}});}finally{db.close();}
+  const db=new CollectorDatabase();
+  try{
+    const body=JSON.stringify(monitorSnapshot(db));
+    const etag=`W/"${createHash("sha256").update(body).digest("hex")}"`;
+    const headers={"Cache-Control":"no-store",ETag:etag};
+    if(request.headers.get("if-none-match")===etag)return new NextResponse(null,{status:304,headers});
+    return new NextResponse(body,{headers:{...headers,"Content-Type":"application/json"}});
+  }finally{db.close();}
 }
 export async function POST(request:NextRequest){
   if(!allowed(request,true))return NextResponse.json({error:"无法验证请求来源。"},{status:403});

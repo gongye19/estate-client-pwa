@@ -42,6 +42,8 @@ test("native touch locks a diagonal pull, ignores duplicate pointers, and releas
     const point=touch(x,y);
     const event={type:name,target:surface,touches:name==="touchend"||name==="touchcancel"?[]:[point],changedTouches:[point],cancelable:true,preventDefault:()=>{prevented=true;}};
     listeners.get(name)?.(event);
+    if(name==="touchmove"&&dataset.sidebarSwiping==="dragging")assert.equal(frames.size,0,"Finger tracking must not wait for another RAF");
+    if(name==="touchend"&&dataset.sidebarSwiping==="settling")assert.equal(frames.size,0,"Release must start settling in the same input turn");
     for(const [id,callback] of frames){frames.delete(id);callback(performance.now());}
     return prevented;
   };

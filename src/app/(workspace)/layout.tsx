@@ -11,6 +11,6 @@ export default async function WorkspaceLayout({children}:{children:React.ReactNo
   const protectedWorkspace=accessRequired();
   if(protectedWorkspace&&!validAccessSession((await cookies()).get(ACCESS_COOKIE)?.value))redirect("/login");
   const db=new CollectorDatabase();
-  try{const {records}=monitorSnapshot(db);return <RecordsProvider initialRecords={records}><DemoShell protectedWorkspace={protectedWorkspace}>{children}</DemoShell></RecordsProvider>;}
+  try{const snapshot=monitorSnapshot(db);return <RecordsProvider initialSnapshot={snapshot}><DemoShell protectedWorkspace={protectedWorkspace}>{children}</DemoShell></RecordsProvider>;}
   finally{db.close();}
 }

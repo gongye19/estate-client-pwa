@@ -8,13 +8,14 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { filterMessageFeed, toggleFavorite, markMessageRead, type RecordItem } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
-import { useRecords } from "./records-provider";
+import { useRecordItems } from "./records-provider";
 import { RecordDetail, formatTime } from "./record-detail";
 import { PlatformMark, PlatformFilter } from "./signal-labels";
 
 export function LeadsView() {
   const { store, save } = useDemoStore();
-  const { records } = useRecords();
+  const records = useRecordItems();
+  const [firstRecords] = useState(()=>new Set(records.map(record=>record.id)));
   const [platform,setPlatform] = useState("all");
   const [selected,setSelected] = useState<string | null>(null);
   const [notice,setNotice] = useState<{ error: boolean; text: string } | null>(null);
@@ -46,7 +47,7 @@ export function LeadsView() {
       {!filtered.length ? <Empty><EmptyHeader><EmptyMedia variant="icon"><SearchX /></EmptyMedia><EmptyTitle>没有符合条件的消息</EmptyTitle><EmptyDescription>收到有潜在意向的新消息后，会自动显示在这里。</EmptyDescription></EmptyHeader>{platform!=="all" && <Button variant="outline" onClick={()=>{setPlatform("all");setSelected(null);}}>查看全部消息</Button>}</Empty> : <ItemGroup className="feed-items" aria-label="潜在客户消息流">{filtered.map(r=>{
         const expanded = selectedRecord?.id === r.id;
         const detailsId = `message-details-${r.id}`;
-        return <div className="feed-entry" role="listitem" key={r.id}><div className="feed-entry-inner"><div className="feed-message" data-state={expanded ? "selected" : undefined}>
+        return <div className="feed-entry" data-arriving={!firstRecords.has(r.id)||undefined} role="listitem" key={r.id}><div className="feed-entry-inner"><div className="feed-message" data-state={expanded ? "selected" : undefined}>
           <Item className="feed-card">
             <ItemContent className="feed-card-content">
               <button className="feed-row-trigger" onClick={()=>openMessage(r)} aria-label={`${expanded ? "收起" : "展开"} ${r.authorName || "昵称未提供"} 的消息`} aria-expanded={expanded} aria-controls={detailsId}>

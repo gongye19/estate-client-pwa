@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { WorkspaceLink } from "./workspace-link";
 import { useMemo, useState } from "react";
 import { AlertCircle, Check, ExternalLink, MessageSquare, Search, SearchX, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { customerProfile, markMessageRead, safeUrl, savedMessages, toggleFavorite, type RecordItem } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
-import { useRecords } from "./records-provider";
+import { useRecordItems } from "./records-provider";
 import { PlatformFilter, PlatformMark } from "./signal-labels";
 import { formatTime } from "./record-detail";
 
@@ -33,7 +33,7 @@ function FavoriteProfile({ record, profile }: { record: RecordItem; profile: Ret
 }
 
 export function FavoritesView() {
-  const { records } = useRecords();
+  const records = useRecordItems();
   const { store,save } = useDemoStore();
   const [platform,setPlatform] = useState("all");
   const [query,setQuery] = useState("");
@@ -60,7 +60,7 @@ export function FavoritesView() {
     <div className="page-heading"><h1>收藏夹 <span className="result-count" aria-live="polite">{filtered.length}</span></h1></div>
     <div className="board-toolbar messages-toolbar"><PlatformFilter value={platform} onChange={value=>{setPlatform(value);setSelected(null);}} /><div className="search-field collection-search"><Search aria-hidden="true" /><Input aria-label="搜索收藏" name="saved-query" autoComplete="off" placeholder="搜索收藏…" value={query} onChange={e=>{setQuery(e.target.value);setSelected(null);}} /></div></div>
     {notice && <Alert variant={notice.error ? "destructive" : "default"} className="action-notice feed-notice">{notice.error ? <AlertCircle /> : <Check />}<AlertDescription role={notice.error ? "alert" : "status"}>{notice.text}</AlertDescription><Button className="feed-notice-close" variant="ghost" size="icon-sm" aria-label="关闭操作提示" onClick={()=>setNotice(null)}><X aria-hidden="true" /></Button></Alert>}
-    {!filtered.length ? <Empty><EmptyHeader><EmptyMedia variant="icon">{empty ? <Star /> : <SearchX />}</EmptyMedia><EmptyTitle>{empty ? "还没有收藏消息" : "没有符合条件的收藏"}</EmptyTitle><EmptyDescription>{empty ? "在消息看板点击星标，消息就会保存在这里。" : "试试其他筛选条件。"}</EmptyDescription></EmptyHeader>{empty ? <Button variant="outline" asChild><Link href="/leads">查看消息</Link></Button> : <Button variant="outline" onClick={reset}>清除筛选</Button>}</Empty> : <ItemGroup className="favorite-list" aria-label="已收藏客户资料">{filtered.map(({record,profile})=>{
+    {!filtered.length ? <Empty><EmptyHeader><EmptyMedia variant="icon">{empty ? <Star /> : <SearchX />}</EmptyMedia><EmptyTitle>{empty ? "还没有收藏消息" : "没有符合条件的收藏"}</EmptyTitle><EmptyDescription>{empty ? "在消息看板点击星标，消息就会保存在这里。" : "试试其他筛选条件。"}</EmptyDescription></EmptyHeader>{empty ? <Button variant="outline" asChild><WorkspaceLink href="/leads">查看消息</WorkspaceLink></Button> : <Button variant="outline" onClick={reset}>清除筛选</Button>}</Empty> : <ItemGroup className="favorite-list" aria-label="已收藏客户资料">{filtered.map(({record,profile})=>{
       const expanded = selected===record.id;
       const id = `favorite-profile-${record.id}`;
       return <Item role="listitem" key={record.id} className="favorite-card" data-state={expanded ? "selected" : undefined}>

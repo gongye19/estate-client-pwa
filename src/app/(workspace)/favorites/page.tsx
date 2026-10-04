@@ -1,3 +1,1 @@
-import { FavoritesView } from "@/components/favorites-view";
-
-export default function FavoritesPage() { return <FavoritesView />; }
+export default function FavoritesPage() { return null; }
