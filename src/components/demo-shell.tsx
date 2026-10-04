@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useRecords } from "./records-provider";
 import { filterMessageFeed, savedMessages } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
+import { useSidebarSwipe } from "@/hooks/use-sidebar-swipe";
 
 export function DemoShell({ children,protectedWorkspace=false }: { children: React.ReactNode;protectedWorkspace?:boolean }) {
   return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "15rem" } as React.CSSProperties}><WorkspaceShell protectedWorkspace={protectedWorkspace}>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
@@ -20,10 +21,12 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
   const { storageError, store } = useDemoStore();
   const { records,status,error,refreshing,mutate } = useRecords();
   const counts: Record<string, number> = { "/leads": filterMessageFeed(records,store,{platform:"all",from:"",to:"",order:"desc",saved:false}).length, "/favorites": savedMessages(records,store).length, "/sources": (status?.sources??store.sources).length };
-  const { setOpenMobile } = useSidebar();
+  const { isMobile,openMobile,setOpenMobile } = useSidebar();
+  useSidebarSwipe(isMobile,openMobile,setOpenMobile);
   return (
     <>
       <a href="#main-content" className="skip-link">跳到主内容</a>
+      {isMobile&&<button type="button" className="sidebar-swipe-edge" data-open={openMobile} aria-label="打开导航，向右滑动" aria-expanded={openMobile} tabIndex={openMobile?-1:0} onClick={()=>setOpenMobile(true)}><span aria-hidden="true" /></button>}
         <Sidebar collapsible="icon">
           <SidebarHeader className="workspace-header">
             <span className="workspace-mark" aria-hidden="true"><Building2 /></span>
@@ -49,7 +52,7 @@ function WorkspaceShell({ children,protectedWorkspace }: { children: React.React
         </Sidebar>
         <SidebarInset id="main-content" tabIndex={-1}>
           <header className="app-toolbar">
-            <div className="toolbar-location"><SidebarTrigger aria-label="切换导航" /><span className="breadcrumb-workspace">工作空间</span><ChevronRight className="breadcrumb-divider" aria-hidden="true" /><span className="breadcrumb-current">{pathname === "/favorites" ? "收藏夹" : pathname === "/sources" ? "监控账号" : "消息看板"}</span></div>
+            <div className="toolbar-location"><SidebarTrigger className="desktop-sidebar-trigger" aria-label="切换导航" /><span className="breadcrumb-workspace">工作空间</span><ChevronRight className="breadcrumb-divider" aria-hidden="true" /><span className="breadcrumb-current">{pathname === "/favorites" ? "收藏夹" : pathname === "/sources" ? "监控账号" : "消息看板"}</span></div>
             <div className="monitor-toolbar"><span className="monitor-updated">{status?.running ? "正在更新" : status?.lastCollectedAt ? `更新于 ${new Date(status.lastCollectedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Hong_Kong"})}` : "读取中"}</span><Button variant="ghost" size="sm" disabled={refreshing||!!status?.running} onClick={()=>void mutate({action:"refresh"})}><RefreshCw className={refreshing||status?.running?"animate-spin":""} aria-hidden="true" />更新</Button><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" aria-label="查看数据来源"><Info aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>{status ? `已取得 ${records.length} 条原始内容 · ${status.pending} 项待更新 · 采集 ${status.dailySpentUsd.toFixed(3)} / ${status.dailyLimitUsd} 美元／日` : "正在读取采集状态"}</TooltipContent></Tooltip></div>
           </header>
           <div className="app-content">

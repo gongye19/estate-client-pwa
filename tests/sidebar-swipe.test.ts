@@ -1,0 +1,25 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sidebarSwipeDirection, sidebarSwipeOffset, sidebarSwipeSettlesOpen } from "../src/lib/sidebar-swipe.ts";
+
+test("mobile drawer leaves vertical scroll, taps and wrong-direction gestures alone",()=>{
+  assert.equal(sidebarSwipeDirection(3,4,false),"wait");
+  assert.equal(sidebarSwipeDirection(20,60,false),"ignore");
+  assert.equal(sidebarSwipeDirection(45,40,false),"ignore");
+  assert.equal(sidebarSwipeDirection(-60,0,false),"ignore");
+  assert.equal(sidebarSwipeDirection(60,0,true),"ignore");
+  assert.equal(sidebarSwipeDirection(60,10,false),"drag");
+  assert.equal(sidebarSwipeDirection(-60,10,true),"drag");
+});
+test("mobile drawer clamps movement, restores incomplete drags and accepts a deliberate flick",()=>{
+  const width=288;
+  assert.equal(sidebarSwipeOffset(400,width,false),0);
+  assert.equal(sidebarSwipeOffset(-400,width,true),-width);
+  assert.equal(sidebarSwipeSettlesOpen(sidebarSwipeOffset(40,width,false),width,false,0),false);
+  assert.equal(sidebarSwipeSettlesOpen(sidebarSwipeOffset(100,width,false),width,false,0),true);
+  assert.equal(sidebarSwipeSettlesOpen(sidebarSwipeOffset(-40,width,true),width,true,0),true);
+  assert.equal(sidebarSwipeSettlesOpen(sidebarSwipeOffset(-100,width,true),width,true,0),false);
+  assert.equal(sidebarSwipeSettlesOpen(-250,width,false,.8),true);
+  assert.equal(sidebarSwipeSettlesOpen(-38,width,true,-.8),false);
+  assert.equal(sidebarSwipeSettlesOpen(-278,width,false,2),false,"Tiny jitter is never a flick");
+});
