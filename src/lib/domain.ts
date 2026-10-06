@@ -1,3 +1,5 @@
+import { INTENT_VERSION, type IntentDecision } from "./intent-policy.ts";
+
 export const PLATFORMS = {
   wechat: "微信公众号",
   channels: "微信视频号",
@@ -41,6 +43,9 @@ export type RecordItem = {
   mediaPending: boolean;
   imageCount: number;
   collectedAt?: string;
+  textSource?: "body" | "summary" | "description" | "title";
+  intentVersion?: string;
+  intentDecision?: IntentDecision | "pending";
 };
 
 export type Source = {
@@ -96,7 +101,7 @@ export function normalizeSnapshot(snapshot: Snapshot): RecordItem[] {
       postId: post.id, postTitle: post.title, url: safeUrl(post.url), collectedOn: snapshot.collected_on,
     };
     records.push({ ...base, id: recordKey("wechat", post.id, "post", post.id), nativeId: post.id, kind: "post", parentId: null,
-      authorName: snapshot.account.name, authorId: snapshot.account.username, text: post.content_text,
+      authorName: snapshot.account.name, authorId: snapshot.account.username, text: post.content_text, textSource:"body",
       publishedAt: timestamp(post.created_at_unix), mediaPending: post.type === "image", imageCount: post.images?.length ?? 0 });
     for (const comment of post.comments) {
       if (typeof comment.id !== "string" || typeof comment.content !== "string" || !Array.isArray(comment.replies)) throw new Error("留言标识或原文格式无效");
@@ -159,7 +164,7 @@ export function savedMessages(records: RecordItem[], store: Store): RecordItem[]
   const byId = new Map(records.map(record => [record.id, record]));
   return [...new Set(store.favorites)].reverse().flatMap(id => {
     const record = byId.get(id);
-    return record ? [record] : [];
+    return record && (record.intentVersion===undefined || hasPotentialIntent(record)) ? [record] : [];
   });
 }
 
@@ -186,6 +191,7 @@ export function effectiveTag(record: RecordItem, tags: Store["tags"]) { return t
 
 // Binary lead selection is independent of the historical numeric scoring helpers.
 export function hasPotentialIntent(record: RecordItem, tags: Store["tags"] = {}): boolean {
+  if(record.intentVersion!==undefined)return record.intentVersion===INTENT_VERSION&&record.intentDecision==="positive";
   if (!record.text.trim() || record.mediaPending) return false;
   const manual = tags[record.id];
   if (manual) return manual === "purchase" || manual === "inquiry";

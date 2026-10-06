@@ -79,11 +79,11 @@ export function normalizePage(task: Task, body: unknown, source: Source, at = ne
     if (!id || !title) throw new Error("帖子缺少标识或名称，无法可靠归档。");
     const accountId=str(user.userid??user.user_id??user.sec_uid??user.username??source.stableId);
     const name=str(user.nickname??user.nick_name)||source.name;
-    // Search previews remain unclassified; they must never become buyer leads.
+    // Preserve whether this is a preview, description, or actual note body.
     const biz=task.platform==="wechat"&&url?new URL(url).searchParams.get("__biz"):null;
     const postId=biz&&biz!=="MzY4NjAyMTY4NQ=="?`${biz}:${id}`:id;
     const record: RecordItem={...base,id:recordKey(task.platform,postId,"post",id),nativeId:id,kind:"post",postId,parentId:null,
-      authorName:name,authorId:accountId||null,text,postTitle:title,url:safeUrl(url),publishedAt:time(published),mediaPending:pending,imageCount:0};
+      authorName:name,authorId:accountId||null,text,textSource:task.platform==="channels"||task.platform==="douyin"?"description":task.kind==="detail"?"body":"summary",postTitle:title,url:safeUrl(url),publishedAt:time(published),mediaPending:pending,imageCount:0};
     record.sourceName=name;
     records.push(record);
     if (accountId && name) accounts.push({platform:task.platform,name,stableId:accountId,url:task.platform==="xhs"?`https://www.xiaohongshu.com/user/profile/${accountId}`:task.platform==="douyin"?`https://www.douyin.com/user/${accountId}`:null,aliases:[],verifiedOn:at.slice(0,10),discovery:task.kind==="search"?`搜索「${task.params.keyword}」`:`${source.name}内容接口`});

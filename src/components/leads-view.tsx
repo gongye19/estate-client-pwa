@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Item, ItemContent, ItemGroup } from "@/components/ui/item";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { filterMessageFeed, toggleFavorite, markMessageRead, type RecordItem } from "@/lib/domain";
+import { filterMessageFeed, hasPotentialIntent, toggleFavorite, markMessageRead, type RecordItem } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
 import { useRecordItems } from "./records-provider";
 import { RecordDetail, formatTime } from "./record-detail";
@@ -15,7 +15,7 @@ import { PlatformMark, PlatformFilter } from "./signal-labels";
 export function LeadsView() {
   const { store, save } = useDemoStore();
   const records = useRecordItems();
-  const [firstRecords] = useState(()=>new Set(records.map(record=>record.id)));
+  const [firstRecords] = useState(()=>new Set(records.filter(record=>hasPotentialIntent(record)).map(record=>record.id)));
   const [platform,setPlatform] = useState("all");
   const [selected,setSelected] = useState<string | null>(null);
   const [notice,setNotice] = useState<{ error: boolean; text: string } | null>(null);

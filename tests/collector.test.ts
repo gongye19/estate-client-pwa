@@ -10,6 +10,8 @@ import { enqueueMissingChannelsLinks, runCollector, taskForProbe } from "../src/
 import { PGlite } from "@electric-sql/pglite";
 import { allowLocalRequest } from "../src/lib/collector/request.ts";
 import { hasPotentialIntent, customerKey, type Platform, type RecordItem, type Source } from "../src/lib/domain.ts";
+import { snapshotIntent } from "../src/lib/intent/engine.ts";
+import { intentContexts } from "../src/lib/intent/context.ts";
 
 function fixture(name:string){return parseLossless(readFileSync(new URL(`./fixtures/${name}.json`,import.meta.url),"utf8"));}
 const source=(platform:Platform):Source=>({id:`source:${platform}`,platform,name:"已核验账号",stableId:platform==="wechat"?"gh_142b55a1382b":"verified",mode:"live",interval:15,paused:false,url:null,discovery:null});
@@ -21,6 +23,8 @@ test("Channels original links are paid once per video and retained across commen
   const first={...post("channels"),id:"lead:1",kind:"comment" as const,url:null,text:"请问这个房子多少钱？"};
   const second={...first,id:"lead:2",text:"面积多少？"};
   db.putRecords([first,second,{...first,id:"noise",postId:"456",text:"[鼓掌]"}]);
+  snapshotIntent(db,db.records());
+  for(const r of [first,second]){const c=intentContexts(db.records(),"unconfigured").get(r.id)!;db.db.prepare("INSERT INTO intent_results(record_id,signature,body,created,retry_at) VALUES(?,?,?,?,?)").run(r.id,c.signature,JSON.stringify({id:r.id,decision:"positive"}),"test","test");}
   enqueueMissingChannelsLinks(db);enqueueMissingChannelsLinks(db);
   assert.equal(db.status().pending,1);
   let calls=0;

@@ -49,7 +49,8 @@ export class CollectorDatabase {
     for (const r of records) {
       const prior=this.db.prepare("SELECT body FROM records WHERE id=?").get(r.id);
       const old=prior?JSON.parse(String(prior.body)) as RecordItem:null;
-      const retained={...r,...(old&&old.collectedOn<r.collectedOn?{collectedOn:old.collectedOn}:{}),url:this.postUrl(r.platform,r.postId)??r.url??old?.url??null};
+      const keepBody=old?.kind==="post"&&old.textSource==="body"&&r.textSource!=="body";
+      const retained={...r,...(keepBody?{text:old.text,textSource:old.textSource,mediaPending:old.mediaPending,imageCount:old.imageCount}:{}),...(old&&old.collectedOn<r.collectedOn?{collectedOn:old.collectedOn}:{}),url:this.postUrl(r.platform,r.postId)??r.url??old?.url??null};
       // An update preserves arrival order, so refreshes do not flood the feed with duplicates.
       this.db.prepare("INSERT INTO records VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body").run(r.id, JSON.stringify(retained), r.collectedAt ?? collectedAt);
     }

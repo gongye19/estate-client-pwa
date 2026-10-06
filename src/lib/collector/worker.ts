@@ -4,9 +4,10 @@ import { endpointFor, normalizePage, sourceTask } from "./platforms.ts";
 import { tregCall } from "./treg.ts";
 import { parseLossless, type Task } from "./types.ts";
 import { hasPotentialIntent } from "../domain.ts";
+import { snapshotIntent } from "../intent/engine.ts";
 
 export function enqueueMissingChannelsLinks(db: CollectorDatabase) {
-  for(const record of db.records()){
+  for(const record of snapshotIntent(db,db.records())){
     if(record.platform!=="channels"||record.url||!hasPotentialIntent(record)||db.postUrl("channels",record.postId))continue;
     db.enqueue({key:`share:channels:${record.postId}`,platform:"channels",sourceId:record.sourceId,kind:"share",params:{object_id:record.postId,raw:true},post:record,priority:-1});
   }

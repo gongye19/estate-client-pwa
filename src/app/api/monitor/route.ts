@@ -4,6 +4,7 @@ import { CollectorDatabase } from "@/lib/collector/database";
 import { monitorSnapshot } from "@/lib/collector/snapshot";
 import { enqueueCycle, runCollector } from "@/lib/collector/worker";
 import { sourceTask } from "@/lib/collector/platforms";
+import { runIntent } from "@/lib/intent/engine";
 import { allowLocalRequest } from "@/lib/collector/request";
 import { ACCESS_COOKIE, accessRequired, allowCloudRequest, validAccessSession } from "@/lib/workspace-access";
 export const runtime="nodejs";
@@ -43,7 +44,7 @@ export async function POST(request:NextRequest){
     }else if(body.action==="remove"&&typeof body.id==="string"){db.removeSource(body.id);}
     else return NextResponse.json({error:"操作无效。"},{status:400});
     const snapshot=monitorSnapshot(db);
-    if(kick)after(async()=>{const worker=new CollectorDatabase();try{await runCollector(worker);}finally{worker.close();}});
+    if(kick)after(async()=>{const worker=new CollectorDatabase();try{await runCollector(worker);if(process.env.INTENT_ENABLED==="1")await runIntent(worker);}finally{worker.close();}});
     return NextResponse.json(snapshot);
   }catch{return NextResponse.json({error:"操作未完成，请稍后重试。"},{status:400});}
   finally{db.close();}

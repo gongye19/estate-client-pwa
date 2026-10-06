@@ -13,6 +13,7 @@
     "integration:check": "bun --env-file=.env.local scripts/integration-check.ts",
     "collect": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/collect.ts",
     "monitor": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/monitor.ts",
+    "classify": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/classify.ts",
     "supabase:sync": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/sync-supabase.ts"
   },
   "dependencies": {

@@ -1,0 +1,473 @@
+{
+  "labelSource": "Agent review of collected source text before GLM inference; provisional business labels, not customer-verified or independent holdout.",
+  "labels": [
+    {
+      "id": "wechat:2247485039:1:comment:1882953176265523232",
+      "decision": "positive"
+    },
+    {
+      "id": "wechat:2247485000:1:comment:1882953176265523231",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247485000:1:comment:1882953176265523230",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247485000:1:comment:2828244296652554312",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484944:1:comment:1882953176265523229",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:16802441210512801794",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:16802441210512801794:1",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:6249050057014771713",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:6249050057014771713:1",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:6249050057014771713:2",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:16044473628451930114",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:16044473628451930114:1",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:1882953176265523228",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:1882953176265523228:1",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:688513472643727434",
+      "decision": "positive"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:688513472643727434:2",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:5272638806191767554",
+      "decision": "positive"
+    },
+    {
+      "id": "wechat:2247484909:1:reply:5272638806191767554:2",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:2792176497035575300",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:4514476868270817281",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:14303220558676885512",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:2828244296652554311",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484909:1:comment:13518227500496322571",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484836:1:comment:1882953176265523226",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247484792:1:comment:1882953176265523227",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247483747:1:comment:3776208097878474770",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247483747:1:reply:3776208097878474770:1",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247483747:1:comment:3123166055757774932",
+      "decision": "negative"
+    },
+    {
+      "id": "wechat:2247483747:1:comment:15793142055074529282",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:14997379278280857971",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:14998585168705948168",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:14999671294428055997",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:15000814899655938325",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:15001439644660078758",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:15001440222294055093",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:15014187311689111844",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:14996747506117449887:comment:15022300373328463966",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abc7cb7000000001202b96b",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abcf6a8000000000702ea72",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abd01b7000000000801e2b4",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abd49b2000000000b00f9ca",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abdb95f000000000d022800",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abe1f6b0000000011032237",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abe1f8900000000120090ba",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abe7ad2000000000d021800",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abf11d70000000007010f26",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abf5b3d00000000070100df",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7691961956386767616",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7691967022138245898",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7691970723485369123",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7691975369402630961",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7692023155930776329",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:comment:7692062933308326713",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691917332016401705:reply:7692093062830768953",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15023362762081507632:comment:15023896691117989186",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022079263278373772",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022084542252452093",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022084918389573897",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022085322659858707",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022110954241069308",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022119888597223546",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022133686766210154",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022136813282266071",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022142212187820369",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022160106972781140",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022163518161029769",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022176715449769547",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022428715735715552",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022428915191386549",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022480270727844257",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022659221669353639",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022828846978112480",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15022896621769919370",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15022064206049253725:comment:15023569721916792040",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021420013425398017",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021456207129872947",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021503700143316292",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021558723164904688",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021603931335433398",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021686410686565962",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021686562804338246",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021723606681721533",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021739330378537795",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021772810538981840",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021906453901086887",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15021985672441108982",
+      "decision": "needs_context"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022000199256967687",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022061993847824015",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022524674192182659",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022524962717830529",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022759841698552426",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022824374282029069",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15022840706185502175",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023287987722591761",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023468196090289397",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023547892430018653",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023556868840954372",
+      "decision": "positive"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023894539163406776",
+      "decision": "negative"
+    },
+    {
+      "id": "channels:15021326334265661768:comment:15023967448173316189",
+      "decision": "positive"
+    },
+    {
+      "id": "douyin:7691221088658787638:comment:7691665270531703601",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7691221088658787638:comment:7691676048840622867",
+      "decision": "negative"
+    },
+    {
+      "id": "douyin:7690800643748973878:comment:7691108320367674158",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab8e4b1000000000d022801",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab8e515000000000801079b",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab8ead5000000000d023000",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab920aa0000000007012488",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab92857000000000d022c00",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab92ef20000000012009013",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab9382c000000000801075e",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab9b13c000000001202a185",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6ab9de76000000000702c02c",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6aba112500000000120004d1",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6aba156a000000000801f0b9",
+      "decision": "needs_context"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6aba2a55000000000d022801",
+      "decision": "needs_context"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6aba33480000000008031ff5",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6aba3c5b000000000d0256b4",
+      "decision": "negative"
+    },
+    {
+      "id": "xhs:6ab8aad0000000001801b979:comment:6abb1d760000000008003d6e",
+      "decision": "negative"
+    }
+  ]
+}
