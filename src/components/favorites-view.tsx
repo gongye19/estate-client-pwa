@@ -1,7 +1,7 @@
 "use client";
 
 import { WorkspaceLink } from "./workspace-link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Check, ExternalLink, MessageSquare, Search, SearchX, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,12 +13,14 @@ import { useDemoStore } from "@/lib/store";
 import { useRecordItems } from "./records-provider";
 import { PlatformFilter, PlatformMark } from "./signal-labels";
 import { formatTime } from "./record-detail";
+import {CopyValue} from "./copy-value";
 
 function FavoriteProfile({ record, profile }: { record: RecordItem; profile: ReturnType<typeof customerProfile> }) {
   const [visible,setVisible] = useState(8);
+  const userId = record.authorHandle || record.authorId;
   return <section className="favorite-profile" aria-label={`${record.authorName} 的客户资料`}>
     <dl className="favorite-profile-info">
-      <div><dt>用户 ID</dt><dd>{record.authorHandle ?? record.authorId ?? "未取得"}</dd></div>
+      <div><dt>用户 ID</dt><dd>{userId ? <CopyValue value={userId} label="用户 ID" /> : "未取得"}</dd></div>
       <div><dt>来源账号</dt><dd>{record.sourceName}</dd></div>
       <div><dt>首次取得</dt><dd>{profile.firstCollectedOn ?? "未提供"}</dd></div>
       <div><dt>涉及帖子</dt><dd>{profile.postCount} 篇</dd></div>
@@ -39,6 +41,11 @@ export function FavoritesView() {
   const [query,setQuery] = useState("");
   const [selected,setSelected] = useState<string | null>(null);
   const [notice,setNotice] = useState<{ error:boolean; text:string } | null>(null);
+  useEffect(() => {
+    if (!notice || notice.error) return;
+    const timer = setTimeout(() => setNotice(null), 2800);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const entries = useMemo(()=>savedMessages(records,store).map(record=>({record,profile:customerProfile(record,records)})),[records,store]);
   const filtered = entries.filter(({record,profile})=>(platform==="all" || record.platform===platform) && profile.records.some(r=>`${r.authorName} ${r.authorId ?? ""} ${r.text} ${r.postTitle}`.toLowerCase().includes(query.trim().toLowerCase())));
   function openRecord(record: RecordItem) {
@@ -64,7 +71,7 @@ export function FavoritesView() {
       const expanded = selected===record.id;
       const id = `favorite-profile-${record.id}`;
       return <Item role="listitem" key={record.id} className="favorite-card" data-state={expanded ? "selected" : undefined}>
-        <div className="favorite-card-row"><button className="favorite-card-trigger" onClick={()=>openRecord(record)} aria-label={`${expanded ? "收起" : "展开"} ${record.authorName} 的客户资料`} aria-expanded={expanded} aria-controls={id}><span className="favorite-card-heading"><strong>{record.authorName || "昵称未提供"}</strong><PlatformMark platform={record.platform} /><span className="favorite-entry-count" title="当前系统已收录的发言，包含评论和回复"><MessageSquare aria-hidden="true" />已收录 {profile.messageCount} 次发言</span></span><span className="favorite-post-preview">{record.postTitle}</span></button><Button variant="ghost" size="icon" onClick={()=>remove(record)} aria-label={`取消收藏 ${record.authorName}`}><Star className="saved-star" aria-hidden="true" /></Button></div>
+        <div className="favorite-card-row"><button className="favorite-card-trigger" onClick={()=>openRecord(record)} aria-label={`${expanded ? "收起" : "展开"} ${record.authorName} 的客户资料`} aria-expanded={expanded} aria-controls={id}><span className="favorite-card-heading"><strong>{record.authorName || "昵称未提供"}</strong><PlatformMark platform={record.platform} /><span className="favorite-entry-count" title={`已收录 ${profile.messageCount} 次发言`} aria-label={`已收录 ${profile.messageCount} 次发言`}><MessageSquare aria-hidden="true" />{profile.messageCount}</span></span><span className="favorite-post-preview">{record.text || record.postTitle}</span></button><Button variant="ghost" size="icon" onClick={()=>remove(record)} aria-label={`取消收藏 ${record.authorName}`}><Star className="saved-star" aria-hidden="true" /></Button></div>
         <div id={id} hidden={!expanded}>{expanded && <FavoriteProfile key={record.id} record={record} profile={profile} />}</div>
       </Item>;
     })}</ItemGroup>}
