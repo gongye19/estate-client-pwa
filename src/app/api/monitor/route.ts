@@ -4,6 +4,7 @@ import { CollectorDatabase } from "@/lib/collector/database";
 import { monitorSnapshot } from "@/lib/collector/snapshot";
 import { enqueueCycle, runCollector } from "@/lib/collector/worker";
 import { sourceTask } from "@/lib/collector/platforms";
+import { salesAccountDirectory } from "@/lib/collector/sales-scope";
 import { runIntent } from "@/lib/intent/engine";
 import { allowLocalRequest } from "@/lib/collector/request";
 import { ACCESS_COOKIE, accessRequired, allowCloudRequest, validAccessSession } from "@/lib/workspace-access";
@@ -35,8 +36,8 @@ export async function POST(request:NextRequest){
     const body=await request.json();
     if(body.action==="refresh"){enqueueCycle(db,true);kick=true;}
     else if(body.action==="add"){
-      const account=db.directory().find(a=>a.platform===body.platform&&a.stableId===body.stableId);
-      if(!account)return NextResponse.json({error:"请从已核验账号中选择。"},{status:400});
+      const account=salesAccountDirectory(db).find(a=>a.platform===body.platform&&a.stableId===body.stableId);
+      if(!account)return NextResponse.json({error:"请从已确认售房业务的账号中选择。"},{status:400});
       if(!db.sources().some(s=>s.platform===account.platform&&s.stableId===account.stableId)){
         const source={id:randomUUID(),platform:account.platform,name:account.name,stableId:account.stableId,url:account.url,mode:"candidate" as const,interval:15 as const,paused:false,discovery:account.discovery};
         db.putSource(source);db.enqueue(sourceTask(source,`add:${source.id}`));kick=true;

@@ -5,6 +5,7 @@ import { tregCall } from "./treg.ts";
 import { parseLossless, type Task } from "./types.ts";
 import { hasPotentialIntent } from "../domain.ts";
 import { snapshotIntent } from "../intent/engine.ts";
+import { salesAccountDirectory, SALES_SEARCH_KEYWORDS } from "./sales-scope.ts";
 
 export function enqueueMissingChannelsLinks(db: CollectorDatabase) {
   for(const record of snapshotIntent(db,db.records())){
@@ -18,8 +19,9 @@ export function enqueueCycle(db: CollectorDatabase, force=false) {
   const slot=Math.floor(Date.now()/(12*60*60*1000));
   // Manual refresh is coalesced for 15 minutes; repeated clicks never create paid duplicates.
   const cycle=force?`manual:${Math.floor(Date.now()/900000)}`:`scheduled:${slot}`;
-  for(const source of db.sources())if(!source.paused&&source.stableId)db.enqueue(sourceTask(source,cycle));
-  for(const platform of ["wechat","channels","xhs","douyin"] as const)for(const keyword of ["香港买房","香港看房"]){
+  const accounts=salesAccountDirectory(db);
+  for(const source of db.sources())if(!source.paused&&source.stableId&&accounts.some(a=>a.platform===source.platform&&a.stableId===source.stableId))db.enqueue(sourceTask(source,cycle));
+  for(const platform of ["wechat","channels","xhs","douyin"] as const)for(const keyword of SALES_SEARCH_KEYWORDS){
     db.enqueue({key:`${cycle}:discovery:${platform}:${keyword}`,kind:"search",platform,sourceId:`discovery:${platform}`,cycle,params:platform==="xhs"?{keyword,page:1,time_filter:"一周内",sort_type:"general"}:platform==="douyin"?{keyword,cursor:0,sort_type:"2",publish_time:"7",content_type:"0"}:{keyword,business_type:platform==="wechat"?"article":"video",sort:"latest",publish_time:"week",raw:false}});
   }
 }
@@ -37,6 +39,7 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
       const task=db.claim(kind);if(!task)break;
       const source=db.sources().find(s=>s.id===task.sourceId)??(task.kind==="search"||task.sourceId.startsWith("discovery:")?{id:task.sourceId,platform:task.platform,name:`搜索「${task.params.keyword??"香港房产"}」`,stableId:null,url:null,mode:"live" as const,interval:15 as const,paused:false,discovery:null}:null);
       if(!source || source.paused){db.finish(task);continue;}
+      if((source.stableId&&!salesAccountDirectory(db).some(a=>a.platform===source.platform&&a.stableId===source.stableId))||(task.kind==="search"&&!SALES_SEARCH_KEYWORDS.some(k=>k===task.params.keyword))){db.finish(task);continue;}
       const endpoint=endpointFor(task);
       const cached=db.response(task.requestKey);
       if(!cached && spent+endpoint.micro>maxMicro){db.finish(task,"本轮预算已用完，保留待更新。",true);db.set("notice","本轮预算已用完，剩余内容待更新。");break;}

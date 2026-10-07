@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { ACCOUNT_DIRECTORY, type AccountMatch } from "../account-directory.ts";
 import { INITIAL_SOURCES, type RecordItem, type Source } from "../domain.ts";
 import type { MonitorStatus, Task } from "./types.ts";
+import { SALES_ACCOUNT_SEEDS, NON_SALES_ACCOUNT_IDS } from "../sales-account-seeds.ts";
 
 type Row = Record<string, string | number | null>;
 type Statement = { run(...args: (string | number | null)[]): { changes: number }; get(...args: (string | number | null)[]): Row | undefined; all(...args: (string | number | null)[]): Row[] };
@@ -32,6 +33,28 @@ export class CollectorDatabase {
       for (const source of INITIAL_SOURCES) this.putSource(source);
       for (const account of ACCOUNT_DIRECTORY) this.putAccount(account);
       this.set("seeded", "1");
+    }
+    if(!this.get("sales-scope-v1")){
+      this.db.exec("BEGIN IMMEDIATE");
+      try{
+        if(!this.get("sales-scope-v1")){
+          const sources=this.sources();
+          const incorrect=sources.filter(s=>NON_SALES_ACCOUNT_IDS.has(`${s.platform}:${s.stableId}`));
+          for(const source of incorrect){
+            this.putSource({...source,name:"Evan看房日记",paused:true,discovery:"2026-10-07核对为求购／看房内容，未确认售房业务；停止账号监控，原始记录保留"});
+            this.db.prepare("UPDATE jobs SET status='cancelled' WHERE json_extract(body,'$.sourceId')=? AND status IN ('pending','failed')").run(source.id);
+          }
+          // Replace the misidentified default XHS account, without overwriting an
+          // operator's already selected sale account or deleting historical data.
+          if(incorrect.length&&!sources.some(s=>s.platform==="xhs"&&!NON_SALES_ACCOUNT_IDS.has(`xhs:${s.stableId}`))){
+            const account=SALES_ACCOUNT_SEEDS.find(a=>a.stableId==="672c5f3c000000001d02c93b")!;
+            this.putSource({id:"xhs-chris",platform:"xhs",name:account.name,stableId:account.stableId,url:account.url,mode:"candidate",interval:15,paused:false,discovery:account.discovery});
+          }
+          for(const account of SALES_ACCOUNT_SEEDS)this.putAccount(account);
+          this.set("sales-scope-v1","1");
+        }
+      this.db.exec("COMMIT");
+      }catch(e){this.db.exec("ROLLBACK");throw e;}
     }
   }
   set(key: string, value: string) { this.db.prepare("INSERT OR REPLACE INTO settings VALUES (?,?)").run(key, value); }

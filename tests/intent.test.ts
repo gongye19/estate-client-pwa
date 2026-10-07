@@ -72,6 +72,16 @@ test("server model decisions override old rules and local tags; pending and old-
   assert.equal(savedMessages([negative],{...DEFAULT_STORE,favorites:["comment"]}).length,0);
   assert.equal(savedMessages([positive],{...DEFAULT_STORE,favorites:["comment"]}).length,1);
 });
+test("a bare price question on a rent-and-sale listing cannot establish a purchase enquiry",()=>{
+  const mixed={...post,text:"香港两房租售均可，售价600万，月租18000"};
+  const price={...comment,text:"多少钱？"};
+  const context=intentContexts([mixed,price],"glm-5.2").get("comment")!;
+  const assessment:Assessment={id:"comment",decision:"positive",reason:"property_enquiry",evidence:[{source_id:"comment",quote:price.text}],needs:[]};
+  assert.equal(guardedAssessment(assessment,context).decision,"needs_context");
+  assert.equal(guardedAssessment(assessment,intentContexts([post,price],"glm-5.2").get("comment")!).decision,"positive","A sale-only listing still establishes the object of a short price enquiry");
+  const purchase={...comment,text:"买下来首期要准备多少？"};
+  assert.equal(guardedAssessment({...assessment,evidence:[{source_id:"comment",quote:purchase.text}]},intentContexts([mixed,purchase],"glm-5.2").get("comment")!).decision,"positive");
+});
 test("durable worker caches posts and results, exposes no evidence, and reclassifies only changed input",async()=>{
   setup();const db=new CollectorDatabase(":memory:");let calls=0;
   const transport:typeof callGlm=async(input)=>{calls++;return {value:output(input),inputTokens:100,outputTokens:100,requestId:"test"};};

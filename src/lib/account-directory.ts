@@ -1,10 +1,11 @@
 import { validateSource } from "./domain.ts";
+import { SALES_ACCOUNT_SEEDS } from "./sales-account-seeds.ts";
 
 import type { Platform, RecordItem, Source, Store } from "./domain.ts";
 
-export type AccountMatch = { platform: Platform; name: string; stableId: string; url: string | null; aliases: string[]; verifiedOn: string; discovery: string };
-// ponytail: a dated, provider-verified directory for the Demo; replace this lookup with a credentialed server search for live coverage.
-export const ACCOUNT_DIRECTORY: AccountMatch[] = [
+export type AccountMatch = { platform: Platform; name: string; stableId: string; url: string | null; aliases: string[]; verifiedOn: string; discovery: string; salesEvidence?: {postId:string;quote:string} };
+// Dated public identities. Identity-only matches need separate sale-business evidence.
+const LEGACY_DIRECTORY: AccountMatch[] = [
   {
     "platform": "wechat",
     "name": "港房汤姆",
@@ -221,17 +222,22 @@ export const ACCOUNT_DIRECTORY: AccountMatch[] = [
   }
 ];
 
+// Old identity-only matches remain available for audit, but cannot be recommended
+// or added until there is actual sale-business evidence for this exact platform ID.
+export const ACCOUNT_DIRECTORY: AccountMatch[] = [...new Map([...LEGACY_DIRECTORY,...SALES_ACCOUNT_SEEDS].map(a=>[`${a.platform}:${a.stableId}`,a])).values()];
+export const isSalesAccount = (account:AccountMatch) => !!account.salesEvidence?.postId && !!account.salesEvidence.quote.trim();
+
 export function searchAccounts(platform: Platform, query: string) {
   const needle = query.trim().toLocaleLowerCase();
   if (!needle || needle.length > 100) return [];
-  return ACCOUNT_DIRECTORY.filter(a => a.platform === platform && [a.name,a.stableId,...a.aliases].some(v => v.toLocaleLowerCase().includes(needle)));
+  return ACCOUNT_DIRECTORY.filter(a => isSalesAccount(a) && a.platform === platform && [a.name,a.stableId,...a.aliases].some(v => v.toLocaleLowerCase().includes(needle)));
 }
 
 export type DiscoveredAccount = { key: string; platform: Platform; name: string; stableId: string | null; discoveredOn: string; discovery: string; demo: boolean };
 export function discoveredAccounts(records: RecordItem[], sources: Source[]): DiscoveredAccount[] {
   const found = new Map<string,DiscoveredAccount>();
   const put = (a: DiscoveredAccount) => { if (!sources.some(s => s.platform === a.platform && (a.stableId ? s.stableId === a.stableId : s.name === a.name && !s.stableId))) found.set(a.key,a); };
-  for (const a of ACCOUNT_DIRECTORY) put({ key: a.platform+":"+a.stableId, platform:a.platform,name:a.name,stableId:a.stableId,discoveredOn:a.verifiedOn,discovery:a.discovery,demo:false });
+  for (const a of ACCOUNT_DIRECTORY.filter(isSalesAccount)) put({ key: a.platform+":"+a.stableId, platform:a.platform,name:a.name,stableId:a.stableId,discoveredOn:a.verifiedOn,discovery:a.discovery,demo:false });
   put({key:"wechat:relation:港房研究所",platform:"wechat",name:"港房研究所",stableId:null,discoveredOn:"2026-10-02",discovery:"鉴观楼市介绍提及；身份待核验",demo:false});
   for (const r of records) if (!sources.some(s => s.id === r.sourceId)) put({key:r.platform+":"+r.sourceId,platform:r.platform,name:r.sourceName,stableId:null,discoveredOn:r.collectedOn,discovery:"来自新取得的帖子或评论",demo:r.dataset==="demo"});
   return [...found.values()].reverse();
@@ -248,7 +254,7 @@ export function verifiedDiscoveries(records: RecordItem[], sources: Source[], pl
 }
 
 export function addKnownAccount(store: Store, platform: Platform, stableId: string, sourceId: string): { value: Store | null; error: string | null } {
-  const account = ACCOUNT_DIRECTORY.find(a => a.platform===platform && a.stableId===stableId);
+  const account = ACCOUNT_DIRECTORY.find(a => isSalesAccount(a) && a.platform===platform && a.stableId===stableId);
   if (!account) return { value: null, error: "该账号尚未核验，请先查找确认。" };
   const result = validateSource({name:account.name,platform:account.platform,url:account.url ?? "",stableId:account.stableId},store.sources);
   if (!result.value) return { value: null, error: result.error };

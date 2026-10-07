@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-10-07",
+  "business": "Hong Kong property purchase and sales-agent monitoring",
+  "unitTestsPassed": 44,
+  "build": "passed",
+  "lint": "passed",
+  "semanticRegression": {
+    "labelled": 36,
+    "matched": 36,
+    "note": "Authored scenarios, not independent held-out accuracy"
+  },
+  "preserved": {
+    "rawRecords": 239,
+    "visiblePurchaseMessages": 32
+  },
+  "researchCostUsd": 0.22,
+  "excludedDefaultXhsId": "6aaf53aa0000000013003001",
+  "replacementXhsId": "672c5f3c000000001d02c93b",
+  "collectorBudgetChanged": false
+}

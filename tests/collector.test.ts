@@ -12,9 +12,10 @@ import { allowLocalRequest } from "../src/lib/collector/request.ts";
 import { hasPotentialIntent, customerKey, type Platform, type RecordItem, type Source } from "../src/lib/domain.ts";
 import { snapshotIntent } from "../src/lib/intent/engine.ts";
 import { intentContexts } from "../src/lib/intent/context.ts";
+import { SALES_ACCOUNT_SEEDS } from "../src/lib/sales-account-seeds.ts";
 
 function fixture(name:string){return parseLossless(readFileSync(new URL(`./fixtures/${name}.json`,import.meta.url),"utf8"));}
-const source=(platform:Platform):Source=>({id:`source:${platform}`,platform,name:"已核验账号",stableId:platform==="wechat"?"gh_142b55a1382b":"verified",mode:"live",interval:15,paused:false,url:null,discovery:null});
+const source=(platform:Platform):Source=>({id:`source:${platform}`,platform,name:"已核验账号",stableId:SALES_ACCOUNT_SEEDS.find(a=>a.platform===platform)!.stableId,mode:"live",interval:15,paused:false,url:null,discovery:null});
 const post=(platform:Platform):RecordItem=>({id:`${platform}:post`,nativeId:"123",postId:"123",platform,dataset:"live",sourceId:source(platform).id,sourceName:"已核验账号",kind:"post",authorName:"已核验账号",authorId:"verified",text:"香港看房",postTitle:"香港置业房源",url:"https://mp.weixin.qq.com/s?__biz=stable&mid=123&idx=1",publishedAt:null,collectedOn:"2026-10-03",mediaPending:false,imageCount:0,parentId:null});
 const task=(platform:Platform,kind:Task["kind"]="comments"):Task=>taskForProbe({key:`test:${platform}:${kind}`,platform,kind,sourceId:source(platform).id,params:{},post:post(platform)});
 

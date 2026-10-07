@@ -8,6 +8,12 @@ export type PostFacts={id:string;category:"listing"|"education"|"news"|"rental"|
 // Conservative evidence guards only defer unsupported conclusions. They never create
 // a positive lead, replace semantic classification, or assign a numerical score.
 export function guardedAssessment(a:Assessment,c:IntentContext):Assessment {
+  if(a.decision==="positive"&&a.reason==="property_enquiry"&&c.target.kind!=="post"&&c.post){
+    const listing=c.post.title+"\n"+c.post.text;
+    const mixed=/租售均可|租售皆可|可租可售/.test(listing)||(/售价|售價|放售|出售|for sale/i.test(listing)&&/月租|租金|放租|出租|for rent/i.test(listing));
+    const priceOnly=/^(?:多少[钱錢]?|[几幾][钱錢]|价格|價錢|how much)[?？!！。\s]*$/iu.test(c.target.text.trim());
+    if(mixed&&priceOnly)return {...a,decision:"needs_context",reason:"insufficient_context",needs:["评论者询问购买价格还是租金"]};
+  }
   if(a.decision==="negative"&&a.reason==="agent_offer"&&c.target.kind!=="post"&&c.target.text.trim().length<=8){
     return {...a,decision:"needs_context",reason:"insufficient_context",needs:["评论者的咨询对象及角色"]};
   }
