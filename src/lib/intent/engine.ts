@@ -4,7 +4,7 @@ import { INTENT_VERSION, type IntentDecision } from "../intent-policy.ts";
 import { CollectorDatabase } from "../collector/database.ts";
 import { monitorRecords } from "../collector/records.ts";
 import { intentContexts, type IntentContext } from "./context.ts";
-import { callGlm, glmConfig, modelInput, SYSTEM_PROMPT, validateModelOutput, type Assessment, type PostFacts } from "./model.ts";
+import { callGlm, glmConfig, guardedAssessment, modelInput, SYSTEM_PROMPT, validateModelOutput, type Assessment, type PostFacts } from "./model.ts";
 
 function tables(db:CollectorDatabase){db.db.exec(`
   CREATE TABLE IF NOT EXISTS intent_results(record_id TEXT NOT NULL,signature TEXT NOT NULL,body TEXT,created TEXT NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,error TEXT,retry_at TEXT NOT NULL,PRIMARY KEY(record_id,signature));
@@ -27,7 +27,7 @@ export function snapshotIntent(db:CollectorDatabase,records:RecordItem[]):Record
   const contexts=intentContexts(records,model);
   return records.map(r=>{
     const c=contexts.get(r.id)!,row=result(db,c);
-    const decision:IntentDecision|"pending"=row?.body?(JSON.parse(String(row.body)) as Assessment).decision:"pending";
+    const decision:IntentDecision|"pending"=row?.body?guardedAssessment(JSON.parse(String(row.body)) as Assessment,c).decision:"pending";
     // Keep backend evidence and model credentials outside the public snapshot.
     return {...r,intentVersion:INTENT_VERSION,intentDecision:r.dataset==="demo"?"negative":decision};
   });
@@ -36,7 +36,8 @@ export function intentStatus(db:CollectorDatabase){
   tables(db);
   return {version:INTENT_VERSION,model:process.env.INTENT_MODEL||process.env.LLM_MODEL||null,notice:db.get("intentNotice")||null,
     calls:Number(db.db.prepare("SELECT COUNT(*) AS n FROM intent_calls").get()?.n),
-    spentCny:Number(db.db.prepare("SELECT COALESCE(SUM(COALESCE(charged_micro,reserved_micro)),0) AS n FROM intent_calls").get()?.n)/1e6};
+    budgetUsedCny:Number(db.db.prepare("SELECT COALESCE(SUM(COALESCE(charged_micro,reserved_micro)),0) AS n FROM intent_calls").get()?.n)/1e6,
+    costBasis:"list-price estimate/reservation, not provider billing; Coding endpoint consumes plan quota"};
 }
 
 export function retryFailedIntent(db:CollectorDatabase){
@@ -64,11 +65,13 @@ export async function runIntent(db:CollectorDatabase,records=monitorRecords(db),
     });
     db.set("intentNotice","");
     while(work.length&&calls<maxCalls){
-      const batch:IntentContext[]=[];let size=0;
+      const batch:IntentContext[]=[];
       while(work.length&&batch.length<8){
-        const c=work[0],bytes=Buffer.byteLength(JSON.stringify(c));
-        if(batch.length&&size+bytes>65000)break;
-        work.shift();batch.push(c);size+=bytes;
+        const c=work[0];
+        // Shared original posts are transmitted once, rather than counted once per comment.
+        const bytes=Buffer.byteLength(JSON.stringify(modelInput([...batch,c],new Map())));
+        if(batch.length&&bytes>65000)break;
+        work.shift();batch.push(c);
       }
       const cached=new Map<string,PostFacts>();
       for(const c of batch)if(c.post&&c.postSignature){const row=db.db.prepare("SELECT body FROM intent_posts WHERE signature=?").get(c.postSignature);if(row)cached.set(c.post.id,JSON.parse(String(row.body)));}
@@ -86,10 +89,11 @@ export async function runIntent(db:CollectorDatabase,records=monitorRecords(db),
       try{
         const reply=await transport(input,config);
         db.db.prepare("UPDATE intent_calls SET charged_micro=?,input_tokens=?,output_tokens=?,provider_id=? WHERE id=?").run(Math.ceil(reply.inputTokens*prices.input+reply.outputTokens*prices.output),reply.inputTokens,reply.outputTokens,reply.requestId,id);
-        const validated=validateModelOutput(reply.value,batch,cached);
+        const validated=validateModelOutput(reply.value,batch,cached,true);
         db.db.exec("BEGIN IMMEDIATE");
         try{
           for(const a of validated.assessments){const c=contexts.get(a.id)!;db.db.prepare("UPDATE intent_results SET body=?,error=NULL,created=? WHERE record_id=? AND signature=?").run(JSON.stringify(a),new Date().toISOString(),a.id,c.signature);classified++;}
+          for(const e of validated.errors){const c=contexts.get(e.id)!;db.db.prepare("UPDATE intent_results SET error=? WHERE record_id=? AND signature=?").run(e.message,e.id,c.signature);}
           for(const p of validated.posts){const c=batch.find(c=>c.post?.id===p.id)!;db.db.prepare("INSERT OR REPLACE INTO intent_posts VALUES(?,?)").run(c.postSignature!,JSON.stringify(p));}
           db.db.exec("COMMIT");
         }catch(e){db.db.exec("ROLLBACK");throw e;}

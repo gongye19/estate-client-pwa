@@ -23,7 +23,7 @@ try{
     const r=byId.get(label.id)!;const prediction=r.intentDecision;
     if(prediction==="pending")pending++;
     if(prediction==="needs_context")abstained++;
-    else if(prediction===label.decision)correct++;
+    if(prediction===label.decision)correct++;
     if(prediction!==label.decision)mismatches.push({id:r.id,text:r.text,expected:label.decision,actual:prediction});
     if(label.decision!=="needs_context"){
       if(label.decision==="positive"){if(prediction==="positive")tp++;else fn++;}

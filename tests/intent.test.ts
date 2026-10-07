@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {CollectorDatabase} from "../src/lib/collector/database.ts";
 import {intentContexts} from "../src/lib/intent/context.ts";
 import {runIntent,snapshotIntent,intentStatus,retryFailedIntent} from "../src/lib/intent/engine.ts";
-import {callGlm,glmConfig,modelInput,validateModelOutput,type PostFacts} from "../src/lib/intent/model.ts";
+import {callGlm,glmConfig,guardedAssessment,modelInput,validateModelOutput,type Assessment,type PostFacts} from "../src/lib/intent/model.ts";
 import {DEFAULT_STORE,hasPotentialIntent,savedMessages,type RecordItem} from "../src/lib/domain.ts";
 import {INTENT_VERSION} from "../src/lib/intent-policy.ts";
 
@@ -33,6 +33,37 @@ test("schema rejects hallucinated quotes, another speaker's demand, duplicate ID
   assert.throws(()=>validateModelOutput({...good,results:[{...good.results[0],decision:"needs_context",reason:"insufficient_context",needs:[]}]},cs,new Map()),/状态/);
   assert.throws(()=>validateModelOutput({...good,posts:[]},cs,new Map()),/帖子/);
 });
+test("batch validation isolates invalid rows and anchors whitespace-only quotes to the exact source",()=>{
+  const spaced={...comment,text:"我想\u00a0下周睇楼"};const other={...comment,id:"other",nativeId:"other",authorId:"other",text:"我要买两房"};
+  const contexts=intentContexts([post,spaced,other],"glm-5.2");const cs=[contexts.get("comment")!,contexts.get("other")!];const good=output(modelInput(cs,new Map()));
+  good.results[0].evidence[0].quote="我想 下周睇楼";good.results[1].evidence[0].quote="我要买三房";
+  const checked=validateModelOutput({...good,posts:[]},cs,new Map(),true);
+  assert.equal(checked.assessments.length,1);assert.equal(checked.assessments[0].evidence[0].quote,spaced.text);assert.equal(checked.errors[0].id,"other");
+  assert.equal(checked.posts.length,0,"Missing optional cache facts never invent a post summary");
+  assert.equal(validateModelOutput({results:[good.results[0]]},[cs[0]],new Map(),true).assessments.length,1,"Absent optional post cache does not discard an evidenced classification");
+  assert.throws(()=>validateModelOutput({...good,results:[good.results[0],{...good.results[1],id:"comment"}]},cs,new Map()),/混淆/);
+});
+test("a post author's own title is valid demand evidence, but a commenter cannot borrow that title",()=>{
+  const request={...post,text:"#香港买房",postTitle:"预算2000万在香港买房，求推荐"};
+  const target=intentContexts([request],"glm-5.2").get("post")!;
+  const value={posts:[{id:"post",category:"buyer_request",subject:"求购",current_listing:null}],results:[{id:"post",decision:"positive",reason:"buyer_request",evidence:[{source_id:"post",quote:request.postTitle}],needs:[]}]};
+  assert.equal(validateModelOutput(value,[target],new Map()).assessments[0].decision,"positive");
+  const reply={...comment,text:"好看",postTitle:request.postTitle};const c=intentContexts([request,reply],"glm-5.2").get("comment")!;
+  assert.throws(()=>validateModelOutput({...value,results:[{...value.results[0],id:"comment",evidence:[{source_id:"comment",quote:request.postTitle}]}]},[c],new Map()),/本人/);
+});
+test("missing preview cannot establish a current need from past-only evidence, and vague short replies do not prove an agent role",()=>{
+  const history={...post,text:"去年开始看房，预算有限",postTitle:"买房小记",mediaPending:true};
+  const c=intentContexts([history],"glm-5.2").get("post")!;
+  const a:Assessment={id:"post",decision:"positive",reason:"buyer_request",evidence:[{source_id:"post",quote:history.text}],needs:[]};
+  assert.equal(guardedAssessment(a,c).decision,"needs_context");
+  const active=intentContexts([{...history,text:"去年买过，现在准备再买两房"}],"glm-5.2").get("post")!;
+  assert.equal(guardedAssessment(a,active).decision,"positive");
+  assert.equal(guardedAssessment(a,{...c,target:{...c.target,incomplete:false}}).decision,"positive");
+  const titleOnly=intentContexts([{...history,text:"#买房[话题]# #香港买房[话题]#",postTitle:"预算2000万求推荐"}],"glm-5.2").get("post")!;
+  assert.equal(guardedAssessment(a,titleOnly).decision,"needs_context","A title with no acquired media body cannot distinguish an actual buyer from promotional content");
+  const reply=intentContexts([post,{...comment,text:"想咨询"}],"glm-5.2").get("comment")!;
+  assert.equal(guardedAssessment({...a,id:"comment",decision:"negative",reason:"agent_offer"},reply).decision,"needs_context");
+});
 test("server model decisions override old rules and local tags; pending and old-version rows never leak into feed or favorites",()=>{
   const positive={...comment,text:"私信我，想下周睇楼",intentVersion:INTENT_VERSION,intentDecision:"positive" as const};
   const negative={...comment,intentVersion:INTENT_VERSION,intentDecision:"negative" as const};
@@ -51,7 +82,7 @@ test("durable worker caches posts and results, exposes no evidence, and reclassi
     const changed=[post,{...comment,text:"可以看房吗？"}];assert.equal(snapshotIntent(db,changed)[1].intentDecision,"pending");
     const c=intentContexts(changed,"glm-5.2").get("comment")!;const cached=JSON.parse(String(db.db.prepare("SELECT body FROM intent_posts WHERE signature=?").get(c.postSignature!)?.body)) as PostFacts;
     assert.equal(modelInput([c],new Map([[post.id,cached]])).posts[0].cached_facts?.category,"listing");
-    await runIntent(db,changed,transport);assert.equal(calls,2);assert.equal(intentStatus(db).spentCny,.0072);
+    await runIntent(db,changed,transport);assert.equal(calls,2);assert.equal(intentStatus(db).budgetUsedCny,.0072);
     assert.equal(snapshotIntent(db,[{...post,text:"改成租赁房源"},changed[1]])[1].intentDecision,"pending");
   }finally{db.close();}
 });
@@ -64,7 +95,7 @@ test("invalid provider output, request failures, exhausted budgets and concurren
     db.set("intentLease","");await runIntent(db,[post,comment],fail);assert.equal(calls,1);assert.equal(snapshotIntent(db,[post,comment])[1].intentDecision,"pending");
     await runIntent(db,[post,comment],fail);assert.equal(calls,1,"Backoff survives repeated refreshes");
     await runIntent(db,[post,{...comment,id:"another-new-record"}],fail);assert.equal(calls,1,"Provider failure backs off the whole queue, not just one batch");
-    assert.ok(intentStatus(db).spentCny>0,"Uncertain bill stays reserved");
+    assert.ok(intentStatus(db).budgetUsedCny>0,"Uncertain bill stays reserved");
     assert.equal(retryFailedIntent(db),2);assert.equal(snapshotIntent(db,[post,comment])[1].intentDecision,"pending");
     process.env.INTENT_TOTAL_CNY="0.001";const other={...comment,id:"new"};await runIntent(db,[post,other],fail);assert.equal(calls,1);assert.match(intentStatus(db).notice!,/预算/);
     delete process.env.INTENT_TOTAL_CNY;
@@ -75,15 +106,16 @@ test("context insufficiency is cached until new evidence arrives, not repeatedly
   const transport:typeof callGlm=async(input)=>{calls++;return {value:{...output(input),results:input.targets.map(t=>({id:t.target.id,decision:"needs_context",reason:"insufficient_context",evidence:[],needs:["post_text"]}))},inputTokens:100,outputTokens:100,requestId:null};};
   try{await runIntent(db,[comment],transport);assert.equal(snapshotIntent(db,[comment])[0].intentDecision,"needs_context");await runIntent(db,[comment],transport);assert.equal(calls,1);assert.equal(snapshotIntent(db,[post,comment])[1].intentDecision,"pending");}finally{db.close();}
 });
-test("GLM adapter rejects coding endpoints, truncated outputs and missing usage; malformed JSON retains charged usage",async()=>{
-  assert.throws(()=>glmConfig({INTENT_API_KEY:"secret",INTENT_MODEL:"glm-5.2",INTENT_BASE_URL:"https://open.bigmodel.cn/api/coding/paas/v4"}),/普通/);
+test("GLM adapter supports the selected Coding endpoint, rejects insecure URLs and incomplete output, and preserves usage",async()=>{
+  assert.equal(glmConfig({INTENT_API_KEY:"secret",INTENT_MODEL:"glm-5.2",INTENT_BASE_URL:"https://open.bigmodel.cn/api/coding/paas/v4"})?.url,"https://open.bigmodel.cn/api/coding/paas/v4/chat/completions");
+  assert.throws(()=>glmConfig({INTENT_API_KEY:"secret",INTENT_MODEL:"glm-5.2",INTENT_BASE_URL:"http://example.com"}),/HTTPS/);
   const config={key:"test",model:"glm-5.2",url:"https://open.bigmodel.cn/api/paas/v4/chat/completions"};const input=modelInput([],new Map());
   const fake=(body:unknown)=>async()=>new Response(JSON.stringify(body),{status:200,headers:{"Content-Type":"application/json"}});
   await assert.rejects(callGlm(input,config,fake({choices:[{finish_reason:"length",message:{content:"{}"}}]}) as typeof fetch),/完整/);
   await assert.rejects(callGlm(input,config,fake({choices:[{finish_reason:"stop",message:{content:"{}"}}]}) as typeof fetch),/用量/);
   const malformed=await callGlm(input,config,fake({choices:[{finish_reason:"stop",message:{content:"not JSON",reasoning_content:"discard me"}}],usage:{prompt_tokens:10,completion_tokens:20}}) as typeof fetch);
   assert.equal(malformed.value,null);assert.equal(malformed.inputTokens,10);assert.equal("reasoning_content" in malformed,false);
-  await assert.rejects(callGlm(input,config,(async()=>new Response(JSON.stringify({error:{code:"1113",message:"provider message must not enter logs"}}),{status:429})) as typeof fetch),/余额不足（1113）/);
+  await assert.rejects(callGlm(input,config,(async()=>new Response(JSON.stringify({error:{code:"1113",message:"provider message must not enter logs"}}),{status:429})) as typeof fetch),/额度不足（1113）/);
 });
 test("partial post refresh cannot overwrite previously collected full body",()=>{
   const db=new CollectorDatabase(":memory:");try{db.putRecords([post]);db.putRecords([{...post,text:"摘要",textSource:"summary",mediaPending:true}]);assert.equal(db.records()[0].text,post.text);assert.equal(db.records()[0].mediaPending,false);}finally{db.close();}

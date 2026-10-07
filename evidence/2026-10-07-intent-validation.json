@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-07T06:56:05.215Z",
+  "version": "purchase-context-v2",
+  "model": "glm-5.2",
+  "selectedEndpoint": "https://open.bigmodel.cn/api/coding/paas/v4",
+  "records": 239,
+  "comments": 117,
+  "counts": {
+    "negative": 195,
+    "positive": 32,
+    "needs_context": 12
+  },
+  "visibleByKind": {
+    "comments": 25,
+    "posts": 7
+  },
+  "regression": {
+    "labelled": 28,
+    "correct": 28,
+    "labelSource": "Authored regression scenarios; not independent held-out accuracy"
+  },
+  "realReview": {
+    "labelled": 117,
+    "labelSource": "Provisional agent review, not independent customer-confirmed labels",
+    "clearPositiveRetained": 24,
+    "remainingShortReplyDisagreements": 5
+  },
+  "checks": {
+    "automatedTests": 39,
+    "typescript": true,
+    "lint": true,
+    "productionBuild": true,
+    "browserInlineDetails": true,
+    "browserFavorites": true,
+    "browserErrors": 0,
+    "modelCallsOnGet": 0
+  },
+  "deployment": "Prepared; production success is checked after push"
+}

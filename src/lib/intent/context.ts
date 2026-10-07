@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { customerKey, type RecordItem } from "../domain.ts";
 import { INTENT_VERSION } from "../intent-policy.ts";
+import { SYSTEM_PROMPT } from "./model.ts";
 
 export type Document = { id:string; kind:RecordItem["kind"]; authorKey:string; text:string; title:string; publishedAt:string|null; incomplete:boolean; truncated:boolean; textSource:string };
 export type IntentContext = { target:Document; platform:string; post:Document|null; parents:Document[]; ownEarlier:Document[]; missing:string[]; signature:string; postSignature:string|null };
@@ -11,6 +12,7 @@ function document(r:RecordItem):Document {
 }
 
 export function intentContexts(records:RecordItem[], model:string):Map<string,IntentContext> {
+  const policyHash=hash(SYSTEM_PROMPT);
   const threads=new Map<string,RecordItem[]>();
   // Discovery and account monitoring can retrieve the same platform post with different source IDs.
   const key=(r:RecordItem)=>JSON.stringify([r.dataset==="demo"?"demo":"real",r.platform,r.postId]);
@@ -42,7 +44,7 @@ export function intentContexts(records:RecordItem[], model:string):Map<string,In
     // must never inherit a purchase label just because this person previously enquired.
     const ownEarlier=r.authorId&&r.publishedAt?thread.filter(x=>x.id!==r.id&&x.publishedAt&&x.publishedAt<r.publishedAt!&&customerKey(x)===customerKey(r)).sort((a,b)=>b.publishedAt!.localeCompare(a.publishedAt!)||a.id.localeCompare(b.id)).slice(0,3).reverse().map(document):[];
     const evidence={target,platform:r.platform,post,parents,ownEarlier,missing:[...new Set(missing)]};
-    result.set(r.id,{...evidence,signature:hash({version:INTENT_VERSION,model,...evidence}),postSignature:post?hash({version:INTENT_VERSION,model,platform:r.platform,post}):null});
+    result.set(r.id,{...evidence,signature:hash({version:INTENT_VERSION,policyHash,model,...evidence}),postSignature:post?hash({version:INTENT_VERSION,policyHash,model,platform:r.platform,post}):null});
   }
   return result;
 }
