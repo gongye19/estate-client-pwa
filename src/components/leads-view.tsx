@@ -57,10 +57,10 @@ export function LeadsView() {
             <ItemContent className="feed-card-content">
               <button className="feed-row-trigger" onClick={()=>openMessage(r)} aria-label={`${expanded ? "收起" : "展开"} ${r.authorName || "昵称未提供"} 的消息`} aria-expanded={expanded} aria-controls={detailsId}>
                 <span className="message-read-dot" data-read={store.readMessages.includes(r.id)} role="img" aria-label={store.readMessages.includes(r.id) ? "已读" : "未读"} title={store.readMessages.includes(r.id) ? "已读" : "未读"} />
-                <span className="feed-row-preview"><span className="feed-row-heading"><span className="feed-author">{r.authorName || "昵称未提供"}</span><PlatformMark platform={r.platform} /><time className="mobile-message-time" dateTime={r.publishedAt ?? undefined} title="发布时间（香港时间）">{r.publishedAt?formatTime(r.publishedAt):"—"}</time></span><span className="feed-text"><span>{r.kind==="post"&&!r.text.startsWith(r.postTitle)?`${r.postTitle}\n${r.text}`:r.text}</span></span></span>
+                <span className="feed-row-preview"><span className="feed-text"><span>{r.kind==="post"&&!r.text.startsWith(r.postTitle)?`${r.postTitle}\n${r.text}`:r.text}</span></span><span className="feed-row-heading"><span className="feed-author">{r.authorName || "昵称未提供"}</span><span className="metadata-separator" aria-hidden="true">·</span><PlatformMark platform={r.platform} /><time className="message-published-time" dateTime={r.publishedAt ?? undefined} title="发布时间（香港时间）">{r.publishedAt?formatTime(r.publishedAt):"—"}</time></span></span>
               </button>
             </ItemContent>
-            <div className="feed-row-actions"><time className="message-time" dateTime={r.publishedAt ?? undefined} title={r.publishedAt?"发布时间（香港时间）":"发布时间未提供"}>{r.publishedAt?formatTime(r.publishedAt):"—"}</time>{star(r)}</div>
+            <div className="feed-row-actions"><time className="message-time" dateTime={r.publishedAt ?? undefined} title="发布时间（香港时间）">{r.publishedAt?formatTime(r.publishedAt):"—"}</time>{star(r)}</div>
           </Item>
           <div id={detailsId} hidden={!expanded}>{expanded && <RecordDetail record={r} />}</div>
         </div></div></div>;

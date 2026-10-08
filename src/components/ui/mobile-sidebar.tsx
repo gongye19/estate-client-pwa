@@ -14,7 +14,7 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
     if(!open)return;
     const node=panel.current;if(!node)return;
     const previousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
-    const background=Array.from(document.querySelectorAll<HTMLElement>('[data-slot="sidebar-inset"],.skip-link,.sidebar-swipe-edge'));
+    const background=Array.from(document.querySelectorAll<HTMLElement>('[data-slot="sidebar-inset"],.skip-link,.sidebar-swipe-edge,.mobile-workspace-nav'));
     const priorInert=background.map(element=>element.inert);
     background.forEach(element=>{element.inert=true;});
     // Keep document layout/scroll layers stable throughout a drag. Lock input
