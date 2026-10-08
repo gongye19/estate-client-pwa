@@ -251,6 +251,11 @@
   .sidebar-swipe-edge { top: var(--workspace-toolbar-height); bottom: calc(88px + env(safe-area-inset-bottom)); }
   .sidebar-swipe-edge > span { background: #98afd0; }
   .sidebar-swipe-panel { box-shadow: 12px 0 40px #233f5a18; }
+  .account-sidebar-close { margin-left: auto; flex-shrink: 0; min-width: 44px; min-height: 44px; }
+  .account-access-state { display: flex; align-items: center; gap: 12px; padding: 16px 12px; border: 1px solid #e1e7f0; border-radius: 12px; background: #fff; }
+  .account-access-state > svg { width: 20px; height: 20px; flex-shrink: 0; color: #52779f; }
+  .account-access-state strong { display: block; color: #24364e; font-size: 14px; font-weight: 600; }
+  .account-access-state p { margin: 4px 0 0; color: #7b8b9d; font-size: 11px; }
   [data-slot="sidebar-menu-button"] { min-height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { .feed-message { transition: none; } }

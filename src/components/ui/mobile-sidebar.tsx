@@ -4,7 +4,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "cn";
 
-/** One persistent surface owns preview, dragging and the open navigation. */
+/** One persistent surface owns preview, dragging and the account drawer. */
 export function MobileSidebar({open,onOpenChange,children,className,side="left",...props}:React.ComponentProps<"div">&{
   open:boolean; onOpenChange:(open:boolean)=>void; side?:"left"|"right";
 }) {
@@ -58,7 +58,7 @@ export function MobileSidebar({open,onOpenChange,children,className,side="left",
     <div className="sidebar-swipe-overlay" data-open={open} aria-hidden="true" onClick={()=>onOpenChange(false)} />
     <div {...props} ref={panel} className={cn("sidebar-swipe-panel sidebar-swipe-dialog bg-sidebar text-sidebar-foreground",className)} data-mobile="true" data-sidebar="sidebar" data-slot="sidebar" data-side={side} data-open={open}
       role="dialog" aria-modal={open||undefined} aria-labelledby={title} aria-describedby={description} aria-hidden={!open} inert={!open} tabIndex={-1}>
-      <div className="sr-only"><h2 id={title}>工作区导航</h2><p id={description}>选择消息看板、收藏夹或监控账号。</p></div>
+      <div className="sr-only"><h2 id={title}>账户与工作区</h2><p id={description}>查看当前访问状态和工作区信息。</p></div>
       <div className="flex h-full w-full flex-col">{children}</div>
     </div>
   </>,document.body);

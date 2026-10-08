@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import { Building2, Inbox, Star, Radio, AlertCircle, ChevronRight, LogOut } from "lucide-react";
+import { Building2, Inbox, Star, Radio, AlertCircle, ChevronRight, LogOut, ShieldCheck, X } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -37,17 +37,26 @@ function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) 
   return (
     <>
       <a href="#main-content" className="skip-link">跳到主内容</a>
-      {isMobile&&<button type="button" className="sidebar-swipe-edge" data-open={openMobile} aria-label="打开导航，向右滑动" aria-expanded={openMobile} tabIndex={openMobile?-1:0} onClick={()=>setOpenMobile(true)}><span aria-hidden="true" /></button>}
+      {isMobile&&<button type="button" className="sidebar-swipe-edge" data-open={openMobile} aria-label="打开账户栏，向右滑动" aria-expanded={openMobile} tabIndex={openMobile?-1:0} onClick={()=>setOpenMobile(true)}><span aria-hidden="true" /></button>}
       {isMobile&&<nav className="mobile-workspace-nav" aria-label="手机工作区">
-        {[{href:"/leads",title:"消息",icon:Inbox},{href:"/favorites",title:"收藏",icon:Star},{href:"/sources",title:"账号",icon:Radio}].map(item=><WorkspaceLink key={item.href} href={item.href} aria-current={pathname===item.href?"page":undefined} onNavigate={()=>setOpenMobile(false)}><span className="mobile-nav-icon"><item.icon aria-hidden="true"/>{item.href==="/leads"&&unread>0&&<span className="mobile-nav-unread" aria-label={`${unread} 条未读消息`}>{unread>99?"99+":unread}</span>}</span><span>{item.title}</span></WorkspaceLink>)}
+        {[{href:"/leads",title:"消息",icon:Inbox},{href:"/favorites",title:"收藏",icon:Star},{href:"/sources",title:"监控",icon:Radio}].map(item=><WorkspaceLink key={item.href} href={item.href} aria-current={pathname===item.href?"page":undefined} onNavigate={()=>setOpenMobile(false)}><span className="mobile-nav-icon"><item.icon aria-hidden="true"/>{item.href==="/leads"&&unread>0&&<span className="mobile-nav-unread" aria-label={`${unread} 条未读消息`}>{unread>99?"99+":unread}</span>}</span><span>{item.title}</span></WorkspaceLink>)}
       </nav>}
         <Sidebar collapsible="icon">
           <SidebarHeader className="workspace-header">
             <span className="workspace-mark" aria-hidden="true"><Building2 /></span>
-            <div className="workspace-identity group-data-[collapsible=icon]:hidden"><span className="workspace-name">港房线索</span><span className="workspace-caption">香港置业工作台</span></div>
+            <div className="workspace-identity group-data-[collapsible=icon]:hidden"><span className="workspace-name">港房线索</span><span className="workspace-caption">{isMobile ? "账户与工作区" : "香港置业工作台"}</span></div>
+            {isMobile&&<Button variant="ghost" size="icon-sm" className="account-sidebar-close" aria-label="关闭账户栏" onClick={()=>setOpenMobile(false)}><X aria-hidden="true" /></Button>}
           </SidebarHeader>
           <SidebarContent>
-            <SidebarGroup>
+            {isMobile ? <SidebarGroup>
+              <SidebarGroupLabel>访问状态</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <div className="account-access-state">
+                  <ShieldCheck aria-hidden="true" />
+                  <div><strong>{protectedWorkspace ? "工作区已解锁" : "公开访问"}</strong><p>{protectedWorkspace ? "已通过访问密码验证" : "当前工作区无需登录"}</p></div>
+                </div>
+              </SidebarGroupContent>
+            </SidebarGroup> : <SidebarGroup>
               <SidebarGroupLabel>工作空间</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -60,7 +69,7 @@ function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) 
                   ))}
                 </SidebarMenu>
               </SidebarGroupContent>
-            </SidebarGroup>
+            </SidebarGroup>}
           </SidebarContent>
           <SidebarFooter className="workspace-footer"><span className="workspace-scope group-data-[collapsible=icon]:hidden">香港 · 售房业务</span>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
         </Sidebar>
