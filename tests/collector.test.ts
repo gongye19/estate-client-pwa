@@ -88,7 +88,7 @@ test("Actual provider shapes preserve long IDs, user handles, parents and comple
   assert.equal(dy.records.length,4,"A nested search array is not mistaken for empty results");
   assert.equal(dy.records[0].nativeId,"7691917332016401705");
   const xhs=normalizePage(task("xhs","detail"),fixture("xhs-detail"),source("xhs"));
-  assert.ok(hasPotentialIntent(xhs.records[0]),"Full-text buyer posts can enter the feed after detail retrieval");
+  assert.ok(hasPotentialIntent(xhs.records[0]),"Full-text buyer posts can be classified after detail retrieval; inbox scope is separate");
   assert.equal(xhs.records[0].publishedAt,"2026-09-27T05:34:08.000Z");
   const channels=normalizePage(task("channels","detail"),fixture("channels-detail"),source("channels"));
   assert.equal(channels.records[0].nativeId,"15024090323863079019");

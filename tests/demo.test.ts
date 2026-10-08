@@ -27,7 +27,7 @@ test("Demo preserves evidence and customer analysis; integration preparation enf
   assert.equal(customerKey(realMountain[0]),customerKey(realMountain[1]), "Verified OpenID connects this customer across two posts");
   assert.notEqual(customerKey(realMountain[0]),customerKey({...realMountain[0],authorIdScope:"wechat-mp:another-account"}), "OpenID is scoped to its Official Account");
   assert.equal(new Set(records.map(r => r.id)).size,37);
-  const edge = {...DEMO_RECORDS[0],id:"midnight",publishedAt:"2026-10-01T16:00:00.000Z"};
+  const edge = {...DEMO_RECORDS[0],id:"midnight",kind:"comment" as const,publishedAt:"2026-10-01T16:00:00.000Z"};
   const before = {...edge,id:"before",publishedAt:"2026-10-01T15:59:59.000Z"};
   const unknown = {...edge,id:"undated",publishedAt:null};
   const opts = {platform:"all",from:"2026-10-02",to:"2026-10-02",order:"desc" as const,saved:false};
@@ -232,7 +232,7 @@ test("Joint judgment includes the original post and parent without mixing identi
 
 
 test("Message stream follows arrival order while customer scores keep their full evidence", () => {
-  const first = {...DEMO_RECORDS[0],id:"first",text:"想买香港房子，预算700万，下周看将军澳两房",publishedAt:"2026-10-02T10:00:00.000Z"};
+  const first = {...DEMO_RECORDS[0],id:"first",kind:"comment" as const,text:"想买香港房子，预算700万，下周看将军澳两房",publishedAt:"2026-10-02T10:00:00.000Z"};
   const late = {...first,id:"late",text:"请问预算 700 万能买将军澳两房吗？",publishedAt:"2026-10-01T10:00:00.000Z"};
   const options = {platform:"all",from:"",to:"",order:"desc" as const,saved:false};
   assert.deepEqual(filterMessageFeed([first,late],DEFAULT_STORE,options).map(r=>r.id),["late","first"],"A newly received older comment still enters at the top");

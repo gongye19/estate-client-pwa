@@ -160,11 +160,15 @@ export function markMessageRead(store: Store, id: string): Store {
   return store.readMessages.includes(id) ? store : { ...store, readMessages: [...store.readMessages, id] };
 }
 
+function isCommentMessage(record: RecordItem): boolean {
+  return record.kind === "comment" || record.kind === "reply";
+}
+
 export function savedMessages(records: RecordItem[], store: Store): RecordItem[] {
   const byId = new Map(records.map(record => [record.id, record]));
   return [...new Set(store.favorites)].reverse().flatMap(id => {
     const record = byId.get(id);
-    return record && (record.intentVersion===undefined || hasPotentialIntent(record)) ? [record] : [];
+    return record && isCommentMessage(record) && (record.intentVersion===undefined || hasPotentialIntent(record)) ? [record] : [];
   });
 }
 
@@ -270,7 +274,8 @@ export function latestFirst(records: RecordItem[]) {
 
 export function filterMessages(records: RecordItem[], store: Store, options: { platform: string; from: string; to: string; order: "asc" | "desc"; saved: boolean }) {
   const filtered = records.filter(r => {
-    if (!hasPotentialIntent(r,store.tags)) return false;
+    // Posts remain available to the classifier and source details, but are not inbox messages.
+    if (!isCommentMessage(r) || !hasPotentialIntent(r,store.tags)) return false;
     if (options.platform !== "all" && r.platform !== options.platform) return false;
     if (options.saved && !store.favorites.includes(r.id)) return false;
     const day = r.publishedAt ? new Date(new Date(r.publishedAt).getTime()+8*60*60*1000).toISOString().slice(0,10) : null;

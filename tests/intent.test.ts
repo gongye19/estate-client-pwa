@@ -4,7 +4,7 @@ import {CollectorDatabase} from "../src/lib/collector/database.ts";
 import {intentContexts} from "../src/lib/intent/context.ts";
 import {runIntent,snapshotIntent,intentStatus,retryFailedIntent} from "../src/lib/intent/engine.ts";
 import {callGlm,glmConfig,guardedAssessment,modelInput,validateModelOutput,type Assessment,type PostFacts} from "../src/lib/intent/model.ts";
-import {DEFAULT_STORE,hasPotentialIntent,savedMessages,type RecordItem} from "../src/lib/domain.ts";
+import {DEFAULT_STORE,filterMessages,filterMessageFeed,hasPotentialIntent,savedMessages,type RecordItem} from "../src/lib/domain.ts";
 import {INTENT_VERSION} from "../src/lib/intent-policy.ts";
 
 const post:RecordItem={id:"post",nativeId:"p",platform:"xhs",dataset:"live",kind:"post",sourceId:"discovery:xhs",sourceName:"楼盘",postId:"p",parentId:null,authorName:"楼主",authorId:"agent",text:"香港两房现楼出售，欢迎咨询价格",postTitle:"香港楼盘",textSource:"body",url:null,publishedAt:"2026-10-01T00:00:00Z",collectedOn:"2026-10-06",mediaPending:false,imageCount:0};
@@ -71,6 +71,30 @@ test("server model decisions override old rules and local tags; pending and old-
   for(const r of [negative,{...negative,intentDecision:"pending" as const},{...positive,intentVersion:"older"}])assert.equal(hasPotentialIntent(r,{comment:"purchase"}),false);
   assert.equal(savedMessages([negative],{...DEFAULT_STORE,favorites:["comment"]}).length,0);
   assert.equal(savedMessages([positive],{...DEFAULT_STORE,favorites:["comment"]}).length,1);
+});
+test("inbox and favorites show only positive comments and replies while keeping post context",()=>{
+  const positivePost={...post,intentVersion:INTENT_VERSION,intentDecision:"positive" as const};
+  const positiveComment={...comment,intentVersion:INTENT_VERSION,intentDecision:"positive" as const};
+  const positiveReply={...positiveComment,id:"reply",nativeId:"r",kind:"reply" as const,parentId:"c",text:"下周可以约看吗？",publishedAt:"2026-10-03T00:00:00Z"};
+  const negative={...positiveComment,id:"negative",intentDecision:"negative" as const};
+  const rows=[positivePost,positiveComment,negative,positiveReply];
+  const before=structuredClone(rows);
+  const store={...DEFAULT_STORE,favorites:rows.map(r=>r.id),readMessages:[positiveComment.id]};
+  const options={platform:"all",from:"",to:"",order:"desc" as const,saved:false};
+  assert.equal(hasPotentialIntent(positivePost),true,"Post classification is independent of inbox eligibility");
+  assert.deepEqual(filterMessages(rows,store,options).map(r=>r.id),["reply","comment"]);
+  const feed=filterMessageFeed(rows,store,options);
+  assert.deepEqual(feed.map(r=>r.id),["reply","comment"]);
+  assert.deepEqual(feed.filter(r=>!store.readMessages.includes(r.id)).map(r=>r.id),["reply"]);
+  assert.deepEqual(filterMessageFeed(rows,store,{...options,saved:true}).map(r=>r.id),["reply","comment"]);
+  assert.deepEqual(savedMessages(rows,store).map(r=>r.id),["reply","comment"]);
+  assert.equal(savedMessages([{...post,intentVersion:undefined}],{...DEFAULT_STORE,favorites:[post.id]}).length,0,"Legacy saved posts do not reappear");
+  const context=intentContexts(rows,"glm-5.2").get("reply")!;
+  assert.equal(context.post?.id,post.id);
+  assert.equal(context.post?.text,post.text);
+  assert.equal(context.parents[0].id,comment.id);
+  assert.deepEqual(rows,before,"Hiding posts never deletes or alters acquired records");
+  assert.deepEqual(store.favorites,rows.map(r=>r.id),"Existing saved IDs remain recoverable");
 });
 test("a bare price question on a rent-and-sale listing cannot establish a purchase enquiry",()=>{
   const mixed={...post,text:"香港两房租售均可，售价600万，月租18000"};
