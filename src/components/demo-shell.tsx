@@ -48,15 +48,7 @@ function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) 
             {isMobile&&<Button variant="ghost" size="icon-sm" className="account-sidebar-close" aria-label="关闭账户栏" onClick={()=>setOpenMobile(false)}><X aria-hidden="true" /></Button>}
           </SidebarHeader>
           <SidebarContent>
-            {isMobile ? <SidebarGroup>
-              <SidebarGroupLabel>访问状态</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <div className="account-access-state">
-                  <ShieldCheck aria-hidden="true" />
-                  <div><strong>{protectedWorkspace ? "工作区已解锁" : "公开访问"}</strong><p>{protectedWorkspace ? "已通过访问密码验证" : "当前工作区无需登录"}</p></div>
-                </div>
-              </SidebarGroupContent>
-            </SidebarGroup> : <SidebarGroup>
+            {!isMobile&&<SidebarGroup>
               <SidebarGroupLabel>工作空间</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -71,7 +63,13 @@ function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) 
               </SidebarGroupContent>
             </SidebarGroup>}
           </SidebarContent>
-          <SidebarFooter className="workspace-footer"><span className="workspace-scope group-data-[collapsible=icon]:hidden">香港 · 售房业务</span>{protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}</SidebarFooter>
+          <SidebarFooter className={`workspace-footer${isMobile ? " account-sidebar-footer" : ""}`}>
+            {isMobile ? <div className="account-access-state">
+              <ShieldCheck aria-hidden="true" />
+              <div><strong>{protectedWorkspace ? "工作区已解锁" : "公开访问"}</strong><p>{protectedWorkspace ? "已通过访问密码验证" : "当前无需登录"}</p></div>
+            </div> : <span className="workspace-scope group-data-[collapsible=icon]:hidden">香港 · 售房业务</span>}
+            {protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}
+          </SidebarFooter>
         </Sidebar>
     </>
   );
