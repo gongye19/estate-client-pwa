@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Building2, Inbox, Star, Radio, AlertCircle, ChevronRight, LogOut, ShieldCheck, X } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
@@ -13,18 +13,32 @@ import { useDemoStore } from "@/lib/store";
 import { WorkspaceViews } from "./workspace-views";
 import { WorkspaceLink } from "./workspace-link";
 import { useSidebarSwipe } from "@/hooks/use-sidebar-swipe";
+import { announceAuthChange } from "@/lib/auth-events";
 import { MonitorActivity } from "./monitor-activity";
 
-export function DemoShell({ children,protectedWorkspace=false }: { children: React.ReactNode;protectedWorkspace?:boolean }) {
-  return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "14rem" } as React.CSSProperties}><WorkspaceShell protectedWorkspace={protectedWorkspace}>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
+type Account = { id: string; email: string };
+export function DemoShell({ children,protectedWorkspace=false,user }: { children: React.ReactNode;protectedWorkspace?:boolean;user?:Account }) {
+  return <TooltipProvider><SidebarProvider style={{ "--sidebar-width": "14rem" } as React.CSSProperties}><WorkspaceShell protectedWorkspace={protectedWorkspace} user={user}>{children}</WorkspaceShell></SidebarProvider></TooltipProvider>;
 }
 
-function WorkspaceShell({ children,protectedWorkspace }: { children: React.ReactNode;protectedWorkspace:boolean }) {
-  return <><WorkspaceNavigation protectedWorkspace={protectedWorkspace} /><WorkspaceContent>{children}</WorkspaceContent></>;
+function WorkspaceShell({ children,protectedWorkspace,user }: { children: React.ReactNode;protectedWorkspace:boolean;user?:Account }) {
+  return <><WorkspaceNavigation protectedWorkspace={protectedWorkspace} user={user} /><WorkspaceContent>{children}</WorkspaceContent></>;
 }
 
-function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) {
+function WorkspaceNavigation({protectedWorkspace,user}:{protectedWorkspace:boolean;user?:Account}) {
   const pathname = usePathname();
+  const [loggingOut,setLoggingOut] = useState(false);
+  const [logoutError,setLogoutError] = useState<string | null>(null);
+  async function logout() {
+    if(loggingOut)return;
+    setLoggingOut(true);setLogoutError(null);
+    try {
+      const response=await fetch(user?"/api/auth":"/api/access",{method:"POST",headers:{"Content-Type":"application/json",...(user?{"X-Workspace-User":user.id}:{})},body:JSON.stringify({action:"logout"})});
+      if(response.status===409){window.location.reload();return;}
+      if(!response.ok)throw new Error("退出未完成，请重试。");
+      announceAuthChange();window.location.replace("/login");
+    }catch{setLogoutError("退出未完成，请重试。");setLoggingOut(false);}
+  }
   const { store } = useDemoStore();
   const { records,status } = useRecords();
   const counts = useMemo(() => ({ "/leads": filterMessageFeed(records,store,{platform:"all",from:"",to:"",order:"desc",saved:false}).length, "/favorites": savedMessages(records,store).length, "/sources": status.sources.length }),[records,store,status.sources]);
@@ -64,11 +78,11 @@ function WorkspaceNavigation({protectedWorkspace}:{protectedWorkspace:boolean}) 
             </SidebarGroup>}
           </SidebarContent>
           <SidebarFooter className={`workspace-footer${isMobile ? " account-sidebar-footer" : ""}`}>
-            {isMobile ? <div className="account-access-state">
+            {user ? <div className="account-access-state personal-account"><ShieldCheck aria-hidden="true" /><div className="group-data-[collapsible=icon]:hidden"><strong title={user.email}>{user.email}</strong><p>个人工作区</p></div></div> : isMobile ? <div className="account-access-state">
               <ShieldCheck aria-hidden="true" />
               <div><strong>{protectedWorkspace ? "工作区已解锁" : "公开访问"}</strong><p>{protectedWorkspace ? "已通过访问密码验证" : "当前无需登录"}</p></div>
             </div> : <span className="workspace-scope group-data-[collapsible=icon]:hidden">香港 · 售房业务</span>}
-            {protectedWorkspace&&<Button variant="ghost" size="icon-sm" aria-label="退出工作区" onClick={async()=>{const response=await fetch("/api/access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(response.ok)window.location.replace("/login");}}><LogOut aria-hidden="true" /></Button>}
+            {(protectedWorkspace||user)&&<Button variant="ghost" size="icon-sm" aria-label={loggingOut?"正在退出工作区":"退出工作区"} disabled={loggingOut} onClick={()=>void logout()}><LogOut aria-hidden="true" /></Button>}{logoutError&&<p className="logout-error" role="alert">{logoutError}</p>}
           </SidebarFooter>
         </Sidebar>
     </>
@@ -86,7 +100,7 @@ function WorkspaceContent({children}:{children:React.ReactNode}) {
             <MonitorActivity />
           </header>
           <div className="app-content">
-            {storageError && <Alert variant="destructive"><AlertCircle /><AlertTitle>本机保存不可用</AlertTitle><AlertDescription>{storageError}</AlertDescription></Alert>}
+            {storageError && <Alert variant="destructive"><AlertCircle /><AlertTitle>保存与同步提示</AlertTitle><AlertDescription>{storageError}</AlertDescription></Alert>}
             <WorkspaceViews />
             {children}
           </div>

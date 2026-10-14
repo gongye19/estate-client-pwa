@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Item, ItemGroup } from "@/components/ui/item";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { customerProfile, markMessageRead, safeUrl, savedMessages, toggleFavorite, type RecordItem } from "@/lib/domain";
+import { customerProfile, safeUrl, savedMessages, type RecordItem } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
 import { useRecordItems } from "./records-provider";
 import { PlatformFilter, PlatformMark } from "./signal-labels";
@@ -36,7 +36,7 @@ function FavoriteProfile({ record, profile }: { record: RecordItem; profile: Ret
 
 export function FavoritesView() {
   const records = useRecordItems();
-  const { store,save } = useDemoStore();
+  const { store,setFavorite,markRead } = useDemoStore();
   const [platform,setPlatform] = useState("all");
   const [query,setQuery] = useState("");
   const [selected,setSelected] = useState<string | null>(null);
@@ -48,16 +48,16 @@ export function FavoritesView() {
   }, [notice]);
   const entries = useMemo(()=>savedMessages(records,store).map(record=>({record,profile:customerProfile(record,records)})),[records,store]);
   const filtered = entries.filter(({record,profile})=>(platform==="all" || record.platform===platform) && profile.records.some(r=>`${r.authorName} ${r.authorId ?? ""} ${r.text} ${r.postTitle}`.toLowerCase().includes(query.trim().toLowerCase())));
-  function openRecord(record: RecordItem) {
+  async function openRecord(record: RecordItem) {
     if (selected===record.id) { setSelected(null);return; }
     setSelected(record.id);
     if (!store.readMessages.includes(record.id)) {
-      const error = save(markMessageRead(store,record.id));
+      const error = await markRead(record.id);
       if (error) setNotice({error:true,text:error});
     }
   }
-  function remove(record: RecordItem) {
-    const error = save(toggleFavorite(store,record.id));
+  async function remove(record: RecordItem) {
+    const error = await setFavorite(record.id,false);
     if (error) setNotice({error:true,text:error});
     else { if(selected===record.id)setSelected(null);setNotice({error:false,text:"已取消收藏。"}); }
   }

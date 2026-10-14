@@ -1,6 +1,6 @@
 # 港房线索
 
-已实现消息看板、收藏夹、监控账号三个页面。展示服务只监听本机回环地址；真实采集使用已登录的 TREG CLI 或服务端 TREG_TOKEN。Supabase／Stripe 测试接入准备见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)。
+已实现消息看板、收藏夹、监控账号三个页面。展示服务只监听本机回环地址；真实采集使用已登录的 TREG CLI 或服务端 TREG_TOKEN。个人登录与收藏云同步的配置、权限边界及验收状态见 [docs/AUTH.md](docs/AUTH.md)；Stripe 测试准备见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)。
 
 GitHub 私有仓库：[gongye19/estate-client-pwa](https://github.com/gongye19/estate-client-pwa)，默认分支 `main`。
 
@@ -25,11 +25,11 @@ bun run dev
 
 ## 数据边界
 
-已接通四个平台的账号列表及评论接口，并实测微信搜索、小红书搜索、抖音搜索。初始池为鉴观楼市（公众号）、汤姆港房（视频号／抖音）和美联Evan探房（小红书）。已有真实历史与新取得内容按平台原生 ID 去重，长数字 ID 完整保存。微信搜索的视频 exportId 先换取真实 objectId，不能用搜索哈希冒充视频 ID。搜索预览不会当作买家原文，小红书图文详情取得后才参与二分类。
+已接通四个平台的账号列表及评论接口，并实测微信搜索、小红书搜索、抖音搜索。初始池为鉴观楼市（公众号）、汤姆港房（视频号／抖音）和Chris（小红书，旧账号已校正）。已有真实历史与新取得内容按平台原生 ID 去重，长数字 ID 完整保存。微信搜索的视频 exportId 先换取真实 objectId，不能用搜索哈希冒充视频 ID。搜索预览不会当作买家原文，小红书图文详情取得后才参与二分类。
 
-消息仅显示有潜在购房意向的内容，不显示强弱分数和分析过程；全部原始内容保留。当前二分类仍是规则，未经过人工标注校准。平台只返回公开／可访问内容，原始总评论数不等于可取得条数；历史、折叠、删除、图片文字和真实覆盖率仍待进一步验证，不能承诺全网全量或分钟级实时。
+消息仅显示有潜在购房意向的内容，不显示强弱分数和分析过程；全部原始内容保留。当前采用 GLM 对原帖标题／正文、评论、父评论及同一身份已取得的上下文联合判断；只显示 positive 评论／回复，待补上下文的内容不进入消息流。模型仍需真实客户标注校准，不宣传独立准确率。平台只返回公开／可访问内容，原始总评论数不等于可取得条数；历史、折叠、删除、图片文字和真实覆盖率仍待进一步验证，不能承诺全网全量或分钟级实时。
 
-采集数据、账号池、分页任务、原始响应和费用账本存于 `.data/collector.sqlite`；收藏、已读、人工标签仍由浏览器保存。收到新内容后，页面每5秒读取本机更新，无假数据回放。刷新按钮合并15分钟内重复触发；添加已核验账号会建立真实采集任务。监控程序在机器运行期间每12小时建立新批次，持续处理待完成分页，近期内容优先，较旧帖子评论每周低优先级复查。
+采集数据、共用账号池、分页任务、原始响应和费用账本存于 `.data/collector.sqlite`。当前线上仍为浏览器收藏和已读；本轮个人模式代码改为 Supabase 按账号保存，待云端验收后启用。页面每5秒读取已有采集数据；账号池优先、关键词搜索每日补充，增量分页和活跃度调度见 [COLLECTOR.md](docs/COLLECTOR.md)。手动更新唤醒到期任务，不强制重复付费搜索。
 
 ```bash
 # Node 25；另一终端持续运行，不依赖浏览器打开
@@ -40,9 +40,9 @@ npm run collect -- --refresh
 npm run collect -- --retry
 ```
 
-预算建议先充值 TREG **US$10**，设每日上限 **US$1**、月度上限 **US$30**、单轮 **US$0.20**；这是上限而非实际费用保证。还设有累计预算 `COLLECTOR_TOTAL_USD`，按已充值额度控制。当前 `.env.local` 的累计验证额度为 **US$0.25**，余额较低时不会自动启用 US$10 额度；超出额度保留分页等待补充。配置示例在 `.env.example`，详细范围／限制见 [COLLECTOR.md](docs/COLLECTOR.md)。
+当前 Railway 累计采集上限和已发生费用均为 **US$0.50**，单轮上限 **US$0.05**。本轮未提高任何预算；达到上限时停止付费调用并保留未完成分页。配置示例在 `.env.example`，范围／限制见 [COLLECTOR.md](docs/COLLECTOR.md)。
 
-Supabase 保存接口及迁移已准备，SQL 权限／原子性通过离线测试；尚无远端项目凭证，未完成 Supabase 云端接入；Railway 展示版使用访问密码和持久 SQLite 数据盘。使用已有工作区后执行 `npm run supabase:sync` 可保存当前采集快照，配置不依赖 Stripe。Stripe 仍保留测试接入准备，不参与当前展示版采集。
+Supabase 个人登录、收藏／已读云同步和个人监控池代码已经通过本地 SQL 和完整接口测试，但免费云项目仍待创建，尚未上线启用。当前 Railway 展示版仍是此前授权的公开访问和持久 SQLite 数据盘。Stripe 与可选采集镜像独立于本轮个人同步，尚未开放收费。
 
 截图和本地服务凭证不上传 GitHub。
 
@@ -55,6 +55,7 @@ bun run lint
 bun run check
 bun run test
 bun run build
+npm run test:auth
 ```
 
 评论者 ID 实测及意向识别优化方案见 [INTENT_RECOGNITION.md](docs/INTENT_RECOGNITION.md)。数据／安全检查在 [tests/demo.test.ts](tests/demo.test.ts)。需求与进度见 [docs/GOAL.md](docs/GOAL.md)、[docs/PROGRESS.md](docs/PROGRESS.md)；后续真实监控安排见 [docs/MVP_PLAN.md](docs/MVP_PLAN.md)。界面规则见 [DESIGN.md](DESIGN.md)。

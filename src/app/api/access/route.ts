@@ -1,3 +1,4 @@
+import { authEnabled } from "@/lib/auth-config";
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
 import { ACCESS_AGE, ACCESS_COOKIE, accessReady, accessRequired, allowCloudRequest, appOrigin, createAccessSession, passwordMatches } from "@/lib/workspace-access";
@@ -5,6 +6,7 @@ import { CollectorDatabase } from "@/lib/collector/database";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export async function POST(request:NextRequest) {
+  if(authEnabled())return NextResponse.json({error:"请使用个人账号登录。"},{status:404});
   if(!accessRequired())return NextResponse.json({error:"当前工作区无需访问密码。"},{status:404});
   if(!accessReady())return NextResponse.json({error:"访问保护尚未配置。"},{status:503});
   const expected=appOrigin();

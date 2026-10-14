@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Item, ItemContent, ItemGroup } from "@/components/ui/item";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { filterMessageFeed, hasPotentialIntent, toggleFavorite, markMessageRead, type RecordItem } from "@/lib/domain";
+import { filterMessageFeed, hasPotentialIntent, type RecordItem } from "@/lib/domain";
 import { useDemoStore } from "@/lib/store";
 import { useRecordItems } from "./records-provider";
 import { RecordDetail, formatTime } from "./record-detail";
 import { PlatformMark, PlatformFilter } from "./signal-labels";
 
 export function LeadsView() {
-  const { store, save } = useDemoStore();
+  const { store, setFavorite, markRead } = useDemoStore();
   const records = useRecordItems();
   const [firstRecords] = useState(()=>new Set(records.filter(record=>hasPotentialIntent(record)).map(record=>record.id)));
   const [platform,setPlatform] = useState("all");
@@ -28,16 +28,16 @@ export function LeadsView() {
   const selectedRecord = filtered.find(r => r.id === selected) ?? null;
 
 
-  function favorite(id: string) {
+  async function favorite(id: string) {
     const exists = store.favorites.includes(id);
-    const error = save(toggleFavorite(store,id));
+    const error = await setFavorite(id,!exists);
     setNotice({ error: !!error, text: error ?? (exists ? "已取消收藏。" : "已收藏。") });
   }
-  function openMessage(record: RecordItem) {
+  async function openMessage(record: RecordItem) {
     if (selected === record.id) { setSelected(null); return; }
     setSelected(record.id);
     if (!store.readMessages.includes(record.id)) {
-      const error = save(markMessageRead(store,record.id));
+      const error = await markRead(record.id);
       if (error) setNotice({ error: true, text: error });
     }
   }

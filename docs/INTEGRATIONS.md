@@ -1,5 +1,7 @@
 # Supabase 与 Stripe 接入准备
 
+**更新：2026-10-14 的个人登录／收藏同步见 [AUTH.md](AUTH.md)。本页保留旧工作区／订阅设计，不能当作当前个人模式的部署步骤。**
+
 TASK12：2026-10-02。已提供 SDK、环境模板、数据库迁移、测试 Checkout 和签名 webhook。尚未连接云项目、创建真实订阅或收费；Demo 继续使用本机快照。售价、额度与实际取数时效仍待确认。
 
 ## 1. 配置本机环境
@@ -36,7 +38,7 @@ bun run integration:check
 
 ## 3. 接登录后测试 Checkout
 
-[supabase-server.ts](../src/lib/supabase-server.ts) 复用官方 SSR cookie 客户端，Checkout 通过 `auth.getUser()` 验证身份。当前没有登录页／工作区创建界面；下一阶段接官方 Auth 登录回调与 Next.js Proxy 会话刷新，再由已登录所有者测试接口。服务端 key 不导入客户端。
+[supabase-server.ts](../src/lib/supabase-server.ts) 复用官方 SSR cookie 客户端，Checkout 通过 `auth.getUser()` 验证身份。个人登录页、Auth 回调与 Next.js Proxy 会话刷新已增加；远端启用尚待项目配置。此处工作区创建和 Checkout 界面仍未开放，后续须另行验证。服务端 key 不导入客户端。
 
 `POST /api/billing/checkout` 同源请求体仅接受：
 

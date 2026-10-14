@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Collector state and upstream originals
 .data/
+
+# Supabase CLI local cache
+/supabase/.temp/
