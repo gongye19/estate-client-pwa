@@ -25,7 +25,7 @@ function start(args: string[], env: NodeJS.ProcessEnv) {
 try {
   const [appPort, fixturePort] = await Promise.all([port(), port()]);
   const origin = `http://127.0.0.1:${appPort}`, database = join(temporary, "collector.sqlite");
-  const env = { ...process.env, AUTH_ENABLED: "1", RAILWAY_PROJECT_ID: "", APP_URL: origin, DEMO_PUBLIC_ACCESS: "0", REQUIRE_ACCESS_PASSWORD: "1", DEMO_ACCESS_PASSWORD: "", DEMO_SESSION_SECRET: "",
+  const env = { ...process.env, AUTH_ENABLED: "1", AUTH_EMAIL_VERIFICATION: "0", RAILWAY_PROJECT_ID: "", APP_URL: origin, DEMO_PUBLIC_ACCESS: "0", REQUIRE_ACCESS_PASSWORD: "1", DEMO_ACCESS_PASSWORD: "", DEMO_SESSION_SECRET: "",
     SUPABASE_URL: "https://supabase.fixture.invalid", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
     MONITOR_ENABLED: "0", INTENT_ENABLED: "0", INTENT_API_KEY: "", TREG_TOKEN: "", TREG_BIN: join(temporary, "disabled-treg"),
     COLLECTOR_TOTAL_USD: "0.000001", COLLECTOR_DB_PATH: database, TEST_SUPABASE_PORT: String(fixturePort),
@@ -58,7 +58,8 @@ try {
   const anon = new Browser(), a = new Browser(), a2 = new Browser(), b = new Browser();
   for (const path of ["/api/personal", "/api/monitor"]) assert.equal((await anon.call(path)).status, 401);
   assert.equal((await anon.call("/leads")).status, 307);
-  assert.equal((await anon.call("/login")).status, 200);
+  const login = await anon.call("/login"); assert.equal(login.status, 200); assert.ok(!login.body.includes(">忘记密码<"));
+  assert.equal((await anon.call("/api/auth", { action: "recover", email: "a@example.invalid" })).status, 503);
   assert.equal((await anon.call("/api/auth", { action: "login", email: "a@example.invalid", password: "x" }, { origin: "https://attacker.invalid" })).status, 403);
   assert.equal((await anon.call("/api/auth", { action: "login", email: "invalid", password: "x" })).status, 400);
   for (const [client, email] of [[a, "a@example.invalid"], [a2, "a@example.invalid"], [b, "b@example.invalid"]] as const) assert.equal((await client.login(email)).body.ok, true);

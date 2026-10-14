@@ -22,6 +22,7 @@ create policy personal_messages_own on public.personal_messages to authenticated
 create policy personal_monitors_own on public.personal_monitors to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 revoke all on public.personal_messages, public.personal_monitors from public, anon, authenticated;
+grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.personal_messages, public.personal_monitors to authenticated;
 grant all on public.personal_messages, public.personal_monitors to service_role;
 

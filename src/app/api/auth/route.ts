@@ -35,6 +35,7 @@ export async function POST(request: NextRequest) {
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "请输入有效的邮箱地址。" }, { status: 400, headers });
     const origin = appOrigin() ?? new URL(request.headers.get("origin")!).origin;
     if (body.action === "recover") {
+      if (process.env.AUTH_EMAIL_VERIFICATION === "0") return NextResponse.json({ error: "当前演示暂未开启邮件找回密码。" }, { status: 503, headers });
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/confirm?next=reset` });
       if (error) throw error;
       return NextResponse.json({ message: "如果该邮箱已注册，你将收到密码重置邮件。" }, { headers });

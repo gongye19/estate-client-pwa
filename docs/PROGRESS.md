@@ -253,3 +253,10 @@ TASK17 收尾：来源／收藏配置未改动，回放重置，视口 override 
 用户授权免费 Supabase、新建免费项目、登录、收藏云同步、用户隔离及测试通过后上线。新增邮箱登录／注册确认／重置／退出、SSR 会话刷新、个人收藏与已读 RPC、个人监控池 RLS、同源写校验、旧标签页身份变化保护和跨标签页切换通知。原始公开线索共用采集缓存；收藏／已读／监控选择各自独立，旧浏览器收藏保留但不自动导入。用户信息仍放侧栏下方，无头像；现有手机导航和采集预算不变。
 
 62项测试、受控生产接口验收和浏览器收藏／刷新／切换账号通过。PGlite 实测跨用户 RLS 与原子属性更新；受控 transport 不代表云端 Auth／邮件已验收。最终检查见 AUTH.md。Supabase 插件已授权并确认免费组织 gongye19's Org；get_cost／confirm_cost 创建辅助工具返回 unavailable，CLI 无登录 token，浏览器仍在 GitHub 登录页。新项目未创建、远端迁移未执行、Railway AUTH_ENABLED 未启用、代码尚未推送上线。
+
+
+### 2026-10-14 Supabase 免费云项目与真实验收
+
+新建 estate-client / fjofbsolvqusllxhfvxo，免费组织 gongye19's Org，Singapore Nano。个人两表、RLS、属性更新 RPC 已应用，额外撤销平台自动 RLS 事件函数的公开执行权限，安全／性能顾问无告警。Site URL 与精确确认／重置回调已配置。用户明确选择 Demo 先不验证邮箱直接注册登录，项目 Confirm email 关闭，应用隐藏邮件找回入口。
+
+真实 Supabase Auth 两账号完成注册、密码登录、两设备收藏与已读、取消收藏不复活、旧标签页409、个人监控池增删和跨用户隔离、SSR与退出检查。云端 SQL RLS 再测通过、测试事务回滚。数据库密码按用户要求仅保存 Git 忽略的本机0600文件；公开连接参数写入本机与Railway服务变量，未使用service-role key，采集预算保持。推送后继续验收公网部署，不把本段作为已完成部署的证明。

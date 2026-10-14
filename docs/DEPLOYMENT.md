@@ -38,3 +38,10 @@ GLM采用每日5元、累计20元的公开价等值预算及每日80次上限；
 TREG_TOKEN 在 Railway 配置，MONITOR_ENABLED=1 时启用后台监控。展示版沿用当前已发生费用 US$0.25 与累计上限 US$0.25，单轮 US$0.05、每日 US$1、月度 US$30；达到上限时保留队列、停止付费调用，已有内容正常展示。充值并获得预算授权后再提高 COLLECTOR_TOTAL_USD，不能通过清空账本绕过额度。
 
 Railway 托管和持久盘会产生其账户下的费用。Supabase 和 Stripe 尚未连接，后续可分别迁移用户与数据、接入订阅。当前已读和收藏保存在设备浏览器；更换设备、浏览器或域名不会自动同步收藏。
+
+
+## Supabase 个人登录发布配置（2026-10-14）
+
+免费项目 `estate-client` / `fjofbsolvqusllxhfvxo` / Singapore Nano，个人收藏、已读和监控选择由 RLS 按 Auth user ID 隔离；原始公开线索与费用账本仍共用持久 SQLite。`AUTH_ENABLED=1` 高于旧公开开关；缺配置拒绝启动。个人连接只需 SUPABASE_URL 和 SUPABASE_PUBLISHABLE_KEY，不部署数据库密码或service-role key。
+
+按用户明确选择，Demo 暂不验证邮箱、注册后直接登录，AUTH_EMAIL_VERIFICATION=0，邮件找回入口关闭；正式邮件流程需另配SMTP并恢复确认开关。云端两账号与RLS测试已通过；详情见 AUTH.md。

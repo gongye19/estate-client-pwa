@@ -4,7 +4,7 @@ import { ArrowRight, Building2 } from "lucide-react";
 import { announceAuthChange } from "@/lib/auth-events";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-export function LoginForm({ reset = false }: { reset?: boolean }) {
+export function LoginForm({ reset = false, emailVerification = true }: { reset?: boolean; emailVerification?: boolean }) {
   const [mode, setMode] = useState<"login" | "signup" | "recover" | "password">(reset ? "password" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,6 +32,6 @@ export function LoginForm({ reset = false }: { reset?: boolean }) {
       {error && <p className="access-error" role="alert">{error}</p>}{message && <p className="access-message" role="status">{message}</p>}
       <Button disabled={busy} type="submit">{busy ? "正在处理…" : mode === "recover" ? "发送重置邮件" : title}<ArrowRight aria-hidden="true" /></Button>
     </form>
-    <div className="access-links">{mode === "login" ? <><button disabled={busy} onClick={() => switchMode("signup")}>创建账号</button><button disabled={busy} onClick={() => switchMode("recover")}>忘记密码</button></> : <button disabled={busy} onClick={() => switchMode("login")}>返回登录</button>}</div>
+    <div className="access-links">{mode === "login" ? <><button disabled={busy} onClick={() => switchMode("signup")}>创建账号</button>{emailVerification && <button disabled={busy} onClick={() => switchMode("recover")}>忘记密码</button>}</> : <button disabled={busy} onClick={() => switchMode("login")}>返回登录</button>}</div>
   </section></main>;
 }
