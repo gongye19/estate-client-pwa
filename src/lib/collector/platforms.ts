@@ -69,6 +69,13 @@ export function sourceTask(source: Source, cycle: string): Omit<Task,"id"|"statu
     : source.platform==="xhs" ? {user_id:source.stableId} : {sec_user_id:source.stableId,max_cursor:0,count:20,sort_type:0};
   return {key:`${cycle}:${source.id}:posts`,platform:source.platform,sourceId:source.id,kind:"posts",params,cycle};
 }
+export function commentTask(post: RecordItem, cycle: string): Omit<Task,"id"|"status"|"attempts"|"requestKey"> {
+  const params:Params=post.platform==="wechat"?{url:post.url!,raw:true}
+    :post.platform==="channels"?{object_id:post.nativeId,raw:true}
+    :post.platform==="xhs"?{note_id:post.nativeId,index:0,pageArea:"UNFOLDED",sort_strategy:"latest_v2"}
+    :{aweme_id:post.nativeId,cursor:0,count:20};
+  return {key:`${cycle}:${post.platform}:${post.postId}:comments`,platform:post.platform,sourceId:post.sourceId,kind:"comments",params,post,cycle,priority:0};
+}
 export function normalizePage(task: Task, body: unknown, source: Source, at = new Date().toISOString()): Page {
   const data=providerData(body);
   const records: RecordItem[]=[], accounts: AccountMatch[]=[], children: Page["children"]=[];
@@ -87,11 +94,10 @@ export function normalizePage(task: Task, body: unknown, source: Source, at = ne
     record.sourceName=name;
     records.push(record);
     if (accountId && name) accounts.push({platform:task.platform,name,stableId:accountId,url:task.platform==="xhs"?`https://www.xiaohongshu.com/user/profile/${accountId}`:task.platform==="douyin"?`https://www.douyin.com/user/${accountId}`:null,aliases:[],verifiedOn:at.slice(0,10),discovery:task.kind==="search"?`搜索「${task.params.keyword}」`:`${source.name}内容接口`});
-    const params: Params=task.platform==="wechat"?{url:record.url!,raw:true}:task.platform==="channels"?{object_id:id,raw:true}:task.platform==="xhs"?{note_id:id,index:0,pageArea:"UNFOLDED",sort_strategy:"latest_v2"}:{aweme_id:id,cursor:0,count:20};
     const recent=!record.publishedAt||Date.parse(record.publishedAt)>=Date.parse(at)-30*86400000;
     // Older posts remain queued, but their comments are revisited only once per week.
     const commentCycle=recent?cycle:`history:${Math.floor(Date.parse(at)/(7*86400000))}`;
-    children.push({key:`${commentCycle}:${task.platform}:${postId}:comments`,platform:task.platform,sourceId:source.id,kind:"comments",params,post:record,cycle:commentCycle,priority:recent?1:10});
+    children.push({...commentTask(record,commentCycle),priority:recent?0:10});
   }
   function comment(item: Obj, parentId: string|null, nested=false) {
     const p=task.post;if(!p)throw new Error("评论任务缺少原始帖子。");
@@ -102,18 +108,20 @@ export function normalizePage(task: Task, body: unknown, source: Source, at = ne
     const user=item.user??item.authorContact??item;
     const authorId=str(task.platform==="wechat"?item.openid:task.platform==="channels"?item.username:task.platform==="xhs"?user.userid:user.uid);
     const kind=parentId?"reply":"comment";
+    const rawCount=item.reply_new?.reply_total_cnt??item.sub_comment_count??item.reply_comment_total??item.expandCommentCount;
+    const count=rawCount == null ? undefined : Number(rawCount);
+    const replyCount=typeof count==="number"&&Number.isSafeInteger(count)&&count>=0?count:undefined;
     records.push({...base,id:recordKey(task.platform,p.postId,kind,id),nativeId:id,kind,postId:p.postId,parentId,
       authorName:str(item.nick_name??item.nickname??user.nickname)||"未知用户",authorId:authorId||null,
       authorIdScope:task.platform==="wechat"?`wechat-biz:${new URL(p.url!).searchParams.get("__biz")??source.stableId??source.id}`:task.platform==="channels"&&authorId.endsWith("@stranger")?`channels-post:${p.postId}`:"platform",authorHandle:str(user.red_id??user.unique_id)||undefined,text,sourceName:p.sourceName,postTitle:p.postTitle,url:p.url,
-      publishedAt:time(item.create_time??item.createtime??item.time),mediaPending:!text && !!(item.image_list?.length||item.multi_info?.pictures?.length),imageCount:0});
+      publishedAt:time(item.create_time??item.createtime??item.time),mediaPending:!text && !!(item.image_list?.length||item.multi_info?.pictures?.length),imageCount:0,...(replyCount===undefined?{}:{replyCount})});
     if(nested || parentId)return;
     const previews=list(item.reply_new?.reply_list??item.sub_comments??item.reply_comment);
     for(const reply of previews)comment(reply,id,true);
-    const count=Number(item.reply_new?.reply_total_cnt??item.sub_comment_count??item.reply_comment_total??item.expandCommentCount??0);
-    // Always retrieve the reply endpoint, even when a preview appears complete.
-    if(count>0){
+    // Previews are retained, but never treated as a complete reply history.
+    if((replyCount??0)>0||previews.length>0){
       const params: Params=task.platform==="wechat"?{url:p.url!,content_id:id,offset:0,all_pages:false,raw:true}:task.platform==="channels"?{object_id:p.postId,comment_id:id,raw:true}:task.platform==="xhs"?{note_id:p.postId,comment_id:id,index:1}:{item_id:p.postId,comment_id:id,cursor:0,count:20};
-      children.push({key:`${cycle}:${task.platform}:${p.postId}:replies:${id}`,platform:task.platform,sourceId:source.id,kind:"replies",params,post:p,parentId:id,cycle,priority:task.priority??1});
+      children.push({key:`${cycle}:${task.platform}:${p.postId}:replies:${id}`,platform:task.platform,sourceId:source.id,kind:"replies",params,post:p,parentId:id,cycle,priority:task.priority??1,observedReplies:replyCount});
     }
   }
   if(task.kind==="share"){

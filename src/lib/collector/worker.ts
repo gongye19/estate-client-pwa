@@ -1,29 +1,41 @@
 import { createHash, randomUUID } from "node:crypto";
 import { CollectorDatabase, limits } from "./database.ts";
-import { endpointFor, normalizePage, sourceTask } from "./platforms.ts";
+import { commentTask, endpointFor, normalizePage, sourceTask } from "./platforms.ts";
 import { tregCall } from "./treg.ts";
 import { parseLossless, type Task } from "./types.ts";
 import { hasPotentialIntent } from "../domain.ts";
 import { snapshotIntent } from "../intent/engine.ts";
 import { salesAccountDirectory, SALES_SEARCH_KEYWORDS } from "./sales-scope.ts";
+import { completePoll, failPoll, migrateLegacyQueue, pageProgress, scheduleTask, DAY } from "./scheduling.ts";
 
 export function enqueueMissingChannelsLinks(db: CollectorDatabase) {
   for(const record of snapshotIntent(db,db.records())){
     if(record.platform!=="channels"||record.url||!hasPotentialIntent(record)||db.postUrl("channels",record.postId))continue;
-    db.enqueue({key:`share:channels:${record.postId}`,platform:"channels",sourceId:record.sourceId,kind:"share",params:{object_id:record.postId,raw:true},post:record,priority:-1});
+    const task={key:`share:channels:${record.postId}`,platform:"channels" as const,sourceId:record.sourceId,kind:"share" as const,params:{object_id:record.postId,raw:true},post:record,priority:-1};
+    if(db.get("collection-scheduling-v2"))scheduleTask(db,task);else db.enqueue(task);
   }
 }
 
-export function enqueueCycle(db: CollectorDatabase, force=false) {
-  enqueueMissingChannelsLinks(db);
-  const slot=Math.floor(Date.now()/(12*60*60*1000));
-  // Manual refresh is coalesced for 15 minutes; repeated clicks never create paid duplicates.
-  const cycle=force?`manual:${Math.floor(Date.now()/900000)}`:`scheduled:${slot}`;
-  const accounts=salesAccountDirectory(db);
-  for(const source of db.sources())if(!source.paused&&source.stableId&&accounts.some(a=>a.platform===source.platform&&a.stableId===source.stableId))db.enqueue(sourceTask(source,cycle));
-  for(const platform of ["wechat","channels","xhs","douyin"] as const)for(const keyword of SALES_SEARCH_KEYWORDS){
-    db.enqueue({key:`${cycle}:discovery:${platform}:${keyword}`,kind:"search",platform,sourceId:`discovery:${platform}`,cycle,params:platform==="xhs"?{keyword,page:1,time_filter:"一周内",sort_type:"general"}:platform==="douyin"?{keyword,cursor:0,sort_type:"2",publish_time:"7",content_type:"0"}:{keyword,business_type:platform==="wechat"?"article":"video",sort:"latest",publish_time:"week",raw:false}});
-  }
+export function enqueueCycle(db: CollectorDatabase, _force=false, now=Date.now()) {
+  // Manual refresh only wakes due work; it never bypasses freshness or budgets.
+  void _force;
+  db.db.exec("BEGIN IMMEDIATE");
+  try{
+    migrateLegacyQueue(db);
+    const cycle="monitor:v2";
+    const accounts=salesAccountDirectory(db);
+    for(const source of db.sources())if(!source.paused&&source.stableId&&accounts.some(a=>a.platform===source.platform&&a.stableId===source.stableId))scheduleTask(db,sourceTask(source,cycle),now);
+    // Threads have their own clocks, independent of account-list pagination.
+    for(const post of db.records())if(post.kind==="post"&&post.dataset!=="demo"&&(post.platform!=="wechat"||post.url)){
+      scheduleTask(db,{...commentTask(post,cycle),priority:post.publishedAt&&Date.parse(post.publishedAt)<now-30*DAY?10:0},now);
+    }
+    for(const platform of ["wechat","channels","xhs","douyin"] as const)for(const keyword of SALES_SEARCH_KEYWORDS){
+      scheduleTask(db,{key:`${cycle}:discovery:${platform}:${keyword}`,kind:"search",platform,sourceId:`discovery:${platform}`,cycle,params:platform==="xhs"?{keyword,page:1,time_filter:"一周内",sort_type:"general"}:platform==="douyin"?{keyword,cursor:0,sort_type:"2",publish_time:"7",content_type:"0"}:{keyword,business_type:platform==="wechat"?"article":"video",sort:"latest",publish_time:"week",raw:false}},now);
+    }
+    for(const poll of db.db.prepare("SELECT body FROM collection_polls WHERE active_scan IS NULL AND next_due<=?").all(now))scheduleTask(db,JSON.parse(String(poll.body)),now);
+    enqueueMissingChannelsLinks(db);
+    db.db.exec("COMMIT");
+  }catch(error){db.db.exec("ROLLBACK");throw error;}
 }
 export async function runCollector(db: CollectorDatabase, maxMicro=limits().run, transport: typeof tregCall = tregCall, kind?: Task["kind"]) {
   const now=new Date().toISOString();
@@ -38,8 +50,8 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
     while(true){
       const task=db.claim(kind);if(!task)break;
       const source=db.sources().find(s=>s.id===task.sourceId)??(task.kind==="search"||task.sourceId.startsWith("discovery:")?{id:task.sourceId,platform:task.platform,name:`搜索「${task.params.keyword??"香港房产"}」`,stableId:null,url:null,mode:"live" as const,interval:15 as const,paused:false,discovery:null}:null);
-      if(!source || source.paused){db.finish(task);continue;}
-      if((source.stableId&&!salesAccountDirectory(db).some(a=>a.platform===source.platform&&a.stableId===source.stableId))||(task.kind==="search"&&!SALES_SEARCH_KEYWORDS.some(k=>k===task.params.keyword))){db.finish(task);continue;}
+      if(!source || source.paused){db.finish(task);failPoll(db,task);continue;}
+      if((source.stableId&&!salesAccountDirectory(db).some(a=>a.platform===source.platform&&a.stableId===source.stableId))||(task.kind==="search"&&!SALES_SEARCH_KEYWORDS.some(k=>k===task.params.keyword))){db.finish(task);failPoll(db,task);continue;}
       const endpoint=endpointFor(task);
       const cached=db.response(task.requestKey);
       if(!cached && spent+endpoint.micro>maxMicro){db.finish(task,"本轮预算已用完，保留待更新。",true);db.set("notice","本轮预算已用完，剩余内容待更新。");break;}
@@ -67,15 +79,22 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
         const page=normalizePage(task,body,source);
         db.db.exec("BEGIN IMMEDIATE");
         try{
+          const progress=task.scan?pageProgress(db,task,page):null;
           if(task.kind==="share")db.putPostUrl(task.platform,task.post!.postId,page.records[0].url!);
           db.putRecords(page.records);added+=page.records.length;
           enqueueMissingChannelsLinks(db);
           for(const account of page.accounts)db.putAccount(account);
-          for(const child of page.children)db.enqueue(child);
-          if(page.next){
+          for(const child of page.children){
+            if(db.get("collection-scheduling-v2"))scheduleTask(db,child);else db.enqueue(child);
+          }
+          if(page.next&&(progress?progress.continuePages:true)){
             const cursor=createHash("sha256").update(JSON.stringify(page.next)).digest("hex").slice(0,16);
             const oldPage=task.kind==="posts"&&page.records.length>0&&page.records.every(r=>r.publishedAt&&Date.parse(r.publishedAt)<Date.now()-30*86400000);
-            db.enqueue({...task,key:`${task.key.split(":page:")[0]}:page:${cursor}`,params:page.next,priority:oldPage?10:task.priority});
+            const key=`${task.key.split(":page:")[0]}:page:${cursor}`;
+            if(task.scan&&db.db.prepare("SELECT id FROM jobs WHERE job_key=?").get(key))throw new Error("分页游标重复，停止本轮检查。");
+            db.enqueue({...task,key,params:page.next,priority:oldPage?10:task.scan&&task.kind==="posts"?1:task.priority,...(progress?{scan:progress.scan}:{})});
+          }else if(progress){
+            completePoll(db,{...task,scan:progress.scan});
           }
           if(task.kind==="posts"&&source.stableId)db.putSource({...source,mode:"live"});
           db.finish(task);db.db.exec("COMMIT");
@@ -86,6 +105,7 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
         // Settled, invalid provider responses are terminal; retrying the same cached error adds no value.
         const uncertain=!!reservation&&!db.response(task.requestKey);
         db.finish(task,message,budget||(uncertain&&task.attempts<3));
+        if(!budget&&!uncertain)failPoll(db,task);
         db.set("notice",budget?message:"部分内容更新失败，已取得的数据可继续查看。");
         if(budget||uncertain)break;
       }

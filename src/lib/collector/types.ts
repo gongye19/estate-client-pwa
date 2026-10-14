@@ -9,6 +9,11 @@ export type Task = {
   status: string; attempts: number; requestKey: string;
   cycle?: string;
   priority?: number;
+  observedReplies?: number;
+  scan?: {
+    resource: string; id: string; mode: "full" | "incremental";
+    page: number; knownPages: number; changes: number; started: number;
+  };
 };
 export type Page = { records: RecordItem[]; accounts: AccountMatch[]; children: Omit<Task,"id"|"status"|"attempts"|"requestKey">[]; next: Params | null };
 export type MonitorStatus = {

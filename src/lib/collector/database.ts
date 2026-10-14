@@ -29,6 +29,12 @@ export class CollectorDatabase {
       CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, job_key TEXT UNIQUE NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, request_key TEXT NOT NULL, due TEXT NOT NULL, lease TEXT, error TEXT);
       CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, day TEXT NOT NULL, month TEXT NOT NULL, reserved INTEGER NOT NULL, charged INTEGER, endpoint TEXT NOT NULL, request_key TEXT UNIQUE NOT NULL, response TEXT, error TEXT, created TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
+    this.db.exec(`CREATE TABLE IF NOT EXISTS collection_polls (
+      resource TEXT PRIMARY KEY, body TEXT NOT NULL, next_due INTEGER NOT NULL,
+      last_success INTEGER, last_full INTEGER, quiet INTEGER NOT NULL DEFAULT 0,
+      active_scan TEXT, observed_count INTEGER
+    );CREATE INDEX IF NOT EXISTS collection_polls_due ON collection_polls(next_due);
+      CREATE INDEX IF NOT EXISTS jobs_scan ON jobs(json_extract(body,'$.scan.id'));`);
     if (!this.db.prepare("SELECT value FROM settings WHERE key='seeded'").get()) {
       for (const source of INITIAL_SOURCES) this.putSource(source);
       for (const account of ACCOUNT_DIRECTORY) this.putAccount(account);

@@ -46,6 +46,7 @@ export type RecordItem = {
   textSource?: "body" | "summary" | "description" | "title";
   intentVersion?: string;
   intentDecision?: IntentDecision | "pending";
+  replyCount?: number;
 };
 
 export type Source = {

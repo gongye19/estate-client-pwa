@@ -3,7 +3,6 @@ import { createHash, randomUUID } from "node:crypto";
 import { CollectorDatabase } from "@/lib/collector/database";
 import { monitorSnapshot } from "@/lib/collector/snapshot";
 import { enqueueCycle, runCollector } from "@/lib/collector/worker";
-import { sourceTask } from "@/lib/collector/platforms";
 import { salesAccountDirectory } from "@/lib/collector/sales-scope";
 import { runIntent } from "@/lib/intent/engine";
 import { allowLocalRequest } from "@/lib/collector/request";
@@ -40,7 +39,7 @@ export async function POST(request:NextRequest){
       if(!account)return NextResponse.json({error:"请从已确认售房业务的账号中选择。"},{status:400});
       if(!db.sources().some(s=>s.platform===account.platform&&s.stableId===account.stableId)){
         const source={id:randomUUID(),platform:account.platform,name:account.name,stableId:account.stableId,url:account.url,mode:"candidate" as const,interval:15 as const,paused:false,discovery:account.discovery};
-        db.putSource(source);db.enqueue(sourceTask(source,`add:${source.id}`));kick=true;
+        db.putSource(source);enqueueCycle(db);kick=true;
       }
     }else if(body.action==="remove"&&typeof body.id==="string"){db.removeSource(body.id);}
     else return NextResponse.json({error:"操作无效。"},{status:400});
