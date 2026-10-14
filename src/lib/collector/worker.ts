@@ -24,15 +24,16 @@ export function enqueueCycle(db: CollectorDatabase, _force=false, now=Date.now()
     migrateLegacyQueue(db);
     const cycle="monitor:v2";
     const accounts=salesAccountDirectory(db);
-    for(const source of db.sources())if(!source.paused&&source.stableId&&accounts.some(a=>a.platform===source.platform&&a.stableId===source.stableId))scheduleTask(db,sourceTask(source,cycle),now);
+    const owners=db.sources().filter(s=>!s.paused&&s.stableId&&accounts.some(a=>a.platform===s.platform&&a.stableId===s.stableId));
+    for(const source of owners)scheduleTask(db,sourceTask(source,cycle),now,owners);
     // Threads have their own clocks, independent of account-list pagination.
     for(const post of db.records())if(post.kind==="post"&&post.dataset!=="demo"&&(post.platform!=="wechat"||post.url)){
-      scheduleTask(db,{...commentTask(post,cycle),priority:post.publishedAt&&Date.parse(post.publishedAt)<now-30*DAY?10:0},now);
+      scheduleTask(db,{...commentTask(post,cycle),priority:post.publishedAt&&Date.parse(post.publishedAt)<now-30*DAY?10:0},now,owners);
     }
     for(const platform of ["wechat","channels","xhs","douyin"] as const)for(const keyword of SALES_SEARCH_KEYWORDS){
-      scheduleTask(db,{key:`${cycle}:discovery:${platform}:${keyword}`,kind:"search",platform,sourceId:`discovery:${platform}`,cycle,params:platform==="xhs"?{keyword,page:1,time_filter:"一周内",sort_type:"general"}:platform==="douyin"?{keyword,cursor:0,sort_type:"2",publish_time:"7",content_type:"0"}:{keyword,business_type:platform==="wechat"?"article":"video",sort:"latest",publish_time:"week",raw:false}},now);
+      scheduleTask(db,{key:`${cycle}:discovery:${platform}:${keyword}`,kind:"search",platform,sourceId:`discovery:${platform}`,cycle,params:platform==="xhs"?{keyword,page:1,time_filter:"一周内",sort_type:"general"}:platform==="douyin"?{keyword,cursor:0,sort_type:"2",publish_time:"7",content_type:"0"}:{keyword,business_type:platform==="wechat"?"article":"video",sort:"latest",publish_time:"week",raw:false}},now,owners);
     }
-    for(const poll of db.db.prepare("SELECT body FROM collection_polls WHERE active_scan IS NULL AND next_due<=?").all(now))scheduleTask(db,JSON.parse(String(poll.body)),now);
+    for(const poll of db.db.prepare("SELECT body FROM collection_polls WHERE active_scan IS NULL AND next_due<=?").all(now))scheduleTask(db,JSON.parse(String(poll.body)),now,owners);
     enqueueMissingChannelsLinks(db);
     db.db.exec("COMMIT");
   }catch(error){db.db.exec("ROLLBACK");throw error;}
@@ -45,6 +46,8 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
   db.set("workerLease",new Date(Date.now()+600000).toISOString());db.db.exec("COMMIT");
   let spent=0,calls=0,added=0;
   try{
+    const accounts=salesAccountDirectory(db);
+    const owners=db.sources().filter(s=>!s.paused&&s.stableId&&accounts.some(a=>a.platform===s.platform&&a.stableId===s.stableId));
     if((db.get("serviceRetryAt")??"")>now)return {calls:0,added:0,busy:false};
     db.set("notice","");
     while(true){
@@ -85,7 +88,7 @@ export async function runCollector(db: CollectorDatabase, maxMicro=limits().run,
           enqueueMissingChannelsLinks(db);
           for(const account of page.accounts)db.putAccount(account);
           for(const child of page.children){
-            if(db.get("collection-scheduling-v2"))scheduleTask(db,child);else db.enqueue(child);
+            if(db.get("collection-scheduling-v2"))scheduleTask(db,child,Date.now(),owners);else db.enqueue(child);
           }
           if(page.next&&(progress?progress.continuePages:true)){
             const cursor=createHash("sha256").update(JSON.stringify(page.next)).digest("hex").slice(0,16);

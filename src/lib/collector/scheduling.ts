@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { CollectorDatabase } from "./database.ts";
 import type { Task, Page } from "./types.ts";
+import type { Source } from "../domain.ts";
 
 type Work = Omit<Task,"id"|"status"|"attempts"|"requestKey">;
 export const HOUR = 3_600_000;
@@ -28,10 +29,18 @@ export function pollInterval(task: Work, changes: number, quiet: number, now: nu
   return quiet >= 6 ? FULL_SCAN_INTERVAL : quiet >= 4 ? 3 * DAY : quiet >= 2 ? DAY : 6 * HOUR;
 }
 
-export function scheduleTask(db: CollectorDatabase, input: Work, now = Date.now()): void {
+export function scheduleTask(db: CollectorDatabase, input: Work, now = Date.now(), owners: Source[] = []): void {
   const resource = resourceKey(input);
   const { scan: _scan, ...task } = input;
   void _scan;
+  const owner = task.post?.kind === "post" ? owners.find(s=>!s.paused&&s.platform===task.platform&&s.stableId===task.post!.authorId) : undefined;
+  if(owner){
+    task.sourceId=owner.id;
+    if(task.kind!=="share"&&(task.priority??0)<10)task.priority=0;
+  }
+  // A search result must not crowd out a monitored account's comment queue.
+  if(task.kind === "search")task.priority=5;
+  else if(task.sourceId.startsWith("discovery:")&&task.kind!=="share")task.priority=Math.max(3,task.priority??0);
   const count = task.kind === "replies" ? task.observedReplies : undefined;
   // SAVEPOINT works both inside the worker's page transaction and on its own.
   db.db.exec("SAVEPOINT collection_schedule");
@@ -43,13 +52,22 @@ export function scheduleTask(db: CollectorDatabase, input: Work, now = Date.now(
       .run(resource,JSON.stringify(task),now,count ?? null);
     const state = db.db.prepare("SELECT * FROM collection_polls WHERE resource=?").get(resource)!;
     if(state.active_scan){
+      db.db.prepare(`UPDATE jobs SET body=json_set(body,'$.sourceId',?,'$.priority',
+        CASE WHEN COALESCE(json_extract(body,'$.priority'),0)>=10 THEN json_extract(body,'$.priority')
+          WHEN json_extract(body,'$.kind')='posts' AND json_extract(body,'$.scan.page')>0 THEN 1 ELSE ? END)
+        WHERE status='pending' AND json_extract(body,'$.scan.id')=?`).run(task.sourceId,task.priority??0,state.active_scan);
+    }
+    if(state.active_scan){
       const pending=db.db.prepare(`SELECT id FROM jobs WHERE json_extract(body,'$.scan.id')=? AND
         (status IN ('pending','running') OR EXISTS(SELECT 1 FROM calls WHERE calls.request_key=jobs.request_key AND calls.charged IS NULL)) LIMIT 1`).get(state.active_scan);
       // Removing a source can cancel its jobs. Re-adding it may reuse a due
       // resource, but never replaces a scan with an unresolved paid outcome.
       if(!pending){db.db.prepare("UPDATE collection_polls SET active_scan=NULL WHERE resource=?").run(resource);state.active_scan=null;}
     }
-    if(!state.active_scan && Number(state.next_due) <= now){
+    const unresolvedLegacy=db.db.prepare(`SELECT jobs.body FROM jobs JOIN calls ON calls.request_key=jobs.request_key
+      WHERE calls.charged IS NULL AND json_extract(jobs.body,'$.scan') IS NULL`).all()
+      .some(row=>resourceKey(JSON.parse(String(row.body)) as Work)===resource);
+    if(!state.active_scan && !unresolvedLegacy && Number(state.next_due) <= now){
       const id = randomUUID();
       const mode = state.last_full == null || Number(state.last_full) <= now - FULL_SCAN_INTERVAL ? "full" : "incremental";
       db.enqueue({...task,key:`poll:${resource}:${id}`,cycle:`poll:${id}`,priority:task.kind === "search" ? 5 : task.priority ?? 0,

@@ -125,6 +125,9 @@ test("legacy queue compaction keeps raw data, charged ledger and uncertain idemp
     db.reserve("unknown",1000,unknown.requestKey);
     migrateLegacyQueue(db);migrateLegacyQueue(db);
     assert.equal(queued(db).length,1);assert.equal(queued(db)[0].requestKey,unknown.requestKey);
+    scheduleTask(db,commentTask(post("xhs"),"new-policy"),now);
+    assert.equal(queued(db).length,1,"The new scheduler must not create a parallel request for an unknown legacy payment");
+    assert.equal(db.db.prepare("SELECT active_scan FROM collection_polls").get()?.active_scan,null);
     assert.equal(db.records().length,1);assert.equal(db.status().dailySpentUsd,.002);
   }finally{db.close();}
 });
@@ -196,5 +199,21 @@ test("settled invalid responses back off without losing the charge or automatica
     const transport=async()=>{calls++;const body={code:200,data:{broken:true}};return {body,charged:10000,raw:JSON.stringify({result:body,_treg:{http_status:200,charged_micro:10000}})};};
     await runCollector(db,10000,transport);scheduleTask(db,root,now+HOUR);await runCollector(db,10000,transport);
     assert.equal(calls,1);assert.equal(db.status().dailySpentUsd,.01);assert.equal(db.status().failed,1);
+  }finally{db.close();}
+});
+
+test("discovered-thread work stays below the pool and is promoted without a new request when its author is monitored",()=>{
+  const db=new CollectorDatabase(":memory:");
+  try{
+    const root={...commentTask(post("xhs"),"search"),sourceId:"discovery:xhs"};
+    scheduleTask(db,root,now);const first=queued(db)[0];assert.equal(first.priority,3);
+    // Also covers a resource already queued before the priority policy update.
+    db.db.prepare("UPDATE jobs SET body=json_set(body,'$.priority',0)").run();
+    scheduleTask(db,root,now);assert.equal(queued(db)[0].priority,3);
+    db.putSource(source("xhs"));scheduleTask(db,{...root,priority:3},now,[source("xhs")]);
+    const promoted=queued(db)[0];assert.equal(queued(db).length,1);assert.equal(promoted.priority,0);
+    assert.equal(promoted.sourceId,source("xhs").id);assert.equal(promoted.requestKey,first.requestKey);
+    const another={...root,post:post("xhs","456")};scheduleTask(db,another,now,[source("xhs")]);
+    assert.equal(queued(db).find(t=>t.post?.postId==="456")?.priority,0,"Search results belonging to monitored authors inherit pool priority");
   }finally{db.close();}
 });
